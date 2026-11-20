@@ -7,9 +7,9 @@
 
 ## Tahap A: Persiapan teknis
 
-- [ ] Template dipilih setelah dicek kesehatannya: ...
-- [ ] Proyek dibuat dan jalan di localhost
-- [ ] `CLAUDE.md` dan `PROGRES.md` di-commit sebagai titik awal
+- [x] Template dipilih setelah dicek kesehatannya: ...
+- [x] Proyek dibuat dan jalan di localhost
+- [x] `CLAUDE.md` dan `PROGRES.md` di-commit sebagai titik awal
 
 ## Tahap B: Membangun
 
