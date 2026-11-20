@@ -2,18 +2,18 @@
 
 ## Status saat ini
 
-- Tahap: A, persiapan teknis
-- Langkah berikutnya: memilih template
+- Tahap: B, membangun
+- Langkah berikutnya: B1, pembersihan template (lihat "Rencana penyesuaian template" di bawah)
 
 ## Tahap A: Persiapan teknis
 
-- [x] Template dipilih setelah dicek kesehatannya: ...
+- [x] Template dipilih setelah dicek kesehatannya: AstroWind
 - [x] Proyek dibuat dan jalan di localhost
 - [x] `CLAUDE.md` dan `PROGRES.md` di-commit sebagai titik awal
 
 ## Tahap B: Membangun
 
-- [ ] Rencana penyesuaian template disetujui
+- [x] Rencana penyesuaian template disetujui
 - [ ] Template dibersihkan dan identitas diganti jadi Galaxy Baja
 - [ ] File data outlet, produk, dan kontak (masih data contoh)
 - [ ] Beranda
@@ -34,8 +34,46 @@
 - [ ] Domain diarahkan
 - [ ] Google Search Console dan Google Business Profile diperbarui
 
+## Rencana penyesuaian template
+
+Disetujui 2026-11-20. Satu langkah per permintaan. Setiap langkah diuji di tampilan HP dan PC, lalu di-commit setelah disetujui.
+
+### Peta file penting
+
+- Halaman: `src/pages/` (satu file = satu alamat). Potongan halaman: `src/components/widgets/`. Kerangka: `src/layouts/PageLayout.astro`.
+- Warna: `src/components/CustomStyles.astro`. Huruf: bagian `fonts` di `astro.config.ts`. Gaya umum: `src/assets/styles/tailwind.css`.
+- Logo: `src/components/Logo.astro`. Favicon: `src/assets/favicons/`.
+- Menu header dan footer: `src/navigation.ts`.
+- Pengaturan situs (nama, domain, SEO, bahasa, blog, analytics, tema): `src/config.yaml`.
+- Data produk, outlet, kontak: akan dibuat di `src/data/`.
+
+### Langkah
+
+- [ ] **B1. Pembersihan.** Hapus:
+  - `src/pages/homes/`, `src/pages/landing/`, `pricing.astro`, `services.astro`
+  - Blog: `src/pages/[...blog]/`, `src/pages/rss.xml.ts`, `src/data/post/`, `src/components/blog/`, lalu matikan blog di `config.yaml`
+  - `public/decapcms/` (panel admin dengan login)
+  - Formulir: `components/ui/Form.astro`, widget `Contact`, `Newsletter`
+  - Widget `Pricing`, `Countdown`, `Integrations`, `QuickStart`, gambar app-store dan google-play
+  - Pengumuman (`Announcement`), tombol mode gelap, tombol "Download" di header
+  - `terms.md` dan `privacy.md` diganti satu halaman kebijakan privasi singkat berbahasa Indonesia
+  - File deploy contoh (`Dockerfile`, `netlify.toml`, `vercel.json`, `wrangler.jsonc`) disimpan dulu sampai hosting dipilih
+- [ ] **B2. Identitas.** Ubah `config.yaml`: nama, deskripsi, bahasa `id`, dan hapus `googleSiteVerificationId` milik template. Ganti logo dan warna Galaxy Baja. Menu diganti menjadi 6 halaman berbahasa Indonesia.
+- [ ] **B3. File data contoh.** Buat `src/data/` untuk kontak, outlet, dan produk. Buat satu fungsi pembuat link `wa.me` supaya nomor hanya ditulis di satu tempat.
+- [ ] **B4. Beranda.** Judul yang langsung menyebut produk, tombol WhatsApp, kategori produk, keunggulan, outlet, ajakan minta penawaran.
+- [ ] **B5. Produk.** Kategori dengan foto, penjelasan, varian, tombol tanya stok dan harga.
+- [ ] **B6. Outlet.** Halaman daftar, lalu halaman per outlet yang dibuat otomatis dari data: alamat, jam buka, peta, petunjuk arah, area kirim, WhatsApp outlet.
+- [ ] **B7. Proyek dan kontraktor.**
+- [ ] **B8. Tentang kami, lalu Kontak** (menggantikan halaman contoh template).
+- [ ] **B9. Fitur pendukung.** Tombol WhatsApp melayang, SEO dan Open Graph, pengukur klik WhatsApp.
+
+### Catatan terbuka
+
+- Ada `CLAUDE.md` lain di folder induk `C:\WEBSITE PROJECT\` yang masih berisi `[ISI NAMA TEMPLATE]`. Perlu diputuskan: dihapus atau disamakan.
+
 ## Catatan sesi
 
 Format: tanggal, apa yang dikerjakan, keputusan, langkah berikutnya.
 
 - 2026-11-20: Brief selesai disusun. Diputuskan website custom statis, HP dulu, dikerjakan dengan Claude Code lewat aplikasi desktop.
+- 2026-11-20: Struktur template AstroWind dipelajari. Rencana penyesuaian 9 langkah (B1 sampai B9) disetujui dan dicatat di atas. Langkah berikutnya: B1, pembersihan template.
