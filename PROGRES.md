@@ -3,7 +3,7 @@
 ## Status saat ini
 
 - Tahap: B, membangun
-- Langkah berikutnya: B1, pembersihan template (lihat "Rencana penyesuaian template" di bawah)
+- Langkah berikutnya: B2, identitas Galaxy Baja (lihat "Rencana penyesuaian template" di bawah)
 
 ## Tahap A: Persiapan teknis
 
@@ -49,7 +49,7 @@ Disetujui 2026-11-20. Satu langkah per permintaan. Setiap langkah diuji di tampi
 
 ### Langkah
 
-- [ ] **B1. Pembersihan.** Hapus:
+- [x] **B1. Pembersihan.** (selesai 2026-11-25; kebijakan privasi Indonesia dipindah ke B8) Hapus:
   - `src/pages/homes/`, `src/pages/landing/`, `pricing.astro`, `services.astro`
   - Blog: `src/pages/[...blog]/`, `src/pages/rss.xml.ts`, `src/data/post/`, `src/components/blog/`, lalu matikan blog di `config.yaml`
   - `public/decapcms/` (panel admin dengan login)
@@ -64,11 +64,12 @@ Disetujui 2026-11-20. Satu langkah per permintaan. Setiap langkah diuji di tampi
 - [ ] **B5. Produk.** Kategori dengan foto, penjelasan, varian, tombol tanya stok dan harga.
 - [ ] **B6. Outlet.** Halaman daftar, lalu halaman per outlet yang dibuat otomatis dari data: alamat, jam buka, peta, petunjuk arah, area kirim, WhatsApp outlet.
 - [ ] **B7. Proyek dan kontraktor.**
-- [ ] **B8. Tentang kami, lalu Kontak** (menggantikan halaman contoh template).
+- [ ] **B8. Tentang kami, lalu Kontak** (menggantikan halaman contoh template), ditambah halaman kebijakan privasi singkat berbahasa Indonesia.
 - [ ] **B9. Fitur pendukung.** Tombol WhatsApp melayang, SEO dan Open Graph, pengukur klik WhatsApp.
 
 ### Catatan terbuka
 
+- Sisa dari B1 yang belum dirapikan (tidak merusak): paket npm blog/embed di `package.json`, tipe Form/Contact di `src/types.d.ts`, koleksi `post` di `src/content.config.ts` (memunculkan peringatan "src/data/post does not exist" saat build), dan `src/layouts/MarkdownLayout.astro` (disimpan untuk halaman privasi di B8).
 - Ada `CLAUDE.md` lain di folder induk `C:\WEBSITE PROJECT\` yang masih berisi `[ISI NAMA TEMPLATE]`. Perlu diputuskan: dihapus atau disamakan.
 
 ## Catatan sesi
@@ -77,3 +78,4 @@ Format: tanggal, apa yang dikerjakan, keputusan, langkah berikutnya.
 
 - 2026-11-20: Brief selesai disusun. Diputuskan website custom statis, HP dulu, dikerjakan dengan Claude Code lewat aplikasi desktop.
 - 2026-11-20: Struktur template AstroWind dipelajari. Rencana penyesuaian 9 langkah (B1 sampai B9) disetujui dan dicatat di atas. Langkah berikutnya: B1, pembersihan template.
+- 2026-11-25: B1 selesai. Halaman contoh, blog, panel admin, formulir, dan widget yang tidak dipakai dihapus. Blog dimatikan, tema dikunci terang, menu sementara Beranda/Tentang/Kontak. Build berhasil (4 halaman: beranda, tentang, kontak, 404). Belum di-commit. Langkah berikutnya: B2, identitas.
