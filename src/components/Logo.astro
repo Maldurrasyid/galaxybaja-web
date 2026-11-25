@@ -1,9 +1,24 @@
 ---
+// Logo Galaxy Baja untuk header, disusun menyamping: simbol G (kiri) + tulisan (kanan).
+// - Simbol G digambar ulang sebagai SVG dari logo asli (warna #FF6600), jadi tajam di ukuran apa pun.
+// - Tulisan "GALAXY BAJA" diambil dari logo asli (src/assets/images/logo-galaxy-baja-asli.png)
+//   lalu diubah jadi hitam supaya terlihat di header putih.
+// Kalau nanti ada file logo asli versi SVG, ganti gambar tulisan dengan versi SVG-nya.
 import { SITE } from 'astrowind:config';
+import tulisanLogo from '~/assets/images/logo-tulisan-hitam.png';
 ---
 
-<span
-  class="self-center ml-2 rtl:ml-0 rtl:mr-2 text-2xl md:text-xl font-bold text-gray-900 whitespace-nowrap dark:text-white"
->
-  🚀 {SITE?.name}
+<span class="flex items-center gap-2.5 self-center">
+  <svg class="h-10 w-10 shrink-0" viewBox="0 0 108 108" aria-hidden="true" focusable="false">
+    <path fill="#FF6600" d="M0 0h108v27H27v81H0zM40 41h68v26H40zM81 67h27v41H81zM41 81h26v27H41z"></path>
+  </svg>
+  <img
+    src={tulisanLogo.src}
+    width={tulisanLogo.width}
+    height={tulisanLogo.height}
+    alt={SITE?.name ?? 'Galaxy Baja'}
+    class="h-8 w-auto"
+    loading="eager"
+    decoding="async"
+  />
 </span>

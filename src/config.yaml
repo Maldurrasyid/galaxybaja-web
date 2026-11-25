@@ -1,34 +1,32 @@
 site:
-  name: AstroWind
-  site: 'https://astrowind.vercel.app'
+  name: Galaxy Baja
+  site: 'https://galaxybaja.example' # SEMENTARA: ganti dengan domain asli setelah diputuskan
   base: '/'
   trailingSlash: false
 
-  googleSiteVerificationId: orcPxI47GSa-cRvY11tUe6iGg2IO_RPvnA1q95iEM3M
+  googleSiteVerificationId: null # diisi kode dari Google Search Console milik Galaxy Baja
 
 # Default SEO metadata
 metadata:
   title:
-    default: AstroWind
-    template: '%s — AstroWind'
-  description: "\U0001F680 Suitable for Startups, Small Business, Sass Websites, Professional Portfolios, Marketing Websites, Landing Pages & Blogs."
+    default: Galaxy Baja
+    template: '%s — Galaxy Baja'
+  description: 'Toko material bangunan: atap PVC, baja ringan, besi profil, besi beton, dan plafon PVC. Beberapa outlet, pesan lewat WhatsApp.'
   robots:
     index: true
     follow: true
   openGraph:
-    site_name: AstroWind
+    site_name: Galaxy Baja
     images:
       - url: '~/assets/images/default.png'
         width: 1200
         height: 628
     type: website
   twitter:
-    handle: '@arthelokyo'
-    site: '@arthelokyo'
     cardType: summary_large_image
 
 i18n:
-  language: en
+  language: id
   textDirection: ltr
 
 apps:

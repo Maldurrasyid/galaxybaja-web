@@ -1,11 +1,12 @@
 import { getPermalink } from './utils/permalinks';
 
-// Menu sementara (B1). Menu lengkap 6 halaman dibuat di langkah B2.
+// Menu Galaxy Baja (versi pertama: Beranda, Produk, Tentang Kami).
+// "Produk" sudah dipasang walau halamannya belum dibuat (sementara membuka 404).
 export const headerData = {
   links: [
     { text: 'Beranda', href: getPermalink('/') },
-    { text: 'Tentang', href: getPermalink('/about') },
-    { text: 'Kontak', href: getPermalink('/contact') },
+    { text: 'Produk', href: getPermalink('/produk') },
+    { text: 'Tentang Kami', href: getPermalink('/tentang') },
   ],
   actions: [],
 };
@@ -16,14 +17,12 @@ export const footerData = {
       title: 'Halaman',
       links: [
         { text: 'Beranda', href: getPermalink('/') },
-        { text: 'Tentang', href: getPermalink('/about') },
-        { text: 'Kontak', href: getPermalink('/contact') },
+        { text: 'Produk', href: getPermalink('/produk') },
+        { text: 'Tentang Kami', href: getPermalink('/tentang') },
       ],
     },
   ],
   secondaryLinks: [],
-  socialLinks: [{ ariaLabel: 'Github', icon: 'tabler:brand-github', href: 'https://github.com/arthelokyo/astrowind' }],
-  footNote: `
-    Made by <a class="text-blue-600 underline dark:text-muted" href="https://arthelokyo.com"> Arthelokyo</a> · All rights reserved.
-  `,
+  socialLinks: [],
+  footNote: '2026 Galaxy Baja',
 };
