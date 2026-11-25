@@ -4,7 +4,8 @@
 
 - Galaxy Baja adalah toko material bangunan dengan beberapa outlet. Produk utama: atap PVC, baja ringan dan besi profil (hollow, siku, dll.), besi beton, dan plafon PVC.
 - Tujuan website: membuat calon pembeli percaya, menemukan outlet terdekat, lalu menghubungi lewat WhatsApp.
-- Website ini **bukan toko online**. Tidak ada keranjang, pembayaran, login, atau penyimpanan data pengunjung. Nego, pesanan, dan pembayaran terjadi di WhatsApp.
+- Website ini **bukan toko online**. Tidak ada harga, pembayaran, login, atau penyimpanan data pengunjung di server. Nego, pesanan, dan pembayaran terjadi di WhatsApp.
+- Pengecualian yang disetujui (2026-11-25): **"Daftar Tanya"**. Pengunjung boleh mengumpulkan beberapa produk beserta jumlahnya, lalu satu tombol mengirim rinciannya ke WhatsApp. Tanpa harga dan tanpa tombol bayar. Daftar hanya disimpan di browser pengunjung sendiri (`localStorage`), tidak pernah dikirim ke server.
 - Pengunjung: pemilik rumah yang membangun atau renovasi, tukang, kontraktor dan proyek, toko lain. Kebanyakan membuka dari HP.
 - Brief lengkap: https://claude.ai/artifact/QGokCSXwB3NTLL5umZfbx7
 
@@ -32,7 +33,7 @@
 2. Rancang untuk HP dulu (mobile-first), lalu pastikan rapi di PC.
 3. Data produk, outlet, dan kontak disimpan di file data terpisah. Jangan menulis data langsung di halaman.
 4. Semua tombol WhatsApp memakai format resmi `wa.me` dengan nomor dari file data, bukan ditulis berulang di banyak tempat.
-5. Tidak ada database, login, atau penyimpanan data pengunjung.
+5. Tidak ada database, login, atau penyimpanan data pengunjung di server. Satu-satunya penyimpanan di browser pengunjung adalah isi "Daftar Tanya".
 6. API key dan password wajib dibaca dari `.env`. Jangan pernah ditulis di kode.
 7. Sebelum memasang paket npm baru, sebutkan nama paket dan alasannya, lalu tunggu persetujuan.
 8. Sebelum mengubah kode, jelaskan rencananya dulu. Satu tugas per permintaan.

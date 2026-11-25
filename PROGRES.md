@@ -3,7 +3,7 @@
 ## Status saat ini
 
 - Tahap: B, membangun
-- Langkah berikutnya: B3, file data contoh (lihat "Rencana penyesuaian template" di bawah)
+- Langkah berikutnya: B4 Beranda
 
 ## Tahap A: Persiapan teknis
 
@@ -17,7 +17,7 @@ Versi pertama diputuskan 3 halaman (2026-11-25): Beranda, Produk (katalog), Tent
 
 - [x] Rencana penyesuaian template disetujui
 - [x] Template dibersihkan dan identitas diganti jadi Galaxy Baja
-- [ ] File data outlet, produk, dan kontak (masih data contoh)
+- [x] File data outlet, produk, dan kontak (masih data contoh)
 - [ ] Beranda
 - [ ] Produk (katalog)
 - [ ] Tentang Kami (termasuk outlet)
@@ -45,7 +45,13 @@ Disetujui 2026-11-20, direvisi 2026-11-25. Satu langkah per permintaan. Setiap l
 - Logo: `src/components/Logo.astro`. Favicon: `src/assets/favicons/`.
 - Menu header dan footer: `src/navigation.ts`.
 - Pengaturan situs (nama, domain, SEO, bahasa, blog, analytics, tema): `src/config.yaml`.
-- Data produk, outlet, kontak: akan dibuat di `src/data/`.
+- Data: `src/data/kontak.ts` (nama usaha, WA utama, media sosial, kalimat pesan WA), `src/data/outlet.ts`, `src/data/produk.ts` (Kategori → Jenis → varian). Rumus link WhatsApp: `src/utils/whatsapp.ts` (`waLink`).
+
+### Keputusan produk
+
+- 8 kategori (2026-11-25, sementara): Atap (UPVC, Spandek, Atap Poly, Tile PVC), Baja Ringan, Besi Profil, Besi Beton, Wiremesh, Bondek, Plafon PVC, Aksesoris dan Pengikat. Jenis atap digabung dalam satu kategori supaya menu pendek; bisa dipisah nanti cukup lewat file data.
+- "Daftar Tanya" disetujui (2026-11-25): pengunjung mengumpulkan beberapa produk + jumlah, lalu satu tombol mengirim rinciannya ke WA utama. Tanpa harga dan tombol bayar; daftar hanya disimpan di browser pengunjung (`localStorage`). Aturan di `CLAUDE.md` sudah disesuaikan. Dikerjakan di B5.
+- Tombol tanya produk mengarah ke WA utama; tombol di info outlet ke WA outlet masing-masing. Harga tidak ditampilkan.
 
 ### Keputusan identitas
 
@@ -68,9 +74,9 @@ Disetujui 2026-11-20, direvisi 2026-11-25. Satu langkah per permintaan. Setiap l
   - `terms.md` dan `privacy.md` dihapus
   - File deploy contoh (`Dockerfile`, `netlify.toml`, `vercel.json`, `wrangler.jsonc`) disimpan dulu sampai hosting dipilih
 - [x] **B2. Identitas.** (selesai 2026-11-25) Nama, deskripsi, bahasa `id`, kode verifikasi dan Twitter template dihapus, warna oranye-hitam, logo teks, favicon GB, menu 3 halaman, footer, `about` jadi `/tentang`, halaman Kontak dihapus, 404 diterjemahkan.
-- [ ] **B3. File data contoh.** Buat `src/data/` untuk kontak, outlet, dan produk (kategori dan varian). Buat satu fungsi pembuat link `wa.me` supaya nomor hanya ditulis di satu tempat.
+- [x] **B3. File data contoh.** (selesai 2026-11-25) `src/data/` untuk kontak, outlet, dan produk; rumus `waLink` di `src/utils/whatsapp.ts` (merapikan nomor 08…/+62… jadi 62…, menolak nomor salah saat build). Semua data masih contoh palsu.
 - [ ] **B4. Beranda.** Judul yang langsung menyebut produk, tombol WhatsApp, kategori produk, keunggulan, outlet, ajakan minta penawaran.
-- [ ] **B5. Produk (katalog).** Kategori dengan foto, penjelasan, varian, tombol tanya stok dan harga. Menu "Produk" diubah jadi dropdown kategori (diambil dari file data), mirip menu iBox.
+- [ ] **B5. Produk (katalog).** Kategori dengan foto, penjelasan, varian, tombol tanya stok dan harga. Menu "Produk" diubah jadi dropdown kategori (diambil dari file data), mirip menu iBox. Ditambah "Daftar Tanya": tombol tambah per produk, ikon daftar di header, dan satu tombol kirim rincian ke WhatsApp.
 - [ ] **B6. Tentang Kami.** Cerita singkat, tim, armada, dan info outlet: alamat, jam buka, peta, petunjuk arah, area kirim, WhatsApp outlet.
 - [ ] **B7. Fitur pendukung.** Tombol WhatsApp melayang, SEO dan Open Graph, pengukur klik WhatsApp, halaman kebijakan privasi singkat berbahasa Indonesia.
 
@@ -90,3 +96,5 @@ Format: tanggal, apa yang dikerjakan, keputusan, langkah berikutnya.
 - 2026-11-25: B1 selesai dan di-commit. Halaman contoh, blog, panel admin, formulir, dan widget yang tidak dipakai dihapus. Blog dimatikan, tema dikunci terang.
 - 2026-11-25: B2 selesai. Identitas Galaxy Baja (warna oranye-hitam, logo teks, favicon GB, footer "2026 Galaxy Baja"). Diputuskan versi pertama 3 halaman: Beranda, Produk, Tentang Kami (outlet digabung). Kontak dihapus; Outlet terpisah, Proyek, dan Kontak ditunda. Ide menu Produk berbentuk dropdown kategori dikerjakan di B5. Build berhasil (beranda, /tentang, 404). Belum di-commit. Langkah berikutnya: B3, file data contoh.
 - 2026-11-25: Logo asli Galaxy Baja dipasang di header (menyamping, header putih, tulisan hitam) dan simbol G oranye jadi ikon tab. Oranye disamakan dengan logo (#FF6600), teks tombol utama jadi hitam. Dicek di panel browser: tampilan PC dan HP, menu HP, footer. Belum di-commit. Langkah berikutnya: B3, file data contoh.
+- 2026-11-25: B3 selesai. File data contoh kontak, outlet (2 outlet palsu), produk (8 kategori) dan rumus link WhatsApp. `astro check` 0 error, build berhasil. Tampilan belum berubah. Muncul ide keranjang ke WhatsApp; menunggu keputusan. Belum di-commit. Langkah berikutnya: B4 Beranda.
+- 2026-11-25: Diputuskan memakai "Daftar Tanya" (keranjang tanpa harga, dikirim ke WhatsApp). `CLAUDE.md` disesuaikan. Dikerjakan di B5. Belum di-commit. Langkah berikutnya: B4 Beranda.
