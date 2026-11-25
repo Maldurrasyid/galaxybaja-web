@@ -1,0 +1,189 @@
+---
+// Kolom cari produk. Data SKU (/cari.json, dari src/data/sku.csv) baru diunduh saat kolom disentuh.
+// Setiap hasil punya tombol "Tanya" ke WhatsApp utama. Kalau tidak ketemu, muncul tombol
+// untuk menanyakan kata yang diketik lewat WhatsApp.
+// Nanti (B5): hasil bisa ditambah ke "Daftar Tanya" dan mengarah ke halaman Produk.
+import { Icon } from 'astro-icon/components';
+import { kontak, pesanWhatsApp } from '~/data/kontak';
+import { waLink } from '~/utils/whatsapp';
+import { getAsset } from '~/utils/permalinks';
+
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+
+const ISIAN = '{produk}';
+---
+
+<cari-produk
+  class:list={['relative mx-auto block w-full max-w-xl text-left', className]}
+  data-sumber={getAsset('/cari.json')}
+  data-wa={waLink(kontak.whatsappUtama)}
+  data-pesan={pesanWhatsApp.produk(ISIAN)}
+  data-isian={ISIAN}
+>
+  <form role="search" class="relative" action="#" onsubmit="return false">
+    <label for="cari-produk-input" class="sr-only">Cari produk</label>
+    <Icon
+      name="tabler:search"
+      class="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-muted"
+      aria-hidden="true"
+    />
+    <input
+      id="cari-produk-input"
+      type="search"
+      autocomplete="off"
+      enterkeyhint="search"
+      placeholder="Cari produk, mis. hollow 40x40"
+      aria-controls="cari-produk-hasil"
+      class="w-full rounded-full border border-gray-300 bg-white py-3 pr-4 pl-12 text-base shadow-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/30"
+    />
+  </form>
+  <div
+    id="cari-produk-hasil"
+    aria-live="polite"
+    class="absolute inset-x-0 top-full z-30 mt-2 hidden max-h-[60vh] overflow-y-auto rounded-lg border border-gray-200 bg-white shadow-lg"
+  >
+  </div>
+</cari-produk>
+
+<script>
+  type Baris = { k: string; j: string; m: string; u: string; s: string; c: string };
+  type Siap = Baris & { teks: string; utama: string };
+
+  const MAKS_HASIL = 8;
+
+  // Menyamakan cara tulis: huruf kecil, '×' jadi 'x', '0,35' jadi '0.35', '40x40' jadi '40 x 40'.
+  const normal = (s: string) =>
+    s
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '')
+      .replace(/×/g, 'x')
+      .replace(/(\d),(\d)/g, '$1.$2')
+      .replace(/(\d)\s*x\s*(?=\d)/g, '$1 x ')
+      .replace(/[^a-z0-9.]+/g, ' ')
+      .trim();
+
+  class CariProduk extends HTMLElement {
+    private data: Siap[] | null = null;
+    private memuat: Promise<void> | null = null;
+    private input!: HTMLInputElement;
+    private kotak!: HTMLElement;
+
+    connectedCallback() {
+      this.input = this.querySelector('input')!;
+      this.kotak = this.querySelector('#cari-produk-hasil')!;
+
+      this.input.addEventListener('focus', () => this.muat());
+      this.input.addEventListener('input', () => this.cari());
+      this.input.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') this.tutup();
+      });
+      document.addEventListener('click', (e) => {
+        if (!this.contains(e.target as Node)) this.tutup();
+      });
+    }
+
+    private muat() {
+      this.memuat ??= fetch(this.dataset.sumber!)
+        .then((r) => r.json())
+        .then((baris: Baris[]) => {
+          this.data = baris.map((b) => ({
+            ...b,
+            teks: normal([b.k, b.j, b.m, b.u, b.c].join(' ')),
+            utama: normal([b.j, b.m].join(' ')),
+          }));
+        })
+        .catch(() => {
+          this.data = [];
+        });
+      return this.memuat;
+    }
+
+    private linkWa(produk: string) {
+      const pesan = this.dataset.pesan!.replace(this.dataset.isian!, produk);
+      return `${this.dataset.wa}?text=${encodeURIComponent(pesan)}`;
+    }
+
+    private async cari() {
+      const kata = this.input.value.trim();
+      if (kata.length < 2) return this.tutup();
+      await this.muat();
+      if (this.input.value.trim() !== kata) return; // pengunjung sudah mengetik lagi
+
+      // Ukuran seperti "40 x 40" dicocokkan utuh (supaya tidak ikut menampilkan "20 x 40"),
+      // kata lain cukup terkandung di nama, merk, ukuran, atau kata kunci.
+      let sisa = normal(kata);
+      const ukuran: string[] = [];
+      sisa = sisa.replace(/\d+(?:\.\d+)?(?: x \d+(?:\.\d+)?)+/g, (u) => {
+        ukuran.push(` ${u} `);
+        return ' ';
+      });
+      const potongan = sisa.split(' ').filter(Boolean);
+      const cocok = (this.data ?? [])
+        .filter((d) => ukuran.every((u) => ` ${d.teks} `.includes(u)) && potongan.every((p) => d.teks.includes(p)))
+        .map((d) => ({ d, nilai: potongan.filter((p) => d.utama.includes(p)).length }))
+        .sort((a, b) => b.nilai - a.nilai)
+        .map((x) => x.d);
+
+      this.tampilkan(kata, cocok);
+    }
+
+    private tampilkan(kata: string, cocok: Siap[]) {
+      this.kotak.replaceChildren();
+
+      if (cocok.length === 0) {
+        const kosong = document.createElement('div');
+        kosong.className = 'p-4 text-sm';
+        const teks = document.createElement('p');
+        teks.className = 'text-muted';
+        teks.textContent = `"${kata}" belum ada di daftar. Tanyakan langsung, mungkin tersedia.`;
+        kosong.append(teks, this.tombolWa(`Tanya "${kata}" lewat WhatsApp`, kata, 'mt-3'));
+        this.kotak.append(kosong);
+      } else {
+        const daftar = document.createElement('ul');
+        for (const d of cocok.slice(0, MAKS_HASIL)) {
+          const nama = [d.j, d.m, d.u].filter(Boolean).join(' ');
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-3 border-b border-gray-100 px-4 py-3 last:border-b-0';
+          const info = document.createElement('div');
+          const judul = document.createElement('p');
+          judul.className = 'text-sm font-semibold text-heading';
+          judul.textContent = [d.j, d.m].filter(Boolean).join(' · ');
+          const rinci = document.createElement('p');
+          rinci.className = 'text-sm text-muted';
+          rinci.textContent = `${d.u} · per ${d.s}`;
+          info.append(judul, rinci);
+          li.append(info, this.tombolWa('Tanya', nama, 'shrink-0'));
+          daftar.append(li);
+        }
+        this.kotak.append(daftar);
+        if (cocok.length > MAKS_HASIL) {
+          const lagi = document.createElement('p');
+          lagi.className = 'px-4 py-2 text-xs text-muted';
+          lagi.textContent = `dan ${cocok.length - MAKS_HASIL} produk lain. Ketik lebih spesifik, mis. ukuran atau merk.`;
+          this.kotak.append(lagi);
+        }
+      }
+      this.kotak.classList.remove('hidden');
+    }
+
+    private tombolWa(label: string, produk: string, kelas: string) {
+      const a = document.createElement('a');
+      a.href = this.linkWa(produk);
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.className = `btn-primary !px-4 !py-1.5 text-sm ${kelas}`;
+      a.textContent = label;
+      return a;
+    }
+
+    private tutup() {
+      this.kotak.classList.add('hidden');
+    }
+  }
+
+  customElements.define('cari-produk', CariProduk);
+</script>

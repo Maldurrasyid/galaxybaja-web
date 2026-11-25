@@ -1,0 +1,31 @@
+kode;kategori;jenis;merk;ukuran;satuan;kata_kunci;tampil
+CONTOH-001;Atap;Atap UPVC;Merk A;Tebal 2 mm x 6 m;lembar;upvc, atap pvc, anti karat;ya
+CONTOH-002;Atap;Atap UPVC;Merk A;Tebal 3 mm x 6 m;lembar;upvc, atap pvc, anti karat;ya
+CONTOH-003;Atap;Atap Spandek;Merk B;Tebal 0,30 mm;meter;spandex, galvalum, zincalume, seng;ya
+CONTOH-004;Atap;Atap Spandek;Merk B;Tebal 0,35 mm;meter;spandex, galvalum, zincalume, seng;ya
+CONTOH-005;Atap;Atap Spandek;Merk C;Tebal 0,40 mm;meter;spandex, galvalum, zincalume, seng;ya
+CONTOH-006;Atap;Atap Poly (Polikarbonat);Merk D;Bening 6 mm x 2,1 x 11,8 m;lembar;polycarbonate, atap bening, solartuff;ya
+CONTOH-007;Atap;Tile PVC;Merk A;Merah 0,8 x 6 m;lembar;genteng pvc, atap genteng;ya
+CONTOH-008;Baja Ringan;Kanal C;Merk E;C 75 tebal 0,75 mm x 6 m;batang;canal c, kanal, rangka atap;ya
+CONTOH-009;Baja Ringan;Kanal C;Merk E;C 75 tebal 1,00 mm x 6 m;batang;canal c, kanal, rangka atap;ya
+CONTOH-010;Baja Ringan;Reng;Merk E;Tebal 0,45 mm x 6 m;batang;reng baja ringan;ya
+CONTOH-011;Besi Profil;Besi Hollow;Merk F;20 x 40 x 1,2 mm x 6 m;batang;holo, hollow galvanis, besi kotak;ya
+CONTOH-012;Besi Profil;Besi Hollow;Merk F;40 x 40 x 1,2 mm x 6 m;batang;holo, hollow galvanis, besi kotak;ya
+CONTOH-013;Besi Profil;Besi Hollow;Merk F;40 x 60 x 1,4 mm x 6 m;batang;holo, hollow galvanis, besi kotak;ya
+CONTOH-014;Besi Profil;Besi Siku;Merk G;30 x 30 x 3 mm x 6 m;batang;siku, besi l, angle;ya
+CONTOH-015;Besi Profil;Besi Siku;Merk G;50 x 50 x 5 mm x 6 m;batang;siku, besi l, angle;ya
+CONTOH-016;Besi Profil;Besi CNP;Merk G;CNP 100 x 50 x 2,3 mm x 6 m;batang;kanal c besi, cnp;ya
+CONTOH-017;Besi Profil;Besi UNP;Merk G;UNP 100 x 50 x 5 mm x 6 m;batang;unp, kanal u;ya
+CONTOH-018;Besi Beton;Besi Beton Polos;Merk H;8 mm x 12 m;batang;besi polos, besi cor, tulangan;ya
+CONTOH-019;Besi Beton;Besi Beton Polos;Merk H;10 mm x 12 m;batang;besi polos, besi cor, tulangan;ya
+CONTOH-020;Besi Beton;Besi Beton Ulir;Merk H;13 mm x 12 m;batang;besi ulir, deform, besi cor, tulangan;ya
+CONTOH-021;Besi Beton;Besi Beton Ulir;Merk H;16 mm x 12 m;batang;besi ulir, deform, besi cor, tulangan;ya
+CONTOH-022;Wiremesh;Wiremesh Lembaran;Merk I;M6 2,1 x 5,4 m;lembar;wire mesh, besi jaring, jaring cor;ya
+CONTOH-023;Wiremesh;Wiremesh Lembaran;Merk I;M8 2,1 x 5,4 m;lembar;wire mesh, besi jaring, jaring cor;ya
+CONTOH-024;Wiremesh;Wiremesh Roll;Merk I;M5 2,1 x 54 m;roll;wire mesh, besi jaring, jaring cor;ya
+CONTOH-025;Bondek;Bondek;Merk J;Tebal 0,75 mm x 6 m;lembar;bondeck, floordeck, dak, cor lantai;ya
+CONTOH-026;Plafon PVC;Plafon PVC;Merk K;Lebar 20 cm x 4 m motif kayu;batang;plafon, pvc, ceiling;ya
+CONTOH-027;Plafon PVC;Plafon PVC;Merk K;Lebar 20 cm x 4 m putih polos;batang;plafon, pvc, ceiling;ya
+CONTOH-028;Aksesoris dan Pengikat;Baut dan Sekrup;Merk L;Sekrup baja ringan 10 x 16 mm;pcs;skrup, roofing, baut;ya
+CONTOH-029;Aksesoris dan Pengikat;Kawat Bendrat;Merk L;Gulungan 25 kg;roll;kawat ikat, bendrat;ya
+CONTOH-030;Aksesoris dan Pengikat;Paku;Merk L;5 cm;kg;paku kayu, paku beton;tidak
