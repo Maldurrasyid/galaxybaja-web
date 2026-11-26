@@ -34,4 +34,6 @@ export const pesanWhatsApp = {
   produk: (namaProduk: string) => `Halo ${kontak.namaUsaha}, saya mau tanya stok dan harga ${namaProduk}.`,
   outlet: (namaOutlet: string) => `Halo ${kontak.namaUsaha} ${namaOutlet}, saya mau tanya produk.`,
   penawaran: () => `Halo ${kontak.namaUsaha}, saya mau minta penawaran harga untuk proyek.`,
+  /** Baris pertama pesan dari keranjang; di bawahnya otomatis ditambah daftar barang dan catatan. */
+  keranjang: () => `Halo ${kontak.namaUsaha}, saya mau tanya stok dan harga:`,
 };

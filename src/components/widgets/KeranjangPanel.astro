@@ -1,0 +1,176 @@
+---
+// Pop-up keranjang (panel dari kanan) + bar keranjang di bawah layar HP.
+// Isi keranjang disusun jadi satu pesan WhatsApp ke nomor utama. Tidak ada harga dan tidak ada pembayaran.
+import { Icon } from 'astro-icon/components';
+import { kontak, pesanWhatsApp } from '~/data/kontak';
+import { getPermalink } from '~/utils/permalinks';
+import { waLink } from '~/utils/whatsapp';
+---
+
+<keranjang-panel data-wa={waLink(kontak.whatsappUtama)} data-pembuka={pesanWhatsApp.keranjang()}>
+  <dialog
+    aria-labelledby="judul-keranjang"
+    class="m-0 ml-auto h-dvh max-h-dvh w-full max-w-md bg-white p-0 text-default shadow-2xl backdrop:bg-black/40"
+  >
+    <div class="flex h-full flex-col">
+      <div class="flex items-center justify-between border-b border-gray-200 px-4 py-3">
+        <h2 id="judul-keranjang" class="text-lg font-bold">Keranjang</h2>
+        <button
+          type="button"
+          data-tutup
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-gray-100"
+          aria-label="Tutup keranjang"
+        >
+          <Icon name="tabler:x" class="h-6 w-6" aria-hidden="true" />
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-4 py-3">
+        <div data-kosong class="py-10 text-center">
+          <Icon name="tabler:shopping-cart" class="mx-auto h-12 w-12 text-gray-300" aria-hidden="true" />
+          <p class="mt-3 text-muted">Keranjang masih kosong.</p>
+          <a href={getPermalink('/produk')} data-tutup class="btn-primary mt-4 !py-2 text-sm">Lihat produk</a>
+        </div>
+        <ul data-daftar class="divide-y divide-gray-100"></ul>
+        <div data-isi hidden class="mt-4">
+          <label for="catatan-keranjang" class="text-sm font-medium">Catatan (boleh dikosongkan)</label>
+          <textarea
+            id="catatan-keranjang"
+            rows="3"
+            maxlength="500"
+            placeholder="Mis. untuk proyek di Bekasi, dikirim minggu depan"
+            class="mt-1 w-full rounded-lg border border-gray-300 p-2.5 text-base outline-none focus:border-primary focus:ring-2 focus:ring-primary/30"
+          ></textarea>
+          <button type="button" data-kosongkan class="mt-2 text-sm text-muted underline hover:text-link">
+            Kosongkan keranjang
+          </button>
+        </div>
+      </div>
+
+      <div data-isi hidden class="border-t border-gray-200 px-4 py-3">
+        <a data-kirim target="_blank" rel="noopener noreferrer" class="btn-primary w-full !py-3">
+          <Icon name="tabler:brand-whatsapp" class="mr-1.5 h-5 w-5" aria-hidden="true" />
+          Tanya harga via WhatsApp
+        </a>
+        <p class="mt-2 text-center text-xs text-muted">Harga dan stok dikonfirmasi admin lewat WhatsApp.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Bar keranjang di bawah layar HP, muncul kalau keranjang berisi -->
+  <div
+    data-bar
+    hidden
+    class="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/95 px-4 py-3 shadow-[0_-8px_24px_rgb(0_0_0/0.08)] backdrop-blur lg:hidden"
+  >
+    <div class="mx-auto flex max-w-3xl items-center justify-between gap-3">
+      <p class="flex items-center gap-2 text-sm font-medium text-heading">
+        <Icon name="tabler:shopping-cart" class="h-5 w-5" aria-hidden="true" />
+        <span data-bar-teks></span>
+      </p>
+      <button type="button" data-bar-buka class="btn-primary shrink-0 !px-5 !py-2.5 text-sm">Lihat keranjang</button>
+    </div>
+  </div>
+</keranjang-panel>
+
+<style is:global>
+  /* Dialog keranjang menempel di kanan, setinggi layar. */
+  keranjang-panel dialog[open] {
+    display: block;
+  }
+  /* Saat keranjang berisi: bar keranjang menggantikan bar "Chat WhatsApp", dan halaman diberi ruang di bawah. */
+  @media (max-width: 1023.98px) {
+    body.ada-keranjang {
+      padding-bottom: 4.5rem;
+    }
+    body.ada-keranjang aw-sticky-cta {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  import '~/utils/elemen-tombol-keranjang';
+  import { aturJumlah, isiKeranjang, kosongkanKeranjang, susunPesan, EVENT_BUKA, EVENT_UBAH } from '~/utils/keranjang';
+
+  class KeranjangPanel extends HTMLElement {
+    private dialog!: HTMLDialogElement;
+    private perbarui = () => this.tampilkan();
+    private buka = () => {
+      this.tampilkan();
+      if (!this.dialog.open) this.dialog.showModal();
+    };
+
+    connectedCallback() {
+      this.dialog = this.querySelector('dialog')!;
+      for (const t of this.querySelectorAll('[data-tutup]')) t.addEventListener('click', () => this.dialog.close());
+      // Klik di area gelap di luar panel = tutup.
+      this.dialog.addEventListener('click', (e) => {
+        if (e.target === this.dialog) this.dialog.close();
+      });
+      this.querySelector('[data-kosongkan]')!.addEventListener('click', () => {
+        if (confirm('Kosongkan semua barang di keranjang?')) kosongkanKeranjang();
+      });
+      this.querySelector('#catatan-keranjang')!.addEventListener('input', () => this.perbaruiLink());
+      this.querySelector('[data-bar-buka]')!.addEventListener('click', this.buka);
+
+      window.addEventListener(EVENT_UBAH, this.perbarui);
+      window.addEventListener(EVENT_BUKA, this.buka);
+      this.tampilkan();
+    }
+
+    disconnectedCallback() {
+      window.removeEventListener(EVENT_UBAH, this.perbarui);
+      window.removeEventListener(EVENT_BUKA, this.buka);
+      document.body.classList.remove('ada-keranjang');
+    }
+
+    private perbaruiLink() {
+      const catatan = this.querySelector<HTMLTextAreaElement>('#catatan-keranjang')!.value;
+      const pesan = susunPesan(this.dataset.pembuka!, catatan);
+      this.querySelector<HTMLAnchorElement>('[data-kirim]')!.href =
+        `${this.dataset.wa}?text=${encodeURIComponent(pesan)}`;
+    }
+
+    private tampilkan() {
+      const isi = isiKeranjang();
+      const ada = isi.length > 0;
+      this.querySelector<HTMLElement>('[data-kosong]')!.hidden = ada;
+      for (const el of this.querySelectorAll<HTMLElement>('[data-isi]')) el.hidden = !ada;
+      this.querySelector<HTMLElement>('[data-bar]')!.hidden = !ada;
+      this.querySelector('[data-bar-teks]')!.textContent = `${isi.length} barang di keranjang`;
+      document.body.classList.toggle('ada-keranjang', ada);
+
+      const daftar = this.querySelector<HTMLUListElement>('[data-daftar]')!;
+      daftar.replaceChildren(
+        ...isi.map((x) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-3 py-3';
+          const info = document.createElement('div');
+          info.className = 'min-w-0 flex-1';
+          const nama = document.createElement('p');
+          nama.className = 'text-sm font-semibold text-heading';
+          nama.textContent = x.nama;
+          const rinci = document.createElement('p');
+          rinci.className = 'text-xs text-muted';
+          rinci.textContent = `${x.jenis} · per ${x.satuan}`;
+          const hapus = document.createElement('button');
+          hapus.type = 'button';
+          hapus.className = 'mt-1 text-xs text-muted underline hover:text-link';
+          hapus.textContent = 'Hapus';
+          hapus.addEventListener('click', () => aturJumlah(x, 0));
+          info.append(nama, rinci, hapus);
+
+          const tombol = document.createElement('tombol-keranjang');
+          tombol.className = 'block w-28 shrink-0';
+          Object.assign(tombol.dataset, { nama: x.nama, jenis: x.jenis, satuan: x.satuan });
+          li.append(info, tombol);
+          return li;
+        })
+      );
+      if (ada) this.perbaruiLink();
+    }
+  }
+
+  if (!customElements.get('keranjang-panel')) customElements.define('keranjang-panel', KeranjangPanel);
+</script>

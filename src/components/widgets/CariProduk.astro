@@ -1,6 +1,6 @@
 ---
 // Kolom cari produk. Data SKU (/cari.json, dari src/data/sku.csv) baru diunduh saat kolom disentuh.
-// Setiap hasil punya tombol "Tanya" ke WhatsApp utama. Kalau tidak ketemu, muncul tombol
+// Setiap hasil punya tombol "+ Keranjang". Kalau tidak ketemu, muncul tombol
 // untuk menanyakan kata yang diketik lewat WhatsApp.
 // Nanti (B5): hasil bisa ditambah ke "Daftar Tanya" dan mengarah ke halaman Produk.
 import { Icon } from 'astro-icon/components';
@@ -49,22 +49,13 @@ const ISIAN = '{produk}';
 </cari-produk>
 
 <script>
+  import { normal, buatPencocok } from '~/utils/pencarian';
+  import '~/utils/elemen-tombol-keranjang';
+
   type Baris = { k: string; j: string; n: string; s: string; c: string };
   type Siap = Baris & { teks: string; utama: string };
 
   const MAKS_HASIL = 8;
-
-  // Menyamakan cara tulis: huruf kecil, '×' jadi 'x', '0,35' jadi '0.35', '40x40' jadi '40 x 40'.
-  const normal = (s: string) =>
-    s
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[̀-ͯ]/g, '')
-      .replace(/×/g, 'x')
-      .replace(/(\d),(\d)/g, '$1.$2')
-      .replace(/(\d)\s*x\s*(?=\d)/g, '$1 x ')
-      .replace(/[^a-z0-9.]+/g, ' ')
-      .trim();
 
   class CariProduk extends HTMLElement {
     private data: Siap[] | null = null;
@@ -113,17 +104,10 @@ const ISIAN = '{produk}';
       await this.muat();
       if (this.input.value.trim() !== kata) return; // pengunjung sudah mengetik lagi
 
-      // Ukuran seperti "40 x 40" dicocokkan utuh (supaya tidak ikut menampilkan "20 x 40"),
-      // kata lain cukup terkandung di nama, merk, ukuran, atau kata kunci.
-      let sisa = normal(kata);
-      const ukuran: string[] = [];
-      sisa = sisa.replace(/\d+(?:\.\d+)?(?: x \d+(?:\.\d+)?)+/g, (u) => {
-        ukuran.push(` ${u} `);
-        return ' ';
-      });
-      const potongan = sisa.split(' ').filter(Boolean);
+      const cocokDengan = buatPencocok(kata);
+      const potongan = normal(kata).split(' ').filter(Boolean);
       const cocok = (this.data ?? [])
-        .filter((d) => ukuran.every((u) => ` ${d.teks} `.includes(u)) && potongan.every((p) => d.teks.includes(p)))
+        .filter((d) => cocokDengan(d.teks))
         .map((d) => ({ d, nilai: potongan.filter((p) => d.utama.includes(p)).length }))
         .sort((a, b) => b.nilai - a.nilai)
         .map((x) => x.d);
@@ -155,7 +139,10 @@ const ISIAN = '{produk}';
           rinci.className = 'text-sm text-muted';
           rinci.textContent = `${d.j} · per ${d.s}`;
           info.append(judul, rinci);
-          li.append(info, this.tombolWa('Tanya', d.n, 'shrink-0'));
+          const tombol = document.createElement('tombol-keranjang');
+          tombol.className = 'block w-32 shrink-0';
+          Object.assign(tombol.dataset, { nama: d.n, jenis: d.j, satuan: d.s });
+          li.append(info, tombol);
           daftar.append(li);
         }
         this.kotak.append(daftar);

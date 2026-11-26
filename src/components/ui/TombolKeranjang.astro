@@ -1,0 +1,19 @@
+---
+// Tombol "+ Keranjang" untuk satu barang. Setelah ditekan berubah jadi pengatur jumlah [− 2 +].
+// Elemen <tombol-keranjang> juga dipakai oleh hasil kolom cari (dibuat lewat JavaScript).
+interface Props {
+  nama: string;
+  jenis: string;
+  satuan: string;
+  class?: string;
+}
+const { nama, jenis, satuan, class: className = '' } = Astro.props;
+---
+
+<tombol-keranjang class:list={['block', className]} data-nama={nama} data-jenis={jenis} data-satuan={satuan}>
+  <button type="button" class="btn-primary w-full !px-3 !py-2 text-sm">+ Keranjang</button>
+</tombol-keranjang>
+
+<script>
+  import '~/utils/elemen-tombol-keranjang';
+</script>

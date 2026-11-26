@@ -1,0 +1,46 @@
+---
+// Tombol ikon keranjang (di header) dengan angka jumlah barang. Menekannya membuka pop-up keranjang.
+import { Icon } from 'astro-icon/components';
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<buka-keranjang class:list={['inline-flex', className]}>
+  <button
+    type="button"
+    class="relative inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-gray-100"
+    aria-label="Buka keranjang"
+  >
+    <Icon name="tabler:shopping-cart" class="h-6 w-6" aria-hidden="true" />
+    <span
+      data-angka
+      hidden
+      class="absolute -top-0.5 -right-0.5 min-w-5 rounded-full bg-primary px-1 text-center text-xs leading-5 font-bold text-black"
+    ></span>
+  </button>
+</buka-keranjang>
+
+<script>
+  import { bukaKeranjang, jumlahJenisBarang, EVENT_UBAH } from '~/utils/keranjang';
+
+  class BukaKeranjang extends HTMLElement {
+    private perbarui = () => {
+      const n = jumlahJenisBarang();
+      const angka = this.querySelector<HTMLElement>('[data-angka]')!;
+      angka.hidden = n === 0;
+      angka.textContent = String(n);
+      this.querySelector('button')!.setAttribute('aria-label', n ? `Buka keranjang, ${n} barang` : 'Buka keranjang');
+    };
+    connectedCallback() {
+      this.querySelector('button')!.addEventListener('click', bukaKeranjang);
+      this.perbarui();
+      window.addEventListener(EVENT_UBAH, this.perbarui);
+    }
+    disconnectedCallback() {
+      window.removeEventListener(EVENT_UBAH, this.perbarui);
+    }
+  }
+  if (!customElements.get('buka-keranjang')) customElements.define('buka-keranjang', BukaKeranjang);
+</script>

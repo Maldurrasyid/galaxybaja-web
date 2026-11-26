@@ -3,7 +3,7 @@
 ## Status saat ini
 
 - Tahap: B, membangun
-- Langkah berikutnya: B5b halaman Produk (kategori → jenis → daftar barang)
+- Langkah berikutnya: B5c dropdown menu kategori. Setelah itu: kurasi Plafon (lihat Catatan terbuka)
 
 ## Tahap A: Persiapan teknis
 
@@ -84,9 +84,9 @@ Disetujui 2026-11-20, direvisi 2026-11-25. Satu langkah per permintaan. Setiap l
 - [ ] **B5. Produk (katalog).** Dipecah karena SKU ada ratusan (kategori, merk, jenis, ukuran):
   - [x] **B5a. Penyimpanan SKU.** (selesai 2026-11-25) `src/data/sku.csv` (satu baris = satu SKU, diisi dari Excel/export Accurate, tanpa harga dan stok), panduan di `src/data/README.md`, pembaca `src/utils/sku.ts` (build gagal dengan nomor baris kalau isian salah). Data masih 30 SKU contoh.
   - [x] **Impor Accurate.** (selesai 2026-11-26) `scripts/impor-accurate.mjs` (baca .xlsx tanpa paket baru, tidak membaca kolom biaya), `pemetaan-kategori.csv` (51 kategori), `ganti-nama.csv`. Hasil: 779 dibaca, 6 stok 0/minus dan 69 kategori alat dilewati, 704 barang di `sku.csv`.
-  - [ ] **B5b. Halaman Produk.** Kategori → jenis, tabel SKU (merk, ukuran, satuan), saringan merk/ukuran, tombol tanya.
+  - [x] **B5b. Halaman Produk (etalase).** (selesai 2026-11-26, menunggu masukan) Bentuk etalase ala iBox: `/produk` (Semua Produk: contoh barang per kategori + "Lihat semua") dan `/produk/[kategori]` (8 halaman). Panel kategori di kiri (PC) / tombol geser (HP), tombol jenis, tombol seri untuk jenis >40 barang (kata pertama nama), kolom saring, 24 kotak per tampilan + "Tampilkan lebih banyak", tombol Tanya per barang. Foto: per jenis atau per kode di `src/assets/images/produk/`, sementara ikon pengganti. Kotak kategori beranda mengarah ke halaman etalase.
   - [ ] **B5c. Dropdown menu kategori** di header, mirip iBox.
-  - [ ] **B5d. Daftar Tanya** ke WhatsApp (tombol "+ Daftar" per SKU, ikon daftar di header).
+  - [x] **B5d. Keranjang ("Daftar Tanya").** (selesai 2026-11-26) Tombol Tanya per barang diganti "+ Keranjang" (berubah jadi pengatur jumlah). Ikon keranjang + angka di header, bar keranjang di bawah layar HP (menggantikan bar Chat WhatsApp saat berisi), pop-up keranjang: daftar, jumlah, hapus, catatan, tombol "Tanya harga via WhatsApp" ke WA utama. Disimpan di localStorage browser pengunjung saja. Hasil kolom cari juga pakai "+ Keranjang". Etalase 5 kotak per baris di PC lebar, 30 per tampilan.
   - [~] **B5e. Pencarian.** (beranda selesai 2026-11-25) Kolom cari di bagian pembuka beranda: data `/cari.json` dimuat saat kolom disentuh, ukuran seperti "40x40" dicocokkan utuh, tiap hasil punya tombol "Tanya" ke WhatsApp, kalau tidak ketemu muncul tombol tanya kata yang diketik. Sisa: pasang di halaman Produk, tombol "+ Daftar" dan link ke halaman Produk. Belum tahan salah ketik (opsi paket Fuse.js, perlu persetujuan).
 - [ ] **B6. Tentang Kami.** Cerita singkat, tim, armada, dan info outlet: alamat, jam buka, peta, petunjuk arah, area kirim, WhatsApp outlet.
 - [ ] **B7. Fitur pendukung.** Tombol WhatsApp melayang, SEO dan Open Graph, pengukur klik WhatsApp, halaman kebijakan privasi singkat berbahasa Indonesia.
@@ -96,7 +96,11 @@ Disetujui 2026-11-20, direvisi 2026-11-25. Satu langkah per permintaan. Setiap l
 - Sisa dari B1 yang belum dirapikan (tidak merusak): paket npm blog/embed di `package.json`, tipe Form/Contact di `src/types.d.ts`, koleksi `post` di `src/content.config.ts` (memunculkan peringatan "src/data/post does not exist" saat build), dan `src/layouts/MarkdownLayout.astro` (disimpan untuk halaman privasi di B7).
 - Isi Tentang Kami masih teks contoh AstroWind. Diganti di B6.
 - Beranda: teks "Kenapa Galaxy Baja" dan foto pembuka (Unsplash) masih contoh; perlu dicek/diganti pemilik. Data terstruktur Google (`StructuredData`) di beranda dirapikan di B7.
-- Link kategori di beranda mengarah ke `/produk#kategori` yang masih 404 sampai B5.
+- Menu "Produk" di header belum tersorot saat membuka `/produk/[kategori]` (hanya cocok persis `/produk`). Dibereskan di B5c.
+- Kurasi Plafon (belum dieksekusi, 2026-11-26): ide pemilik menyederhanakan panel plafon jadi 3 merk: SAGE (8 mm, glossy/regular), DR HOUZ (8 mm, doff, premium), ADARON (7 mm). ADARON 7 mm adalah segmen baru (wajar belum ada penjualan); ADARON 8 mm stok lama. Nama barang di Accurate tidak menyebut ketebalan, jadi perlu daftar kode/seri ADARON yang 7 mm. Belum diputuskan: kelompok A dikeluarkan hanya di Plafon atau semua kategori; LIS, WPC, Wallboard disarankan tetap tampil. Ide tampilan: satu kotak per merk+panjang, motif dipilih di dalamnya.
+- Label di website "Keranjang", sedangkan `CLAUDE.md` menyebutnya "Daftar Tanya" (fiturnya sama).
+- Seri dari kata pertama nama kadang kasar (mis. "DR" untuk DR HOUZ dan DR SHIELD, "LIS" bukan merk).
+- Barang di luar laporan stok (mis. pre-order kelompok B) belum bisa ditambah manual: `sku.csv` ditulis ulang setiap impor. Perlu file tambahan kalau nanti dibutuhkan.
 - `CLAUDE.md` masih menyebut 6 halaman. Perlu disesuaikan dengan keputusan 3 halaman.
 - Ada `CLAUDE.md` lain di folder induk `C:\WEBSITE PROJECT\` yang masih berisi `[ISI NAMA TEMPLATE]`. Perlu diputuskan: dihapus atau disamakan.
 
@@ -115,3 +119,5 @@ Format: tanggal, apa yang dikerjakan, keputusan, langkah berikutnya.
 - 2026-11-25: B5a (penyimpanan SKU dalam CSV) dan pencarian di beranda selesai. Dicek di HP dan PC: "holo 40x40", "spandex 0,35", "besi cor", "wire mesh", "galvalum" memberi hasil benar; kata yang tidak ada memunculkan tombol WhatsApp. B4 dan B5a di-commit dan di-push (45ef39e, e53949b). Langkah berikutnya: export Accurate, lalu B5b.
 - 2026-11-26: Export Accurate stok (779 barang, 51 kategori, dengan kode dan satuan) dan penjualan Sep–Nov dianalisa (di luar kode website). Disepakati kode supplier dibuang dari nama tampil. Langkah berikutnya: pemilik mengisi/menyetujui tabel pemetaan kategori, lalu script pengubah export Accurate → sku.csv, lalu B5b.
 - 2026-11-26: Data asli masuk. Impor Accurate dibuat; 704 barang tampil di pencarian beranda dan kotak kategori. Format `sku.csv` diganti (kolom `nama` menggantikan merk/ukuran). `*.xlsx` diabaikan Git. Dicek di HP dan PC. Belum di-commit. Langkah berikutnya: B5b.
+- 2026-11-26: B5b etalase selesai. Dicek di HP (2 kolom, tombol geser, kategori aktif otomatis terlihat) dan PC (panel kiri, 4 kolom); saring jenis/seri/kata dan "Tampilkan lebih banyak" bekerja. Halaman terberat (Plafon dan Interior, 378 barang) sekitar 20 KB terkompresi. Belum di-commit.
+- 2026-11-26: Etalase 5 per baris dan keranjang (B5d) selesai. Dicek di HP dan PC: tambah/kurang, hapus, pindah halaman (isi tetap), tambah dari kolom cari, pesan WhatsApp tersusun dengan catatan. Belum di-commit.
