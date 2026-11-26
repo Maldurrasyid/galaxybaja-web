@@ -61,6 +61,8 @@ Disetujui 2026-11-20, direvisi 2026-11-25. Satu langkah per permintaan. Setiap l
 - Kurasi Plafon (2026-11-26): di kategori Accurate PLAFON PVC, panel plafon hanya SAGE (8 mm · glossy / regular), DR HOUZ (8 mm · doff · premium), ADARON (7 mm, semua tampil). Homefon, PVC SG, Hyperfone, Nusa, Pandawa, Plafon PVC PCD (Chiara) disembunyikan. Barang lain di PLAFON PVC hanya tampil kalau laku di periode laporan penjualan (`hanya_yang_laku`). LIS, WPC, Wallboard, dll. tetap tampil kalau laku. Hasil: 351 → 191 barang; total website 544 barang. Impor sekarang memakai 2 file: stok dan penjualan.
 - Tombol jenis Plafon dan Interior (2026-11-26, lewat `kelompok.csv`): Plafon PVC 82 (SAGE, DR HOUZ, ADARON) · Lis 60 · WPC 21 · Hollo Plafon 18 · Wallboard 9 · Papan Plafon 4 · Lain-lain 24 (Kasa, Compon, Rangka Partisi, Marmer, Walpanel, SPC, Hollo partisi, Vinyl, Ornamen, Aksesoris clip, A Plus). "Lain-lain" selalu paling akhir.
 
+- Deskripsi dan foto per barang diisi tim di Google Sheet "Info Barang" (2026-11-26). Link "Publikasikan ke web" (CSV) disimpan di `.env` (`SHEET_INFO_BARANG_URL`); `npm run dev`/`build` menarik sheet ke `src/data/info-barang.csv` (cadangan). Kolom harga disiapkan di sheet tapi tidak disimpan/ditampilkan sampai kebijakan harga diputuskan.
+
 ### Keputusan identitas
 
 - Warna: oranye logo #FF6600 (tombol utama dengan teks hitam, aksen) dan hitam (teks, tombol saat disentuh). Teks link memakai oranye lebih gelap supaya terbaca. Bagian berlatar hitam boleh dipakai.
@@ -101,6 +103,7 @@ Disetujui 2026-11-20, direvisi 2026-11-25. Satu langkah per permintaan. Setiap l
 - Isi Tentang Kami masih teks contoh AstroWind. Diganti di B6.
 - Beranda: teks "Kenapa Galaxy Baja" dan foto pembuka (Unsplash) masih contoh; perlu dicek/diganti pemilik. Data terstruktur Google (`StructuredData`) di beranda dirapikan di B7.
 - ADARON: semua 14 barang ditampilkan dengan keterangan "7 mm" (aturan `selalu`). Pemilik akan menandai mana yang bukan 7 mm (nama di Accurate tidak menyebut ketebalan); sembunyikan lewat `aturan-tampil.csv` atau kolom `tampil` di `sku.csv`. Ide tampilan "satu kotak per merk + panjang, motif dipilih di dalamnya" belum dikerjakan.
+- Sheet "Info Barang" belum dibuat pemilik: import `bahan-sheet/info-barang-awal.csv` ke Google Sheets, publikasikan ke web (CSV), isi link di `.env`. Deskripsi belum tampil di website: perlu pop-up detail barang (langkah berikutnya). Hosting juga perlu variabel `SHEET_INFO_BARANG_URL` (Node 22+ untuk `--env-file-if-exists`).
 - Label di website "Keranjang", sedangkan `CLAUDE.md` menyebutnya "Daftar Tanya" (fiturnya sama).
 - Seri dari kata pertama nama kadang kasar (mis. "DR" untuk DR HOUZ dan DR SHIELD, "LIS" bukan merk).
 - Barang di luar laporan stok (mis. pre-order kelompok B) belum bisa ditambah manual: `sku.csv` ditulis ulang setiap impor. Perlu file tambahan kalau nanti dibutuhkan.
@@ -130,3 +133,4 @@ Format: tanggal, apa yang dikerjakan, keputusan, langkah berikutnya.
 - 2026-11-26: Kelompok baru di Plafon dan Interior (Lis, WPC, Wallboard, Lain-lain) lewat `kelompok.csv` dan kolom `kelompok` di `sku.csv`. Tombol seri disembunyikan kalau hanya satu seri. Dicek di HP dan PC; "kasa" tetap ketemu di kolom cari. Belum di-commit (bersama B5c dan kurasi Plafon).
 - 2026-11-26: Elemen oranye diberi sudut 2 px (`--aw-radius-aksen`, kelas `rounded-aksen`). Tombol keranjang di kotak barang sejajar di bawah (dicek di HP dan PC, termasuk baris dengan nama 1 dan 2 baris). Belum di-commit.
 - 2026-11-26: Sudut elemen oranye diubah dari 2 px ke bulat penuh (9999px) sesuai permintaan. Dicek di HP. Belum di-commit.
+- 2026-11-26: Penghubung Google Sheet "Info Barang" dibuat (`scripts/tarik-sheet.mjs`, `src/utils/info-barang.ts`). Diuji: tanpa link, link bukan Google, link 404, isi bukan CSV, tanpa kolom kode → build tetap jalan dengan salinan lama; data tiruan → foto tampil di kotak barang (HP dan PC), link Drive diubah jadi gambar, link rusak kembali ke ikon, harga tidak tersimpan, deskripsi bisa dicari. Data uji sudah dihapus. Belum di-commit.

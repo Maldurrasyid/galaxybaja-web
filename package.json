@@ -7,9 +7,9 @@
     "node": ">=22.22.3"
   },
   "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
-    "build": "astro build",
+    "dev": "npm run tarik-sheet && astro dev",
+    "start": "npm run tarik-sheet && astro dev",
+    "build": "npm run tarik-sheet && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "check": "npm run check:astro && npm run check:eslint && npm run check:prettier",
@@ -19,7 +19,8 @@
     "fix": "npm run fix:eslint && npm run fix:prettier",
     "fix:eslint": "eslint --fix .",
     "fix:prettier": "prettier -w .",
-    "impor": "node scripts/impor-accurate.mjs"
+    "impor": "node scripts/impor-accurate.mjs",
+    "tarik-sheet": "node --env-file-if-exists=.env scripts/tarik-sheet.mjs"
   },
   "dependencies": {
     "@astro-community/astro-embed-twitter": "^0.5.11",

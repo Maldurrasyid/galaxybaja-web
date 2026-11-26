@@ -1,5 +1,6 @@
 ---
-// Satu kotak barang di etalase: foto (atau ikon pengganti), nama, jenis, satuan, tombol + Keranjang.
+// Satu kotak barang di etalase: foto, nama, jenis, satuan, tombol + Keranjang.
+// Foto: link dari Google Sheet "Info Barang" → foto di src/assets/images/produk/ (per kode / per jenis) → ikon pengganti.
 // Tanpa harga: harga ditanyakan lewat WhatsApp.
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
@@ -24,7 +25,7 @@ const ikon = kategoriProduk.find((k) => k.slug === barang.kategori)?.ikon ?? 'ta
   class:list={['kartu-barang flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white', className]}
   data-jenis={barang.jenis}
   data-seri={barang.seri}
-  data-teks={normal([barang.nama, barang.jenis, ...barang.kataKunci].join(' '))}
+  data-teks={normal([barang.nama, barang.jenis, barang.deskripsi, ...barang.kataKunci].join(' '))}
   hidden={tersembunyi}
 >
   <div class="relative aspect-square bg-gray-100">
@@ -43,6 +44,20 @@ const ikon = kategoriProduk.find((k) => k.slug === barang.kategori)?.ikon ?? 'ta
           <Icon name={ikon} class="h-12 w-12 md:h-14 md:w-14" aria-hidden="true" />
           <span class="text-xs font-medium tracking-wide uppercase">{barang.jenis}</span>
         </div>
+      )
+    }
+    {
+      /* Foto dari Google Sheet ditaruh di atas. Kalau link-nya rusak, foto dihapus dan yang di bawahnya terlihat. */
+      barang.fotoUrl && (
+        <img
+          src={barang.fotoUrl}
+          alt={barang.nama}
+          class="absolute inset-0 h-full w-full bg-gray-100 object-cover"
+          loading="lazy"
+          decoding="async"
+          referrerpolicy="no-referrer"
+          onerror="this.remove()"
+        />
       )
     }
   </div>

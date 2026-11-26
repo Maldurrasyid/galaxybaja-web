@@ -84,3 +84,17 @@ Kalau ada isian yang salah, `npm run build` gagal dan menyebut nomor barisnya.
 ## `produk.ts`
 
 Nama kategori website, ringkasan, dan urutannya. Menambah kategori website baru dilakukan di sini dulu, baru dipakai di `pemetaan-kategori.csv`.
+
+## Google Sheet "Info Barang" (deskripsi dan foto per barang)
+
+Deskripsi dan foto per barang diisi tim di Google Sheet, bukan di file proyek. Dicocokkan lewat kolom `kode`.
+
+1. File awal untuk di-import ke Google Sheets: `bahan-sheet/info-barang-awal.csv` (kolom `kode`, `kategori`, `jenis`, `nama` sudah terisi; isi `deskripsi` dan `foto`).
+2. Di Google Sheets: **File → Bagikan → Publikasikan ke web** → pilih sheet → format **CSV** → salin link.
+3. Tempel link ke file `.env` (salin dari `.env.example`): `SHEET_INFO_BARANG_URL=https://docs.google.com/spreadsheets/...`
+4. Setiap `npm run dev` / `npm run build`, sheet ditarik otomatis ke `info-barang.csv` (salinan cadangan). Bisa juga manual: `npm run tarik-sheet`.
+
+- **Kolom `foto`**: link gambar `https://…`. Link Google Drive ("Bagikan → Siapa saja yang memiliki link") otomatis diubah jadi link gambar. Urutan foto: sheet → foto di `src/assets/images/produk/` (per kode / per jenis) → ikon pengganti. Link yang rusak otomatis kembali ke ikon pengganti.
+- **Kolom `harga`**: belum dipakai dan **tidak disimpan** ke proyek (website belum menampilkan harga; lihat `CLAUDE.md`).
+- Kalau link kosong, salah, atau internet mati: build tetap jalan dengan salinan terakhir.
+- ⚠️ Sheet yang dipublikasikan ke web bisa dibaca siapa saja yang punya link. Jangan isi data internal (harga modal, catatan supplier).

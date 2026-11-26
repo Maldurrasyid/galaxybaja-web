@@ -9,7 +9,7 @@ export function GET() {
     j: s.jenis,
     n: s.nama,
     s: s.satuan,
-    c: s.kataKunci.join(' '),
+    c: [s.deskripsi, ...s.kataKunci].join(' '),
   }));
   return new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } });
 }

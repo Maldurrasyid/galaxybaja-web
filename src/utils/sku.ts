@@ -3,6 +3,7 @@
 import isiCsv from '~/data/sku.csv?raw';
 import isiPemetaan from '~/data/pemetaan-kategori.csv?raw';
 import isiSeri from '~/data/seri.csv?raw';
+import isiInfoBarang from '~/data/info-barang.csv?raw';
 import { kategoriProduk } from '~/data/produk';
 import { csvKeObjek } from './csv';
 
@@ -20,6 +21,10 @@ export interface Sku {
   seri: string;
   /** Keterangan seri dari seri.csv, mis. '8 mm · glossy / regular'. Kosong kalau tidak ada. */
   keterangan: string;
+  /** Deskripsi dari Google Sheet "Info Barang" (info-barang.csv). Kosong kalau belum diisi. */
+  deskripsi: string;
+  /** Link foto dari Google Sheet "Info Barang". Kosong kalau belum diisi. */
+  fotoUrl: string;
 }
 
 const KOLOM_WAJIB = ['kode', 'kategori', 'jenis', 'nama', 'satuan', 'tampil'] as const;
@@ -49,6 +54,25 @@ function tentukanSeri(nama: string): Pick<Sku, 'seri' | 'keterangan'> {
   if (cocok) return { seri: cocok.nama, keterangan: cocok.keterangan };
   return { seri: nama.split(/\s+/)[0].toUpperCase(), keterangan: '' };
 }
+
+/**
+ * Merapikan link foto dari sheet. Link Google Drive ("…/file/d/ID/view") diubah jadi link gambar
+ * yang bisa ditampilkan. Selain https, link diabaikan.
+ */
+function rapikanLinkFoto(link: string): string {
+  const s = link.trim();
+  const idDrive = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/)?.[1];
+  if (idDrive) return `https://drive.google.com/thumbnail?id=${idDrive}&sz=w800`;
+  return /^https:\/\/\S+$/.test(s) ? s : '';
+}
+
+// Deskripsi dan foto per kode barang dari Google Sheet "Info Barang" (salinannya: info-barang.csv).
+const infoBarang = new Map(
+  csvKeObjek(isiInfoBarang).map(({ isi }) => [
+    (isi.kode ?? '').trim(),
+    { deskripsi: (isi.deskripsi ?? '').trim(), fotoUrl: rapikanLinkFoto(isi.foto ?? '') },
+  ])
+);
 
 function bacaSku(): Sku[] {
   const baris = csvKeObjek(isiCsv);
@@ -93,6 +117,8 @@ function bacaSku(): Sku[] {
       // supaya mis. "kasa plafon" tetap ketemu walaupun barangnya tampil di kelompok "Lain-lain".
       kataKunci: [...pisahKoma(isi.kata_kunci ?? ''), isi.jenis, ...(kataKunciJenis.get(rapikan(isi.jenis)) ?? [])],
       ...tentukanSeri(isi.nama),
+      deskripsi: infoBarang.get(isi.kode)?.deskripsi ?? '',
+      fotoUrl: infoBarang.get(isi.kode)?.fotoUrl ?? '',
     });
   }
 
