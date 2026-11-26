@@ -6,7 +6,7 @@ import { Icon } from 'astro-icon/components';
 import { kategoriProduk } from '~/data/produk';
 import { fotoBarang } from '~/utils/foto-produk';
 import { normal } from '~/utils/pencarian';
-import { seriBarang, type Sku } from '~/utils/sku';
+import type { Sku } from '~/utils/sku';
 import TombolKeranjang from '~/components/ui/TombolKeranjang.astro';
 
 interface Props {
@@ -23,7 +23,7 @@ const ikon = kategoriProduk.find((k) => k.slug === barang.kategori)?.ikon ?? 'ta
 <article
   class:list={['kartu-barang flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white', className]}
   data-jenis={barang.jenis}
-  data-seri={seriBarang(barang)}
+  data-seri={barang.seri}
   data-teks={normal([barang.nama, barang.jenis, ...barang.kataKunci].join(' '))}
   hidden={tersembunyi}
 >
@@ -48,6 +48,7 @@ const ikon = kategoriProduk.find((k) => k.slug === barang.kategori)?.ikon ?? 'ta
   </div>
   <div class="flex flex-1 flex-col p-3">
     <h3 class="line-clamp-2 text-sm leading-snug font-semibold text-heading" title={barang.nama}>{barang.nama}</h3>
+    {barang.keterangan && <p class="mt-1 text-xs font-medium text-link">{barang.keterangan}</p>}
     <p class="mt-1 text-xs text-muted">{barang.jenis} · per {barang.satuan}</p>
     <TombolKeranjang nama={barang.nama} jenis={barang.jenis} satuan={barang.satuan} class="mt-3" />
   </div>

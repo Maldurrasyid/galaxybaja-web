@@ -2,12 +2,20 @@
 //
 // Cara pakai:  npm run impor -- "C:\Users\...\GUDANG GALAXY DENGAN KODE.xlsx"
 //
+// Dengan file penjualan (wajib kalau ada kategori dengan hanya_yang_laku = ya):
+//   npm run impor -- "...GUDANG GALAXY DENGAN KODE.xlsx" "...Penjualan per barang.xlsx"
+// Dari file penjualan HANYA dibaca kode barang dan kuantitas, untuk menentukan barang mana yang laku.
+// Angka penjualan tidak ditulis ke mana pun.
+//
 // Yang dibaca dari Excel HANYA: kategori, nama, kode, satuan, dan total kuantitas.
 // Kolom "Total Biaya" (nilai modal) tidak pernah dibaca, dan sku.csv tidak berisi angka stok.
 // Aturan:
 //   - barang dengan total kuantitas <= 0 tidak dimasukkan
 //   - kategori diterjemahkan lewat src/data/pemetaan-kategori.csv ("TIDAK TAMPIL" = dilewati)
+//   - aturan per merk lewat src/data/aturan-tampil.csv (sembunyi / selalu)
+//   - kategori dengan hanya_yang_laku = ya: barang yang tidak terjual di periode laporan penjualan dilewati
 //   - teks nama diganti lewat src/data/ganti-nama.csv
+//   - tombol jenis di etalase (kolom kelompok) bisa diatur lewat src/data/kelompok.csv
 //   - kolom kata_kunci dan tampil yang sudah diubah manual di sku.csv lama tetap dipertahankan (dicocokkan lewat kode)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,6 +27,11 @@ const AKAR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(AKAR, 'src', 'data');
 
 const fileExcel = process.argv[2];
+const filePenjualan = process.argv[3];
+if (filePenjualan && !fs.existsSync(filePenjualan)) {
+  console.error(`File penjualan tidak ditemukan: ${filePenjualan}`);
+  process.exit(1);
+}
 if (!fileExcel || !fs.existsSync(fileExcel)) {
   console.error(
     'Sebutkan file Excel export Accurate. Contoh:\n  npm run impor -- "C:\\Users\\...\\GUDANG GALAXY DENGAN KODE.xlsx"'
@@ -110,6 +123,25 @@ function ambilBarang(sheets) {
   throw new Error('Tidak menemukan tabel dengan kolom "Kode Barang", "Nama Barang", satuan, dan total kuantitas.');
 }
 
+/** Jumlah terjual per kode barang dari laporan "Rincian Faktur Penjualan". */
+function ambilPenjualan(sheets) {
+  for (const baris of sheets) {
+    const iJudul = baris.findIndex((b) => b.some((j) => /^kode/i.test(j)) && b.some((j) => /^kuantitas/i.test(j)));
+    if (iJudul < 0) continue;
+    const judul = baris[iJudul];
+    const kKode = judul.findIndex((j) => /^kode/i.test(j));
+    const kQty = judul.findIndex((j) => /^kuantitas/i.test(j));
+    const terjual = new Map();
+    for (const b of baris.slice(iJudul + 1)) {
+      const kode = b[kKode];
+      if (!kode) continue;
+      terjual.set(kode, (terjual.get(kode) ?? 0) + (Number(b[kQty]) || 0));
+    }
+    return terjual;
+  }
+  throw new Error('File penjualan: tidak menemukan tabel dengan kolom kode barang dan kuantitas.');
+}
+
 // ---------- 3. Terapkan aturan ----------
 const pemetaan = new Map(
   csvKeObjek(fs.readFileSync(path.join(DATA, 'pemetaan-kategori.csv'), 'utf8')).map(({ isi }) => [
@@ -118,6 +150,42 @@ const pemetaan = new Map(
   ])
 );
 const gantiNama = csvKeObjek(fs.readFileSync(path.join(DATA, 'ganti-nama.csv'), 'utf8')).map(({ isi }) => isi);
+
+const aturanTampil = csvKeObjek(fs.readFileSync(path.join(DATA, 'aturan-tampil.csv'), 'utf8'))
+  .map(({ isi }) => ({ ...isi, awalan: isi.awalan_nama.toUpperCase(), aturan: isi.aturan.toLowerCase() }))
+  // Awalan terpanjang menang, mis. "ADARON AD2005" mengalahkan "ADARON".
+  .sort((a, b) => b.awalan.length - a.awalan.length);
+for (const a of aturanTampil) {
+  if (a.aturan !== 'sembunyi' && a.aturan !== 'selalu') {
+    console.error(`aturan-tampil.csv: aturan "${a.aturan}" untuk "${a.awalan_nama}" harus "sembunyi" atau "selalu".`);
+    process.exit(1);
+  }
+}
+const aturanUntuk = (kategori, nama) =>
+  aturanTampil.find(
+    (a) => a.kategori_accurate.toUpperCase() === kategori.toUpperCase() && nama.toUpperCase().startsWith(a.awalan)
+  )?.aturan;
+
+const hanyaYangLaku = (peta) => (peta.hanya_yang_laku ?? '').toLowerCase() === 'ya';
+if ([...pemetaan.values()].some(hanyaYangLaku) && !filePenjualan) {
+  console.error(
+    'Ada kategori dengan hanya_yang_laku = ya di pemetaan-kategori.csv, jadi file penjualan wajib disertakan:\n' +
+      '  npm run impor -- "file stok.xlsx" "file penjualan.xlsx"\nsku.csv TIDAK diubah.'
+  );
+  process.exit(1);
+}
+const terjual = filePenjualan ? ambilPenjualan(bacaSheet(bukaZip(fs.readFileSync(filePenjualan)))) : new Map();
+
+// Kelompok = tombol jenis di etalase. Bawaan: nama kategori Accurate. Bisa diganti lewat kelompok.csv
+// (awalan nama terpanjang menang; awalan kosong = semua barang di kategori itu).
+const aturanKelompok = csvKeObjek(fs.readFileSync(path.join(DATA, 'kelompok.csv'), 'utf8'))
+  .map(({ isi }) => ({ ...isi, awalan: (isi.awalan_nama ?? '').toUpperCase() }))
+  .sort((a, b) => b.awalan.length - a.awalan.length);
+const kelompokUntuk = (kategori, nama) =>
+  aturanKelompok.find(
+    (a) => a.kategori_accurate.toUpperCase() === kategori.toUpperCase() && nama.toUpperCase().startsWith(a.awalan)
+  )?.kelompok;
+
 const fileSku = path.join(DATA, 'sku.csv');
 const lama = new Map(
   fs.existsSync(fileSku) ? csvKeObjek(fs.readFileSync(fileSku, 'utf8')).map(({ isi }) => [isi.kode, isi]) : []
@@ -146,7 +214,15 @@ const namaJenis = (k) =>
     .join(' ');
 
 const barang = ambilBarang(bacaSheet(bukaZip(fs.readFileSync(fileExcel))));
-const lapor = { dibaca: barang.length, stokKosong: 0, tidakTampil: 0, belumDipetakan: new Set(), kembar: [] };
+const lapor = {
+  dibaca: barang.length,
+  stokKosong: 0,
+  tidakTampil: 0,
+  merkDisembunyikan: 0,
+  tidakLaku: 0,
+  belumDipetakan: new Set(),
+  kembar: [],
+};
 const keluar = [];
 const sudah = new Set();
 for (const b of barang) {
@@ -161,6 +237,15 @@ for (const b of barang) {
   }
   if (peta.kategori_website.toUpperCase() === 'TIDAK TAMPIL') {
     lapor.tidakTampil++;
+    continue;
+  }
+  const aturan = aturanUntuk(b.kategori, b.nama);
+  if (aturan === 'sembunyi') {
+    lapor.merkDisembunyikan++;
+    continue;
+  }
+  if (hanyaYangLaku(peta) && aturan !== 'selalu' && !((terjual.get(b.kode) ?? 0) > 0)) {
+    lapor.tidakLaku++;
     continue;
   }
   let nama = b.nama.replace(/\s+/g, ' ');
@@ -180,6 +265,7 @@ for (const b of barang) {
     kode: b.kode,
     kategori: peta.kategori_website,
     jenis: namaJenis(b.kategori),
+    kelompok: kelompokUntuk(b.kategori, b.nama) || namaJenis(b.kategori),
     nama,
     satuan: SATUAN[b.satuan.toUpperCase()] ?? b.satuan.toLowerCase(),
     kata_kunci: sebelumnya?.kata_kunci ?? '',
@@ -195,7 +281,7 @@ if (lapor.belumDipetakan.size) {
 }
 
 // ---------- 4. Tulis sku.csv ----------
-const KOLOM = ['kode', 'kategori', 'jenis', 'nama', 'satuan', 'kata_kunci', 'tampil'];
+const KOLOM = ['kode', 'kategori', 'jenis', 'kelompok', 'nama', 'satuan', 'kata_kunci', 'tampil'];
 const sel = (s) => (/[;"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
 fs.writeFileSync(
   fileSku,
@@ -205,6 +291,8 @@ fs.writeFileSync(
 console.log(`Dibaca dari Excel     : ${lapor.dibaca} barang`);
 console.log(`Stok 0 atau minus     : ${lapor.stokKosong} (dilewati)`);
 console.log(`Kategori tidak tampil : ${lapor.tidakTampil} (dilewati)`);
+console.log(`Merk disembunyikan    : ${lapor.merkDisembunyikan} (aturan-tampil.csv)`);
+console.log(`Tidak laku            : ${lapor.tidakLaku} (kategori dengan hanya_yang_laku = ya)`);
 if (lapor.kembar.length)
   console.log(`Nama kembar           : ${lapor.kembar.length} (digabung): ${lapor.kembar.join(', ')}`);
 console.log(`Ditulis ke sku.csv    : ${keluar.length} barang`);

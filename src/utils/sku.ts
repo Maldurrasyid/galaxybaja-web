@@ -2,6 +2,7 @@
 // sku.csv dibuat oleh script impor dari export Accurate: lihat src/data/README.md.
 import isiCsv from '~/data/sku.csv?raw';
 import isiPemetaan from '~/data/pemetaan-kategori.csv?raw';
+import isiSeri from '~/data/seri.csv?raw';
 import { kategoriProduk } from '~/data/produk';
 import { csvKeObjek } from './csv';
 
@@ -10,11 +11,15 @@ export interface Sku {
   /** Slug kategori website dari produk.ts, mis. 'atap'. */
   kategori: string;
   kategoriNama: string;
-  /** Jenis = kategori Accurate, mis. 'Spandek Pasir'. */
+  /** Jenis yang tampil (tombol jenis di etalase) = kolom kelompok di sku.csv, mis. 'Spandek Pasir' atau 'Lain-lain'. */
   jenis: string;
   nama: string;
   satuan: string;
   kataKunci: string[];
+  /** Seri/merk: dari seri.csv (awalan nama) atau kata pertama nama. */
+  seri: string;
+  /** Keterangan seri dari seri.csv, mis. '8 mm · glossy / regular'. Kosong kalau tidak ada. */
+  keterangan: string;
 }
 
 const KOLOM_WAJIB = ['kode', 'kategori', 'jenis', 'nama', 'satuan', 'tampil'] as const;
@@ -29,6 +34,21 @@ const pisahKoma = (s: string) =>
 const kataKunciJenis = new Map(
   csvKeObjek(isiPemetaan).map(({ isi }) => [rapikan(isi.kategori_accurate ?? ''), pisahKoma(isi.kata_kunci ?? '')])
 );
+
+// Daftar seri dari seri.csv. Urutan baris = urutan tombol seri di etalase.
+const daftarSeriTetap = csvKeObjek(isiSeri).map(({ isi }) => ({
+  awalan: (isi.awalan_nama ?? '').toUpperCase(),
+  nama: isi.nama_seri || (isi.awalan_nama ?? '').toUpperCase(),
+  keterangan: isi.keterangan ?? '',
+}));
+const seriAwalanTerpanjang = [...daftarSeriTetap].sort((a, b) => b.awalan.length - a.awalan.length);
+
+/** Seri barang: awalan terpanjang yang cocok di seri.csv; kalau tidak ada, kata pertama nama. */
+function tentukanSeri(nama: string): Pick<Sku, 'seri' | 'keterangan'> {
+  const cocok = seriAwalanTerpanjang.find((s) => s.awalan && nama.toUpperCase().startsWith(s.awalan));
+  if (cocok) return { seri: cocok.nama, keterangan: cocok.keterangan };
+  return { seri: nama.split(/\s+/)[0].toUpperCase(), keterangan: '' };
+}
 
 function bacaSku(): Sku[] {
   const baris = csvKeObjek(isiCsv);
@@ -66,10 +86,13 @@ function bacaSku(): Sku[] {
       kode: isi.kode,
       kategori: kategori.slug,
       kategoriNama: kategori.nama,
-      jenis: isi.jenis,
+      jenis: isi.kelompok || isi.jenis,
       nama: isi.nama,
       satuan: isi.satuan,
-      kataKunci: [...pisahKoma(isi.kata_kunci ?? ''), ...(kataKunciJenis.get(rapikan(isi.jenis)) ?? [])],
+      // Kata kunci: tambahan manual + kategori Accurate asli (kolom jenis) beserta kata kuncinya di pemetaan,
+      // supaya mis. "kasa plafon" tetap ketemu walaupun barangnya tampil di kelompok "Lain-lain".
+      kataKunci: [...pisahKoma(isi.kata_kunci ?? ''), isi.jenis, ...(kataKunciJenis.get(rapikan(isi.jenis)) ?? [])],
+      ...tentukanSeri(isi.nama),
     });
   }
 
@@ -81,11 +104,15 @@ function bacaSku(): Sku[] {
 /** Semua SKU yang tampil (kolom tampil = ya). */
 export const daftarSku: Sku[] = bacaSku();
 
-/** Daftar jenis (kategori Accurate) di satu kategori website, urut dari yang barangnya paling banyak. */
+/** Nama kelompok yang selalu ditaruh paling akhir di tombol jenis. */
+const KELOMPOK_TERAKHIR = 'lain-lain';
+
+/** Daftar jenis di satu kategori website, urut dari yang barangnya paling banyak; "Lain-lain" paling akhir. */
 export function jenisDiKategori(slugKategori: string): string[] {
   const hitung = new Map<string, number>();
   for (const s of daftarSku) if (s.kategori === slugKategori) hitung.set(s.jenis, (hitung.get(s.jenis) ?? 0) + 1);
-  return [...hitung.entries()].sort((a, b) => b[1] - a[1]).map(([j]) => j);
+  const terakhir = (j: string) => (rapikan(j) === KELOMPOK_TERAKHIR ? 1 : 0);
+  return [...hitung.entries()].sort((a, b) => terakhir(a[0]) - terakhir(b[0]) || b[1] - a[1]).map(([j]) => j);
 }
 
 /** Semua SKU di satu kategori website. */
@@ -107,17 +134,23 @@ export function contohBarang(slugKategori: string, jumlah: number): Sku[] {
 /** Jenis dengan barang lebih dari ini dikelompokkan lagi menurut kata pertama nama (merk/seri). */
 export const BATAS_SERI = 40;
 
-/** Kata pertama nama barang, mis. 'SAGE CPHF1-190 6M' → 'SAGE'. Dipakai sebagai seri/merk kasar. */
-export const seriBarang = (s: Pick<Sku, 'nama'>) => s.nama.split(/\s+/)[0].toUpperCase();
-
-/** Daftar seri di satu jenis (hanya untuk jenis besar), urut dari yang barangnya paling banyak. Seri dengan 1 barang tidak dimasukkan. */
+/**
+ * Daftar seri di satu jenis (hanya untuk jenis besar). Seri dari seri.csv tampil lebih dulu sesuai urutan
+ * file, sisanya urut dari yang barangnya paling banyak. Seri dengan 1 barang tidak dimasukkan.
+ */
 export function seriDiJenis(slugKategori: string, jenis: string): string[] {
   const barang = skuDiKategori(slugKategori).filter((s) => s.jenis === jenis);
   if (barang.length <= BATAS_SERI) return [];
   const hitung = new Map<string, number>();
-  for (const s of barang) hitung.set(seriBarang(s), (hitung.get(seriBarang(s)) ?? 0) + 1);
-  return [...hitung.entries()]
+  for (const s of barang) hitung.set(s.seri, (hitung.get(s.seri) ?? 0) + 1);
+  const urutanTetap = (seri: string) => {
+    const i = daftarSeriTetap.findIndex((s) => s.nama === seri);
+    return i < 0 ? Infinity : i;
+  };
+  const seri = [...hitung.entries()]
     .filter(([, n]) => n > 1)
-    .sort((a, b) => b[1] - a[1])
-    .map(([seri]) => seri);
+    .sort((a, b) => urutanTetap(a[0]) - urutanTetap(b[0]) || b[1] - a[1])
+    .map(([nama]) => nama);
+  // Kalau hanya ada satu seri (mis. semua barang Lis diawali "LIS"), tombol seri tidak berguna.
+  return seri.length > 1 ? seri : [];
 }

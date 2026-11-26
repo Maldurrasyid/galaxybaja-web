@@ -3,7 +3,7 @@
 ## Status saat ini
 
 - Tahap: B, membangun
-- Langkah berikutnya: B5c dropdown menu kategori. Setelah itu: kurasi Plafon (lihat Catatan terbuka)
+- Langkah berikutnya: pemilik menandai ADARON yang bukan 7 mm; lalu B6 Tentang Kami
 
 ## Tahap A: Persiapan teknis
 
@@ -58,6 +58,9 @@ Disetujui 2026-11-20, direvisi 2026-11-25. Satu langkah per permintaan. Setiap l
 - Sumber SKU: export Accurate "Kuantitas Barang per Gudang" (ada Kode Barang dan Satuan). Kolom Total Biaya tidak boleh masuk website. Kode di nama barang (KFULL, SAM, CHIARA, CBM, dll.) dianggap merk dan tetap tampil; kecuali Baja Ringan: kode setelah TRUSS dihapus (`ganti-nama.csv`).
 - Filter website per kategori Accurate (tabel pemetaan kategori Accurate → kategori website / tidak tampil), plus pengecualian per kode barang. Yang masuk website hanya barang yang punya stok di laporan Accurate (2026-11-26). Barang laku tapi stoknya kosong (kelompok B: pindah merk atau pre-order) belum masuk.
 
+- Kurasi Plafon (2026-11-26): di kategori Accurate PLAFON PVC, panel plafon hanya SAGE (8 mm · glossy / regular), DR HOUZ (8 mm · doff · premium), ADARON (7 mm, semua tampil). Homefon, PVC SG, Hyperfone, Nusa, Pandawa, Plafon PVC PCD (Chiara) disembunyikan. Barang lain di PLAFON PVC hanya tampil kalau laku di periode laporan penjualan (`hanya_yang_laku`). LIS, WPC, Wallboard, dll. tetap tampil kalau laku. Hasil: 351 → 191 barang; total website 544 barang. Impor sekarang memakai 2 file: stok dan penjualan.
+- Tombol jenis Plafon dan Interior (2026-11-26, lewat `kelompok.csv`): Plafon PVC 82 (SAGE, DR HOUZ, ADARON) · Lis 60 · WPC 21 · Hollo Plafon 18 · Wallboard 9 · Papan Plafon 4 · Lain-lain 24 (Kasa, Compon, Rangka Partisi, Marmer, Walpanel, SPC, Hollo partisi, Vinyl, Ornamen, Aksesoris clip, A Plus). "Lain-lain" selalu paling akhir.
+
 ### Keputusan identitas
 
 - Warna: oranye logo #FF6600 (tombol utama dengan teks hitam, aksen) dan hitam (teks, tombol saat disentuh). Teks link memakai oranye lebih gelap supaya terbaca. Bagian berlatar hitam boleh dipakai.
@@ -66,7 +69,7 @@ Disetujui 2026-11-20, direvisi 2026-11-25. Satu langkah per permintaan. Setiap l
 - Logo: file asli disimpan di `src/assets/images/logo-galaxy-baja-asli.png` (350 px, tulisan putih, latar transparan). Header memakai susunan menyamping: simbol G (digambar ulang sebagai SVG di `src/components/Logo.astro`) + tulisan dari logo asli yang diubah jadi hitam (`logo-tulisan-hitam.png`). Header tetap putih.
 - Favicon: simbol G oranye saja (SVG, ICO, dan PNG iPhone berlatar putih).
 - Footer: "2026 Galaxy Baja" tanpa simbol ©.
-- Menu: Beranda · Produk · Tentang Kami. Link Produk sudah dipasang walau halamannya belum ada (sementara 404).
+- Menu: Beranda · Produk (dropdown kategori) · Tentang Kami.
 
 ### Langkah
 
@@ -86,7 +89,7 @@ Disetujui 2026-11-20, direvisi 2026-11-25. Satu langkah per permintaan. Setiap l
   - [x] **B5a. Penyimpanan SKU.** (selesai 2026-11-25) `src/data/sku.csv` (satu baris = satu SKU, diisi dari Excel/export Accurate, tanpa harga dan stok), panduan di `src/data/README.md`, pembaca `src/utils/sku.ts` (build gagal dengan nomor baris kalau isian salah). Data masih 30 SKU contoh.
   - [x] **Impor Accurate.** (selesai 2026-11-26) `scripts/impor-accurate.mjs` (baca .xlsx tanpa paket baru, tidak membaca kolom biaya), `pemetaan-kategori.csv` (51 kategori), `ganti-nama.csv`. Hasil: 779 dibaca, 6 stok 0/minus dan 69 kategori alat dilewati, 704 barang di `sku.csv`.
   - [x] **B5b. Halaman Produk (etalase).** (selesai 2026-11-26, menunggu masukan) Bentuk etalase ala iBox: `/produk` (Semua Produk: contoh barang per kategori + "Lihat semua") dan `/produk/[kategori]` (8 halaman). Panel kategori di kiri (PC) / tombol geser (HP), tombol jenis, tombol seri untuk jenis >40 barang (kata pertama nama), kolom saring, 24 kotak per tampilan + "Tampilkan lebih banyak", tombol Tanya per barang. Foto: per jenis atau per kode di `src/assets/images/produk/`, sementara ikon pengganti. Kotak kategori beranda mengarah ke halaman etalase.
-  - [ ] **B5c. Dropdown menu kategori** di header, mirip iBox.
+  - [x] **B5c. Dropdown menu kategori.** (selesai 2026-11-26) Menu Produk di header berisi Semua Produk + 8 kategori (dari `produk.ts`, lewat `src/navigation.ts`). "Produk" tersorot di semua alamat `/produk/...`. Footer ditambah kolom Produk berisi 8 kategori.
   - [x] **B5d. Keranjang ("Daftar Tanya").** (selesai 2026-11-26) Tombol Tanya per barang diganti "+ Keranjang" (berubah jadi pengatur jumlah). Ikon keranjang + angka di header, bar keranjang di bawah layar HP (menggantikan bar Chat WhatsApp saat berisi), pop-up keranjang: daftar, jumlah, hapus, catatan, tombol "Tanya harga via WhatsApp" ke WA utama. Disimpan di localStorage browser pengunjung saja. Hasil kolom cari juga pakai "+ Keranjang". Etalase 5 kotak per baris di PC lebar, 30 per tampilan.
   - [~] **B5e. Pencarian.** (beranda selesai 2026-11-25) Kolom cari di bagian pembuka beranda: data `/cari.json` dimuat saat kolom disentuh, ukuran seperti "40x40" dicocokkan utuh, tiap hasil punya tombol "Tanya" ke WhatsApp, kalau tidak ketemu muncul tombol tanya kata yang diketik. Sisa: pasang di halaman Produk, tombol "+ Daftar" dan link ke halaman Produk. Belum tahan salah ketik (opsi paket Fuse.js, perlu persetujuan).
 - [ ] **B6. Tentang Kami.** Cerita singkat, tim, armada, dan info outlet: alamat, jam buka, peta, petunjuk arah, area kirim, WhatsApp outlet.
@@ -97,8 +100,7 @@ Disetujui 2026-11-20, direvisi 2026-11-25. Satu langkah per permintaan. Setiap l
 - Sisa dari B1 yang belum dirapikan (tidak merusak): paket npm blog/embed di `package.json`, tipe Form/Contact di `src/types.d.ts`, koleksi `post` di `src/content.config.ts` (memunculkan peringatan "src/data/post does not exist" saat build), dan `src/layouts/MarkdownLayout.astro` (disimpan untuk halaman privasi di B7).
 - Isi Tentang Kami masih teks contoh AstroWind. Diganti di B6.
 - Beranda: teks "Kenapa Galaxy Baja" dan foto pembuka (Unsplash) masih contoh; perlu dicek/diganti pemilik. Data terstruktur Google (`StructuredData`) di beranda dirapikan di B7.
-- Menu "Produk" di header belum tersorot saat membuka `/produk/[kategori]` (hanya cocok persis `/produk`). Dibereskan di B5c.
-- Kurasi Plafon (belum dieksekusi, 2026-11-26): ide pemilik menyederhanakan panel plafon jadi 3 merk: SAGE (8 mm, glossy/regular), DR HOUZ (8 mm, doff, premium), ADARON (7 mm). ADARON 7 mm adalah segmen baru (wajar belum ada penjualan); ADARON 8 mm stok lama. Nama barang di Accurate tidak menyebut ketebalan, jadi perlu daftar kode/seri ADARON yang 7 mm. Belum diputuskan: kelompok A dikeluarkan hanya di Plafon atau semua kategori; LIS, WPC, Wallboard disarankan tetap tampil. Ide tampilan: satu kotak per merk+panjang, motif dipilih di dalamnya.
+- ADARON: semua 14 barang ditampilkan dengan keterangan "7 mm" (aturan `selalu`). Pemilik akan menandai mana yang bukan 7 mm (nama di Accurate tidak menyebut ketebalan); sembunyikan lewat `aturan-tampil.csv` atau kolom `tampil` di `sku.csv`. Ide tampilan "satu kotak per merk + panjang, motif dipilih di dalamnya" belum dikerjakan.
 - Label di website "Keranjang", sedangkan `CLAUDE.md` menyebutnya "Daftar Tanya" (fiturnya sama).
 - Seri dari kata pertama nama kadang kasar (mis. "DR" untuk DR HOUZ dan DR SHIELD, "LIS" bukan merk).
 - Barang di luar laporan stok (mis. pre-order kelompok B) belum bisa ditambah manual: `sku.csv` ditulis ulang setiap impor. Perlu file tambahan kalau nanti dibutuhkan.
@@ -123,3 +125,6 @@ Format: tanggal, apa yang dikerjakan, keputusan, langkah berikutnya.
 - 2026-11-26: B5b etalase selesai. Dicek di HP (2 kolom, tombol geser, kategori aktif otomatis terlihat) dan PC (panel kiri, 4 kolom); saring jenis/seri/kata dan "Tampilkan lebih banyak" bekerja. Halaman terberat (Plafon dan Interior, 378 barang) sekitar 20 KB terkompresi. Belum di-commit.
 - 2026-11-26: Etalase 5 per baris dan keranjang (B5d) selesai. Dicek di HP dan PC: tambah/kurang, hapus, pindah halaman (isi tetap), tambah dari kolom cari, pesan WhatsApp tersusun dengan catatan. Belum di-commit.
 - 2026-11-26: Semua sudut membulat diganti tajam (pengaturan pusat `--aw-radius: 0px`, kelas kapsul `rounded-full` diganti). Dicek di HP dan PC: beranda, etalase, pop-up keranjang, Tentang Kami tidak ada lagi sudut membulat. Belum di-commit.
+- 2026-11-26: B5c selesai. Dicek di PC (dropdown saat kursor diarahkan, klik kategori membuka etalase, Produk dan kategori tersorot) dan HP (kategori tampil di menu ☰, ketuk membuka etalase, menu tertutup). Diperbaiki juga ikon keranjang ganda di menu HP. Belum di-commit.
+- 2026-11-26: Kurasi Plafon selesai: `aturan-tampil.csv`, `seri.csv`, kolom `hanya_yang_laku`, script impor membaca file penjualan (hanya kode + kuantitas). Dicek: Plafon PVC 191, ADARON 14, Homefon dkk tidak muncul di cari; tombol seri SAGE · DR HOUZ · ADARON lebih dulu; keterangan tampil di kotak barang (HP dan PC). Belum di-commit.
+- 2026-11-26: Kelompok baru di Plafon dan Interior (Lis, WPC, Wallboard, Lain-lain) lewat `kelompok.csv` dan kolom `kelompok` di `sku.csv`. Tombol seri disembunyikan kalau hanya satu seri. Dicek di HP dan PC; "kasa" tetap ketemu di kolom cari. Belum di-commit (bersama B5c dan kurasi Plafon).
