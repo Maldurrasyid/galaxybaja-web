@@ -65,7 +65,7 @@ Disetujui 2026-11-20, direvisi 2026-11-25. Satu langkah per permintaan. Setiap l
 
 - Warna: oranye logo #FF6600 (tombol utama dengan teks hitam, aksen) dan hitam (teks, tombol saat disentuh). Teks link memakai oranye lebih gelap supaya terbaca. Bagian berlatar hitam boleh dipakai.
 - Huruf: Inter.
-- Sudut (2026-11-26): semua kotak, tombol, kolom isian, dan tombol kategori bersudut tajam (0 px), selaras dengan logo yang kotak-kotak. Diatur di satu tempat: `--aw-radius` di `src/components/CustomStyles.astro` (mis. 2px untuk sedikit lebih halus).
+- Sudut (2026-11-26): semua kotak, tombol, kolom isian, dan tombol kategori bersudut tajam (0 px), selaras dengan logo yang kotak-kotak. Diatur di satu tempat: `--aw-radius` di `src/components/CustomStyles.astro` (mis. 2px untuk sedikit lebih halus). Revisi: elemen berwarna oranye (tombol utama, tombol kategori/jenis yang aktif, pengatur jumlah keranjang, angka keranjang, ikon keunggulan) bulat penuh/kapsul seperti bentuk awal template lewat `--aw-radius-aksen: 9999px` (2 px dicoba, kurang bulat); elemen lain tetap tajam.
 - Logo: file asli disimpan di `src/assets/images/logo-galaxy-baja-asli.png` (350 px, tulisan putih, latar transparan). Header memakai susunan menyamping: simbol G (digambar ulang sebagai SVG di `src/components/Logo.astro`) + tulisan dari logo asli yang diubah jadi hitam (`logo-tulisan-hitam.png`). Header tetap putih.
 - Favicon: simbol G oranye saja (SVG, ICO, dan PNG iPhone berlatar putih).
 - Footer: "2026 Galaxy Baja" tanpa simbol ©.
@@ -128,3 +128,5 @@ Format: tanggal, apa yang dikerjakan, keputusan, langkah berikutnya.
 - 2026-11-26: B5c selesai. Dicek di PC (dropdown saat kursor diarahkan, klik kategori membuka etalase, Produk dan kategori tersorot) dan HP (kategori tampil di menu ☰, ketuk membuka etalase, menu tertutup). Diperbaiki juga ikon keranjang ganda di menu HP. Belum di-commit.
 - 2026-11-26: Kurasi Plafon selesai: `aturan-tampil.csv`, `seri.csv`, kolom `hanya_yang_laku`, script impor membaca file penjualan (hanya kode + kuantitas). Dicek: Plafon PVC 191, ADARON 14, Homefon dkk tidak muncul di cari; tombol seri SAGE · DR HOUZ · ADARON lebih dulu; keterangan tampil di kotak barang (HP dan PC). Belum di-commit.
 - 2026-11-26: Kelompok baru di Plafon dan Interior (Lis, WPC, Wallboard, Lain-lain) lewat `kelompok.csv` dan kolom `kelompok` di `sku.csv`. Tombol seri disembunyikan kalau hanya satu seri. Dicek di HP dan PC; "kasa" tetap ketemu di kolom cari. Belum di-commit (bersama B5c dan kurasi Plafon).
+- 2026-11-26: Elemen oranye diberi sudut 2 px (`--aw-radius-aksen`, kelas `rounded-aksen`). Tombol keranjang di kotak barang sejajar di bawah (dicek di HP dan PC, termasuk baris dengan nama 1 dan 2 baris). Belum di-commit.
+- 2026-11-26: Sudut elemen oranye diubah dari 2 px ke bulat penuh (9999px) sesuai permintaan. Dicek di HP. Belum di-commit.

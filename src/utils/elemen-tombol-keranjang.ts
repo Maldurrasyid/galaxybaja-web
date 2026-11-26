@@ -24,7 +24,7 @@ class TombolKeranjang extends HTMLElement {
 
     this.atur = document.createElement('div');
     this.atur.className =
-      'flex w-full items-center justify-between rounded-md border-2 border-primary bg-white text-sm font-semibold';
+      'flex w-full items-center justify-between rounded-aksen border-2 border-primary bg-white text-sm font-semibold';
     const tombolKecil = (teks: string, label: string, ubah: number) => {
       const b = document.createElement('button');
       b.type = 'button';
