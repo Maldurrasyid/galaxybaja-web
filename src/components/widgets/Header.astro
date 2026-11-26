@@ -51,6 +51,9 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
 // regardless of the `trailingSlash` setting (`getPermalink()` emits `/contact/`
 // when it is enabled, while `currentPath` above never has one, see #557).
 const isActive = (href?: string) => typeof href === 'string' && `/${trimSlash(href)}` === currentPath;
+// Menu dengan dropdown (mis. Produk) tersorot untuk alamatnya sendiri dan semua alamat di bawahnya (/produk/atap).
+const isActiveSection = (href?: string) =>
+  typeof href === 'string' && (`/${trimSlash(href)}` === currentPath || currentPath.startsWith(`/${trimSlash(href)}/`));
 
 // The header is kept across view transitions (transition:persist) so its state
 // survives client-side navigations. Astro matches persisted elements by name,
@@ -111,7 +114,11 @@ const persistKey = `header-${Array.from(
                   <>
                     <button
                       type="button"
-                      class="hover:text-link dark:hover:text-white px-4 py-3 flex items-center whitespace-nowrap"
+                      data-aw-section={href}
+                      class:list={[
+                        'hover:text-link dark:hover:text-white px-4 py-3 flex items-center whitespace-nowrap',
+                        { 'aw-link-active': isActiveSection(href) },
+                      ]}
                     >
                       {text}{' '}
                       <Icon
@@ -159,7 +166,9 @@ const persistKey = `header-${Array.from(
       >
         <div class="items-center flex justify-between w-full lg:w-auto">
           <div class="flex items-center">
-            <BukaKeranjang class="hidden lg:inline-flex" />
+            <div class="hidden lg:block">
+              <BukaKeranjang />
+            </div>
             {showToggleTheme && <ToggleTheme iconClass="w-6 h-6 lg:w-5 lg:h-5 lg:inline-block" />}
             {
               showRssFeed && (
@@ -302,6 +311,11 @@ const persistKey = `header-${Array.from(
         const isPathLink =
           url.origin === window.location.origin && !url.hash && !a.getAttribute('href')?.startsWith('#');
         a.classList.toggle('aw-link-active', isPathLink && norm(url.pathname) === current);
+      });
+      // Tombol dropdown (mis. Produk): tersorot untuk alamatnya dan semua alamat di bawahnya.
+      this.querySelectorAll<HTMLElement>('nav button[data-aw-section]').forEach((b) => {
+        const awalan = norm(new URL(b.dataset.awSection!, window.location.href).pathname);
+        b.classList.toggle('aw-link-active', current === awalan || current.startsWith(`${awalan}/`));
       });
     }
   }
