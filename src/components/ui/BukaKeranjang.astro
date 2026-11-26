@@ -10,14 +10,14 @@ const { class: className = '' } = Astro.props;
 <buka-keranjang class:list={['inline-flex', className]}>
   <button
     type="button"
-    class="relative inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-gray-100"
+    class="relative inline-flex h-10 w-10 items-center justify-center rounded-md hover:bg-gray-100"
     aria-label="Buka keranjang"
   >
     <Icon name="tabler:shopping-cart" class="h-6 w-6" aria-hidden="true" />
     <span
       data-angka
       hidden
-      class="absolute -top-0.5 -right-0.5 min-w-5 rounded-full bg-primary px-1 text-center text-xs leading-5 font-bold text-black"
+      class="absolute -top-0.5 -right-0.5 min-w-5 rounded-md bg-primary px-1 text-center text-xs leading-5 font-bold text-black"
     ></span>
   </button>
 </buka-keranjang>

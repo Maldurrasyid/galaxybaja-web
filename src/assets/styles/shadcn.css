@@ -45,7 +45,7 @@
   --input: color-mix(in oklab, var(--aw-color-text-default) 15%, var(--aw-color-bg-page));
   --ring: var(--aw-color-primary);
 
-  --radius: 0.625rem;
+  --radius: var(--aw-radius, 0px);
 
   --chart-1: var(--aw-color-primary);
   --chart-2: var(--aw-color-accent);

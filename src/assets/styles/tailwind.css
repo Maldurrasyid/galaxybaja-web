@@ -24,6 +24,16 @@
   --font-serif: var(--aw-font-serif, ui-serif), ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
   --font-heading: var(--aw-font-heading, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
 
+  /* Semua ukuran lengkungan sudut mengikuti --aw-radius (lihat CustomStyles.astro). */
+  --radius-xs: var(--aw-radius, 0px);
+  --radius-sm: var(--aw-radius, 0px);
+  --radius-md: var(--aw-radius, 0px);
+  --radius-lg: var(--aw-radius, 0px);
+  --radius-xl: var(--aw-radius, 0px);
+  --radius-2xl: var(--aw-radius, 0px);
+  --radius-3xl: var(--aw-radius, 0px);
+  --radius-4xl: var(--aw-radius, 0px);
+
   --animate-fade: fadeInUp 0.5s both;
 
   @keyframes fadeInUp {
@@ -55,7 +65,7 @@
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center rounded-full border-gray-400 border bg-transparent font-medium text-center text-base text-page leading-snug transition py-3.5 px-6 md:px-8 ease-in duration-200 focus:ring-blue-500 focus:ring-offset-blue-200 focus:ring-2 focus:ring-offset-2 hover:bg-gray-100 hover:border-gray-600 dark:text-slate-300 dark:border-slate-500 dark:hover:bg-slate-800 dark:hover:border-slate-800 cursor-pointer;
+  @apply inline-flex items-center justify-center rounded-md border-gray-400 border bg-transparent font-medium text-center text-base text-page leading-snug transition py-3.5 px-6 md:px-8 ease-in duration-200 focus:ring-blue-500 focus:ring-offset-blue-200 focus:ring-2 focus:ring-offset-2 hover:bg-gray-100 hover:border-gray-600 dark:text-slate-300 dark:border-slate-500 dark:hover:bg-slate-800 dark:hover:border-slate-800 cursor-pointer;
 }
 
 /* Tombol utama Galaxy Baja: oranye #FF6600 dengan teks hitam (lebih jelas dibaca), jadi hitam saat disentuh. */

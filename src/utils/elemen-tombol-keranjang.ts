@@ -24,11 +24,11 @@ class TombolKeranjang extends HTMLElement {
 
     this.atur = document.createElement('div');
     this.atur.className =
-      'flex w-full items-center justify-between rounded-full border-2 border-primary bg-white text-sm font-semibold';
+      'flex w-full items-center justify-between rounded-md border-2 border-primary bg-white text-sm font-semibold';
     const tombolKecil = (teks: string, label: string, ubah: number) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'h-9 w-9 shrink-0 rounded-full text-lg leading-none hover:bg-primary/10';
+      b.className = 'h-9 w-9 shrink-0 rounded-md text-lg leading-none hover:bg-primary/10';
       b.textContent = teks;
       b.setAttribute('aria-label', label);
       b.addEventListener('click', () => aturJumlah(this.barang, jumlahDari(nama) + ubah));

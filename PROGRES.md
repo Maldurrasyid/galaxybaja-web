@@ -62,6 +62,7 @@ Disetujui 2026-11-20, direvisi 2026-11-25. Satu langkah per permintaan. Setiap l
 
 - Warna: oranye logo #FF6600 (tombol utama dengan teks hitam, aksen) dan hitam (teks, tombol saat disentuh). Teks link memakai oranye lebih gelap supaya terbaca. Bagian berlatar hitam boleh dipakai.
 - Huruf: Inter.
+- Sudut (2026-11-26): semua kotak, tombol, kolom isian, dan tombol kategori bersudut tajam (0 px), selaras dengan logo yang kotak-kotak. Diatur di satu tempat: `--aw-radius` di `src/components/CustomStyles.astro` (mis. 2px untuk sedikit lebih halus).
 - Logo: file asli disimpan di `src/assets/images/logo-galaxy-baja-asli.png` (350 px, tulisan putih, latar transparan). Header memakai susunan menyamping: simbol G (digambar ulang sebagai SVG di `src/components/Logo.astro`) + tulisan dari logo asli yang diubah jadi hitam (`logo-tulisan-hitam.png`). Header tetap putih.
 - Favicon: simbol G oranye saja (SVG, ICO, dan PNG iPhone berlatar putih).
 - Footer: "2026 Galaxy Baja" tanpa simbol ©.
@@ -121,3 +122,4 @@ Format: tanggal, apa yang dikerjakan, keputusan, langkah berikutnya.
 - 2026-11-26: Data asli masuk. Impor Accurate dibuat; 704 barang tampil di pencarian beranda dan kotak kategori. Format `sku.csv` diganti (kolom `nama` menggantikan merk/ukuran). `*.xlsx` diabaikan Git. Dicek di HP dan PC. Belum di-commit. Langkah berikutnya: B5b.
 - 2026-11-26: B5b etalase selesai. Dicek di HP (2 kolom, tombol geser, kategori aktif otomatis terlihat) dan PC (panel kiri, 4 kolom); saring jenis/seri/kata dan "Tampilkan lebih banyak" bekerja. Halaman terberat (Plafon dan Interior, 378 barang) sekitar 20 KB terkompresi. Belum di-commit.
 - 2026-11-26: Etalase 5 per baris dan keranjang (B5d) selesai. Dicek di HP dan PC: tambah/kurang, hapus, pindah halaman (isi tetap), tambah dari kolom cari, pesan WhatsApp tersusun dengan catatan. Belum di-commit.
+- 2026-11-26: Semua sudut membulat diganti tajam (pengaturan pusat `--aw-radius: 0px`, kelas kapsul `rounded-full` diganti). Dicek di HP dan PC: beranda, etalase, pop-up keranjang, Tentang Kami tidak ada lagi sudut membulat. Belum di-commit.
