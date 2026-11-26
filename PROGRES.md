@@ -3,7 +3,7 @@
 ## Status saat ini
 
 - Tahap: B, membangun
-- Langkah berikutnya: B5b halaman Produk (tabel SKU + saringan). Sebelumnya: export daftar barang dari Accurate untuk mengisi `src/data/sku.csv`
+- Langkah berikutnya: B5b halaman Produk (kategori → jenis → daftar barang)
 
 ## Tahap A: Persiapan teknis
 
@@ -53,7 +53,10 @@ Disetujui 2026-11-20, direvisi 2026-11-25. Satu langkah per permintaan. Setiap l
 - "Daftar Tanya" disetujui (2026-11-25): pengunjung mengumpulkan beberapa produk + jumlah, lalu satu tombol mengirim rinciannya ke WA utama. Tanpa harga dan tombol bayar; daftar hanya disimpan di browser pengunjung (`localStorage`). Aturan di `CLAUDE.md` sudah disesuaikan. Dikerjakan di B5.
 - Tombol tanya produk mengarah ke WA utama; tombol di info outlet ke WA outlet masing-masing. Harga tidak ditampilkan.
 
-- Daftar SKU dikelola di Excel lalu disimpan sebagai CSV (`src/data/sku.csv`); `produk.ts` tetap untuk kategori. Kode barang tidak ditampilkan di website.
+- Daftar SKU diimpor dari export Accurate dengan `npm run impor` ke `src/data/sku.csv` (panduan: `src/data/README.md`). Kategori Accurate → kategori website lewat `pemetaan-kategori.csv`, dan jadi "jenis" di website. "Plafon PVC" di website diganti "Plafon dan Interior". Kode barang tidak ditampilkan.
+
+- Sumber SKU: export Accurate "Kuantitas Barang per Gudang" (ada Kode Barang dan Satuan). Kolom Total Biaya tidak boleh masuk website. Kode di nama barang (KFULL, SAM, CHIARA, CBM, dll.) dianggap merk dan tetap tampil; kecuali Baja Ringan: kode setelah TRUSS dihapus (`ganti-nama.csv`).
+- Filter website per kategori Accurate (tabel pemetaan kategori Accurate → kategori website / tidak tampil), plus pengecualian per kode barang. Yang masuk website hanya barang yang punya stok di laporan Accurate (2026-11-26). Barang laku tapi stoknya kosong (kelompok B: pindah merk atau pre-order) belum masuk.
 
 ### Keputusan identitas
 
@@ -80,6 +83,7 @@ Disetujui 2026-11-20, direvisi 2026-11-25. Satu langkah per permintaan. Setiap l
 - [x] **B4. Beranda.** (selesai 2026-11-25) Pembuka + tombol WA, 8 kategori dari `produk.ts`, keunggulan (teks contoh), kartu outlet dari `outlet.ts` (WA outlet + peta), ajakan minta penawaran berlatar hitam, bar WhatsApp di bawah layar HP (`StickyCTA`). Bagian contoh AstroWind dihapus.
 - [ ] **B5. Produk (katalog).** Dipecah karena SKU ada ratusan (kategori, merk, jenis, ukuran):
   - [x] **B5a. Penyimpanan SKU.** (selesai 2026-11-25) `src/data/sku.csv` (satu baris = satu SKU, diisi dari Excel/export Accurate, tanpa harga dan stok), panduan di `src/data/README.md`, pembaca `src/utils/sku.ts` (build gagal dengan nomor baris kalau isian salah). Data masih 30 SKU contoh.
+  - [x] **Impor Accurate.** (selesai 2026-11-26) `scripts/impor-accurate.mjs` (baca .xlsx tanpa paket baru, tidak membaca kolom biaya), `pemetaan-kategori.csv` (51 kategori), `ganti-nama.csv`. Hasil: 779 dibaca, 6 stok 0/minus dan 69 kategori alat dilewati, 704 barang di `sku.csv`.
   - [ ] **B5b. Halaman Produk.** Kategori → jenis, tabel SKU (merk, ukuran, satuan), saringan merk/ukuran, tombol tanya.
   - [ ] **B5c. Dropdown menu kategori** di header, mirip iBox.
   - [ ] **B5d. Daftar Tanya** ke WhatsApp (tombol "+ Daftar" per SKU, ikon daftar di header).
@@ -108,4 +112,6 @@ Format: tanggal, apa yang dikerjakan, keputusan, langkah berikutnya.
 - 2026-11-25: B3 selesai. File data contoh kontak, outlet (2 outlet palsu), produk (8 kategori) dan rumus link WhatsApp. `astro check` 0 error, build berhasil. Tampilan belum berubah. Muncul ide keranjang ke WhatsApp; menunggu keputusan. Belum di-commit. Langkah berikutnya: B4 Beranda.
 - 2026-11-25: Diputuskan memakai "Daftar Tanya" (keranjang tanpa harga, dikirim ke WhatsApp). `CLAUDE.md` disesuaikan. Dikerjakan di B5. Belum di-commit. Langkah berikutnya: B4 Beranda.
 - 2026-11-25: B4 selesai. Beranda baru dari file data. Diperbaiki juga: ikon keunggulan dan bagian ajakan pakai teks hitam di atas oranye; judul di bagian berlatar hitam tadinya tidak terlihat (warna Tailwind dihitung ulang di blok `.dark` di `CustomStyles.astro`); bar WA HP tadinya transparan (`StickyCTA.astro` diberi latar putih). Dicek di HP dan PC. Belum di-commit. Langkah berikutnya: B5.
-- 2026-11-25: B5a (penyimpanan SKU dalam CSV) dan pencarian di beranda selesai. Dicek di HP dan PC: "holo 40x40", "spandex 0,35", "besi cor", "wire mesh", "galvalum" memberi hasil benar; kata yang tidak ada memunculkan tombol WhatsApp. B4 dan B5a belum di-commit, menunggu persetujuan untuk commit dan push. Langkah berikutnya: export Accurate, lalu B5b.
+- 2026-11-25: B5a (penyimpanan SKU dalam CSV) dan pencarian di beranda selesai. Dicek di HP dan PC: "holo 40x40", "spandex 0,35", "besi cor", "wire mesh", "galvalum" memberi hasil benar; kata yang tidak ada memunculkan tombol WhatsApp. B4 dan B5a di-commit dan di-push (45ef39e, e53949b). Langkah berikutnya: export Accurate, lalu B5b.
+- 2026-11-26: Export Accurate stok (779 barang, 51 kategori, dengan kode dan satuan) dan penjualan Sep–Nov dianalisa (di luar kode website). Disepakati kode supplier dibuang dari nama tampil. Langkah berikutnya: pemilik mengisi/menyetujui tabel pemetaan kategori, lalu script pengubah export Accurate → sku.csv, lalu B5b.
+- 2026-11-26: Data asli masuk. Impor Accurate dibuat; 704 barang tampil di pencarian beranda dan kotak kategori. Format `sku.csv` diganti (kolom `nama` menggantikan merk/ukuran). `*.xlsx` diabaikan Git. Dicek di HP dan PC. Belum di-commit. Langkah berikutnya: B5b.

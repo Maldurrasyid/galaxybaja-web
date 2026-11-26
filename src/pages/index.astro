@@ -18,6 +18,7 @@ import favIconSvg from '~/assets/favicons/favicon.svg';
 
 import { kontak, pesanWhatsApp } from '~/data/kontak';
 import { kategoriProduk } from '~/data/produk';
+import { jenisDiKategori } from '~/utils/sku';
 import { daftarOutlet } from '~/data/outlet';
 import { waLink } from '~/utils/whatsapp';
 import { getPermalink } from '~/utils/permalinks';
@@ -96,7 +97,7 @@ const structuredData = [
           >
             <h3 class="text-base font-bold md:text-lg">{kategori.nama}</h3>
             <p class="mt-1 hidden text-sm text-muted sm:block">{kategori.ringkasan}</p>
-            <p class="mt-2 text-xs text-muted md:text-sm">{kategori.jenis.map((j) => j.nama).join(' · ')}</p>
+            <p class="mt-2 text-xs text-muted md:text-sm">{jenisDiKategori(kategori.slug).slice(0, 4).join(' · ')}</p>
             <span class="mt-auto pt-3 text-sm font-semibold text-link group-hover:underline">
               Lihat <Icon name="tabler:arrow-right" class="inline-block h-4 w-4" />
             </span>

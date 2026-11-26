@@ -1,24 +1,54 @@
 # Cara mengisi data produk
 
-## Daftar SKU (`sku.csv`)
+## Alur singkat
 
-Satu baris = satu SKU. Buka dengan Excel, ubah, lalu **Save As → CSV**. Pemisah kolom boleh titik koma (`;`, bawaan Excel berbahasa Indonesia) atau koma (`,`).
+1. Di Accurate, buka laporan **Kuantitas Barang per Gudang** dengan kolom **Kode Barang** dan **Satuan** (Nama Default Satuan), lalu export ke Excel (.xlsx).
+2. Jalankan:
 
-| Kolom        | Wajib | Isi                                                                                                       |
-| ------------ | ----- | --------------------------------------------------------------------------------------------------------- |
-| `kode`       | ya    | Kode barang (mis. dari Accurate). Tidak ditampilkan di website, hanya untuk mencocokkan data. Harus unik. |
-| `kategori`   | ya    | Harus sama dengan salah satu nama kategori di `produk.ts`, mis. `Atap`, `Besi Profil`.                    |
-| `jenis`      | ya    | Mis. `Atap Spandek`, `Besi Hollow`.                                                                       |
-| `merk`       | tidak | Boleh kosong.                                                                                             |
-| `ukuran`     | ya    | Ukuran/spesifikasi, mis. `40 x 40 x 1,2 mm x 6 m`.                                                        |
-| `satuan`     | ya    | Mis. `lembar`, `batang`, `kg`.                                                                            |
-| `kata_kunci` | tidak | Sebutan lain yang sering diketik pembeli, dipisah koma, mis. `holo, besi kotak`.                          |
-| `tampil`     | ya    | `ya` atau `tidak`. Pakai `tidak` untuk menyembunyikan tanpa menghapus baris.                              |
+   ```
+   npm run impor -- "C:\Users\USER\Downloads\GUDANG GALAXY DENGAN KODE.xlsx"
+   ```
 
-**Jangan** menambahkan kolom harga atau stok: harga dan stok ditanyakan lewat WhatsApp.
+3. Script menulis ulang `sku.csv` dan menampilkan ringkasan (berapa barang dibaca, dilewati, dan ditulis).
+4. `npm run build` lalu cek website.
 
-Kalau ada isian yang salah (kategori tidak dikenal, kolom wajib kosong, kode ganda), `npm run build` akan gagal dan menyebut nomor barisnya.
+**File Excel Accurate jangan disimpan di folder proyek.** File itu berisi nilai modal (Total Biaya). Script tidak membaca kolom biaya, dan `sku.csv` tidak berisi angka stok atau biaya. File `.xlsx` juga sudah diabaikan oleh Git.
 
-## Kategori (`produk.ts`)
+## Aturan yang dipakai script
 
-Nama kategori, ringkasan, dan urutan tampil. Menambah kategori baru dilakukan di sini dulu, baru dipakai di `sku.csv`.
+- Barang dengan total kuantitas 0 atau minus **tidak** dimasukkan.
+- Kategori Accurate diterjemahkan lewat `pemetaan-kategori.csv`.
+- Teks nama diganti lewat `ganti-nama.csv`.
+- Isi kolom `kata_kunci` dan `tampil` yang sudah Anda ubah di `sku.csv` **tetap dipertahankan** saat impor ulang (dicocokkan lewat kode barang).
+
+## `pemetaan-kategori.csv` (diisi sekali, diubah kalau ada kategori baru)
+
+| Kolom               | Isi                                                                                     |
+| ------------------- | --------------------------------------------------------------------------------------- |
+| `kategori_accurate` | Nama kategori persis seperti di Accurate, mis. `SPANDEK PASIR`.                         |
+| `kategori_website`  | Salah satu nama kategori di `produk.ts`, mis. `Atap`, atau `TIDAK TAMPIL`.              |
+| `kata_kunci`        | Sebutan lain untuk pencarian, berlaku untuk semua barang di kategori itu, dipisah koma. |
+
+Kalau Accurate punya kategori baru yang belum ada di tabel ini, script berhenti dan menyebut nama kategorinya. `sku.csv` tidak diubah sampai tabel dilengkapi.
+
+## `ganti-nama.csv`
+
+Mengganti teks di nama barang yang tampil di website. Contoh: di kategori `BAJA RINGAN`, `TRUSS H` dan `TRUSS D` jadi `TRUSS`. Kosongkan `kategori_accurate` kalau aturan berlaku untuk semua kategori. Kalau setelah diganti ada dua barang bernama sama di kategori yang sama, hanya yang pertama ditampilkan.
+
+## `sku.csv` (dibuat oleh script, boleh diubah sedikit)
+
+| Kolom        | Isi                                                                  |
+| ------------ | -------------------------------------------------------------------- |
+| `kode`       | Kode barang Accurate. Tidak ditampilkan di website.                  |
+| `kategori`   | Kategori website.                                                    |
+| `jenis`      | Kategori Accurate, mis. `Spandek Pasir`.                             |
+| `nama`       | Nama barang yang tampil.                                             |
+| `satuan`     | Mis. `batang`, `lembar`.                                             |
+| `kata_kunci` | Tambahan kata kunci khusus barang ini (boleh diisi manual).          |
+| `tampil`     | `ya` atau `tidak`. Ubah ke `tidak` untuk menyembunyikan satu barang. |
+
+Kalau ada isian yang salah, `npm run build` gagal dan menyebut nomor barisnya.
+
+## `produk.ts`
+
+Nama kategori website, ringkasan, dan urutannya. Menambah kategori website baru dilakukan di sini dulu, baru dipakai di `pemetaan-kategori.csv`.

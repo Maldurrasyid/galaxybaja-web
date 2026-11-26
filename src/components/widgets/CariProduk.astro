@@ -49,7 +49,7 @@ const ISIAN = '{produk}';
 </cari-produk>
 
 <script>
-  type Baris = { k: string; j: string; m: string; u: string; s: string; c: string };
+  type Baris = { k: string; j: string; n: string; s: string; c: string };
   type Siap = Baris & { teks: string; utama: string };
 
   const MAKS_HASIL = 8;
@@ -92,8 +92,8 @@ const ISIAN = '{produk}';
         .then((baris: Baris[]) => {
           this.data = baris.map((b) => ({
             ...b,
-            teks: normal([b.k, b.j, b.m, b.u, b.c].join(' ')),
-            utama: normal([b.j, b.m].join(' ')),
+            teks: normal([b.k, b.j, b.n, b.c].join(' ')),
+            utama: normal(b.n),
           }));
         })
         .catch(() => {
@@ -145,18 +145,17 @@ const ISIAN = '{produk}';
       } else {
         const daftar = document.createElement('ul');
         for (const d of cocok.slice(0, MAKS_HASIL)) {
-          const nama = [d.j, d.m, d.u].filter(Boolean).join(' ');
           const li = document.createElement('li');
           li.className = 'flex items-center justify-between gap-3 border-b border-gray-100 px-4 py-3 last:border-b-0';
           const info = document.createElement('div');
           const judul = document.createElement('p');
           judul.className = 'text-sm font-semibold text-heading';
-          judul.textContent = [d.j, d.m].filter(Boolean).join(' · ');
+          judul.textContent = d.n;
           const rinci = document.createElement('p');
           rinci.className = 'text-sm text-muted';
-          rinci.textContent = `${d.u} · per ${d.s}`;
+          rinci.textContent = `${d.j} · per ${d.s}`;
           info.append(judul, rinci);
-          li.append(info, this.tombolWa('Tanya', nama, 'shrink-0'));
+          li.append(info, this.tombolWa('Tanya', d.n, 'shrink-0'));
           daftar.append(li);
         }
         this.kotak.append(daftar);

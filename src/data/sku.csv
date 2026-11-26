@@ -1,31 +1,705 @@
-kode;kategori;jenis;merk;ukuran;satuan;kata_kunci;tampil
-CONTOH-001;Atap;Atap UPVC;Merk A;Tebal 2 mm x 6 m;lembar;upvc, atap pvc, anti karat;ya
-CONTOH-002;Atap;Atap UPVC;Merk A;Tebal 3 mm x 6 m;lembar;upvc, atap pvc, anti karat;ya
-CONTOH-003;Atap;Atap Spandek;Merk B;Tebal 0,30 mm;meter;spandex, galvalum, zincalume, seng;ya
-CONTOH-004;Atap;Atap Spandek;Merk B;Tebal 0,35 mm;meter;spandex, galvalum, zincalume, seng;ya
-CONTOH-005;Atap;Atap Spandek;Merk C;Tebal 0,40 mm;meter;spandex, galvalum, zincalume, seng;ya
-CONTOH-006;Atap;Atap Poly (Polikarbonat);Merk D;Bening 6 mm x 2,1 x 11,8 m;lembar;polycarbonate, atap bening, solartuff;ya
-CONTOH-007;Atap;Tile PVC;Merk A;Merah 0,8 x 6 m;lembar;genteng pvc, atap genteng;ya
-CONTOH-008;Baja Ringan;Kanal C;Merk E;C 75 tebal 0,75 mm x 6 m;batang;canal c, kanal, rangka atap;ya
-CONTOH-009;Baja Ringan;Kanal C;Merk E;C 75 tebal 1,00 mm x 6 m;batang;canal c, kanal, rangka atap;ya
-CONTOH-010;Baja Ringan;Reng;Merk E;Tebal 0,45 mm x 6 m;batang;reng baja ringan;ya
-CONTOH-011;Besi Profil;Besi Hollow;Merk F;20 x 40 x 1,2 mm x 6 m;batang;holo, hollow galvanis, besi kotak;ya
-CONTOH-012;Besi Profil;Besi Hollow;Merk F;40 x 40 x 1,2 mm x 6 m;batang;holo, hollow galvanis, besi kotak;ya
-CONTOH-013;Besi Profil;Besi Hollow;Merk F;40 x 60 x 1,4 mm x 6 m;batang;holo, hollow galvanis, besi kotak;ya
-CONTOH-014;Besi Profil;Besi Siku;Merk G;30 x 30 x 3 mm x 6 m;batang;siku, besi l, angle;ya
-CONTOH-015;Besi Profil;Besi Siku;Merk G;50 x 50 x 5 mm x 6 m;batang;siku, besi l, angle;ya
-CONTOH-016;Besi Profil;Besi CNP;Merk G;CNP 100 x 50 x 2,3 mm x 6 m;batang;kanal c besi, cnp;ya
-CONTOH-017;Besi Profil;Besi UNP;Merk G;UNP 100 x 50 x 5 mm x 6 m;batang;unp, kanal u;ya
-CONTOH-018;Besi Beton;Besi Beton Polos;Merk H;8 mm x 12 m;batang;besi polos, besi cor, tulangan;ya
-CONTOH-019;Besi Beton;Besi Beton Polos;Merk H;10 mm x 12 m;batang;besi polos, besi cor, tulangan;ya
-CONTOH-020;Besi Beton;Besi Beton Ulir;Merk H;13 mm x 12 m;batang;besi ulir, deform, besi cor, tulangan;ya
-CONTOH-021;Besi Beton;Besi Beton Ulir;Merk H;16 mm x 12 m;batang;besi ulir, deform, besi cor, tulangan;ya
-CONTOH-022;Wiremesh;Wiremesh Lembaran;Merk I;M6 2,1 x 5,4 m;lembar;wire mesh, besi jaring, jaring cor;ya
-CONTOH-023;Wiremesh;Wiremesh Lembaran;Merk I;M8 2,1 x 5,4 m;lembar;wire mesh, besi jaring, jaring cor;ya
-CONTOH-024;Wiremesh;Wiremesh Roll;Merk I;M5 2,1 x 54 m;roll;wire mesh, besi jaring, jaring cor;ya
-CONTOH-025;Bondek;Bondek;Merk J;Tebal 0,75 mm x 6 m;lembar;bondeck, floordeck, dak, cor lantai;ya
-CONTOH-026;Plafon PVC;Plafon PVC;Merk K;Lebar 20 cm x 4 m motif kayu;batang;plafon, pvc, ceiling;ya
-CONTOH-027;Plafon PVC;Plafon PVC;Merk K;Lebar 20 cm x 4 m putih polos;batang;plafon, pvc, ceiling;ya
-CONTOH-028;Aksesoris dan Pengikat;Baut dan Sekrup;Merk L;Sekrup baja ringan 10 x 16 mm;pcs;skrup, roofing, baut;ya
-CONTOH-029;Aksesoris dan Pengikat;Kawat Bendrat;Merk L;Gulungan 25 kg;roll;kawat ikat, bendrat;ya
-CONTOH-030;Aksesoris dan Pengikat;Paku;Merk L;5 cm;kg;paku kayu, paku beton;tidak
+kode;kategori;jenis;nama;satuan;kata_kunci;tampil
+AF-0003;Atap;Alumunium Foil;ALUMUNIUM FOIL BUBBLE;roll;;ya
+AF-0002;Atap;Alumunium Foil;ALUMUNIUM FOIL DOUBLE;roll;;ya
+AF-0001;Atap;Alumunium Foil;ALUMUNIUM FOIL SINGLE;roll;;ya
+101090;Atap;Atap Genteng;GENTENG KANMURI ESPANICA NATURAL KW1;pcs;;ya
+101092;Atap;Atap Genteng;GENTENG KANMURI MILENIO NATURAL KW1;pcs;;ya
+GM-0004;Atap;Atap Genteng;GENTENG METAL 2X4 COKLAT;lembar;;ya
+GM-0003;Atap;Atap Genteng;GENTENG METAL 2X4 HITAM;lembar;;ya
+100330;Atap;Atap Poly;ALDERON TP X 4M CLEAR;lembar;;ya
+100331;Atap;Atap Poly;ALDERON TP X 5M CLEAR;lembar;;ya
+100332;Atap;Atap Poly;ALDERON TP X 6M CLEAR;lembar;;ya
+101104;Atap;Atap Poly;POLYCARBONATE SOLITE 4MM BRONZE;roll;;ya
+100796;Atap;Atap Poly;POLYCARBONATE SOLITE GREY;roll;;ya
+101631;Atap;Atap Poly;POLYCARBONATE TWINLITE GEN 2 6MM BRONZE;roll;;ya
+ST-LS-0001;Atap;Atap Poly;PROFIL H POLYCARBONATE 6M;lembar;;ya
+100462;Atap;Atap Poly;PROFIL U POLYCARBONATE 6M;lembar;;ya
+ST-FL-003;Atap;Atap Poly;SOLARFLAT 1,2MM BRONZE;meter;;ya
+ST-FL-001;Atap;Atap Poly;SOLARFLAT 1,2MM CLEAR;meter;;ya
+ST-FL-002;Atap;Atap Poly;SOLARFLAT 1,2MM GREY;meter;;ya
+ST-FL-005;Atap;Atap Poly;SOLARFLAT 3MM BRONZE;meter;;ya
+ST-FL-004;Atap;Atap Poly;SOLARFLAT 3MM CLEAR;meter;;ya
+100335;Atap;Atap Poly;SOLARFLAT 3MM EMBOSED BRONZE;meter;;ya
+ST-FL-007;Atap;Atap Poly;SOLARFLAT 3MM EMBOSED CLEAR;batang;;ya
+ST-AP-006;Atap;Atap Poly;SOLARFLAT 3MM GREY;meter;;ya
+101638;Atap;Atap Poly;SOLARFLAT 6MM X 6MTR CLEAR;lembar;;ya
+ST-AP-0002;Atap;Atap Poly;SOLARTUFF GRECA 2,4M CLEAR;lembar;;ya
+ST-AP-0003;Atap;Atap Poly;SOLARTUFF GRECA 3,6M CLEAR;lembar;;ya
+ST-AP-0008;Atap;Atap Poly;SOLARTUFF GRECA 3,6M GREY;lembar;;ya
+ST-AP-0004;Atap;Atap Poly;SOLARTUFF GRECA 4,2M CLEAR;lembar;;ya
+ST-AP-0009;Atap;Atap Poly;SOLARTUFF GRECA 4,2M GREY;lembar;;ya
+ST-AP-0005;Atap;Atap Poly;SOLARTUFF GRECA 6,0M CLEAR;lembar;;ya
+AL-AP-0005;Atap;Atap PVC;ALDERON 4MTR BIRU;lembar;;ya
+AL-AP-0002;Atap;Atap PVC;ALDERON 4MTR PUTIH;lembar;;ya
+AL-AP-0008;Atap;Atap PVC;ALDERON 4MTR TRANSLUCENT;lembar;;ya
+100316;Atap;Atap PVC;ALDERON 5 MTR ABU;lembar;;ya
+AL-AP-0006;Atap;Atap PVC;ALDERON 5MTR BIRU;lembar;;ya
+AL-AP-0003;Atap;Atap PVC;ALDERON 5MTR PUTIH;lembar;;ya
+101110;Atap;Atap PVC;ALDERON 6,5MTR ABU ABU;lembar;;ya
+AL-AP-0007;Atap;Atap PVC;ALDERON 6MTR BIRU;lembar;;ya
+AL-AP-0004;Atap;Atap PVC;ALDERON 6MTR PUTIH;lembar;;ya
+AL-AP-0010;Atap;Atap PVC;ALDERON 6MTR TRANSLUCENT;lembar;;ya
+100039;Atap;Atap PVC;ALDERON RS 1000 TRIMDECK 4MTR PUTIH;lembar;;ya
+100040;Atap;Atap PVC;ALDERON RS 1000 TRIMDECK 5MTR PUTIH;lembar;;ya
+100041;Atap;Atap PVC;ALDERON RS 1000 TRIMDECK 6MTR PUTIH;lembar;;ya
+AL-AP-RS-0008;Atap;Atap PVC;ALDERON RS TRIMDECK 4MTR PUTIH;lembar;;ya
+AL-AP-RS-0010;Atap;Atap PVC;ALDERON RS TRIMDECK 6MTR PUTIH;lembar;;ya
+101518;Atap;Atap PVC;ASKA 10MM 830 4MTR PUTIH;lembar;;ya
+101519;Atap;Atap PVC;ASKA 10MM 830 5MTR PUTIH;lembar;;ya
+100872;Atap;Atap PVC;ASKA 10MM 830 6MTR PUTIH;lembar;;ya
+101672;Atap;Atap PVC;ATLAS ROOF SINGLE WALL 960 MERAH TERANG;lembar;;ya
+100112;Atap;Atap PVC;DR SHIELD SINGLE WALL RF 960 TILE MERAH;lembar;;ya
+100362;Atap;Atap PVC;DR SHIELD TRIMDECK OD 1000 5MTR PUTIH;lembar;;ya
+DS-AP-0004;Atap;Atap PVC;PVC DS SHIELD 4MTR BIRU;lembar;;ya
+DS-AP-0001;Atap;Atap PVC;PVC DS SHIELD 4MTR PUTIH;lembar;;ya
+DS-AP-0005;Atap;Atap PVC;PVC DS SHIELD 5MTR BIRU;lembar;;ya
+DS-AP-0003;Atap;Atap PVC;PVC DS SHIELD 6MTR PUTIH;lembar;;ya
+101572;Atap;Atap PVC;PVC THERMODECK 870 4M PUTIH;lembar;;ya
+101573;Atap;Atap PVC;PVC THERMODECK 870 5M PUTIH;lembar;;ya
+101574;Atap;Atap PVC;PVC THERMODECK 870 6M PUTIH;lembar;;ya
+PVC-TR-001;Atap;Atap PVC;PVC THERMOGUARD 4MTR PUTIH;lembar;;ya
+100018;Atap;Atap PVC;PVC THERMOGUARD 5MTR TRANSLUCENT;lembar;;ya
+PVC-TR-003;Atap;Atap PVC;PVC THERMOGUARD 6MTR PUTIH;pcs;;ya
+SLV-0001;Atap;Atap PVC;PVC THERMOROOF 4MTR PUTIH;lembar;;ya
+100820;Atap;Atap PVC;PVC THERMOROOF 4MTR TRANSLUCENT;lembar;;ya
+SLV-0002;Atap;Atap PVC;PVC THERMOROOF 5MTR PUTIH;lembar;;ya
+100821;Atap;Atap PVC;PVC THERMOROOF 5MTR TRANSLUCENT;lembar;;ya
+SLV-0003;Atap;Atap PVC;PVC THERMOROOF 6MTR PUTIH;lembar;;ya
+100822;Atap;Atap PVC;PVC THERMOROOF 6MTR TRANSLUCENT;lembar;;ya
+101075;Atap;Atap PVC;PVC THERMOROOF SL 1075 TRIMDECK 4M PUTIH;lembar;;ya
+101076;Atap;Atap PVC;PVC THERMOROOF SL 1075 TRIMDECK 5M PUTIH;lembar;;ya
+101077;Atap;Atap PVC;PVC THERMOROOF SL 1075 TRIMDECK 6M PUTIH;lembar;;ya
+101284;Atap;Atap PVC;PVC TRUSCO 1075 TRIMDECK 4M PUTIH;lembar;;ya
+101285;Atap;Atap PVC;PVC TRUSCO 1075 TRIMDECK 5M PUTIH;lembar;;ya
+101286;Atap;Atap PVC;PVC TRUSCO 1075 TRIMDECK 6M PUTIH;lembar;;ya
+RF-PVC-0001;Atap;Atap PVC;ROOF TOP 6MTR TRANSCULEN;pcs;;ya
+100423;Atap;Atap PVC;UPVC ALROOF 4MTR PUTIH;lembar;;ya
+100424;Atap;Atap PVC;UPVC ALROOF 5MTR PUTIH;lembar;;ya
+100425;Atap;Atap PVC;UPVC ALROOF 6MTR PUTIH;lembar;;ya
+101646;Atap;Atap PVC;UPVC ATLAS DECK 860 X 3MTR TRANSLUCENT;lembar;;ya
+100099;Atap;Atap PVC;UPVC DR SHIELD OD 860 X 4MTR PUTIH;lembar;;ya
+100101;Atap;Atap PVC;UPVC DR SHIELD OD 860 X 6MTR PUTIH;lembar;;ya
+DS-AP-0007;Atap;Atap PVC;WEATHER SEAL;lembar;;ya
+INP-0001;Besi Profil;Baja Berat;INP 100;pcs;;ya
+BR-0013;Baja Ringan;Baja Ringan;C 75X35MMX0,75 MM PIT;batang;;ya
+100117;Baja Ringan;Baja Ringan;C 75x35MMx0,55 MM HRP E;batang;;ya
+BR-0002;Baja Ringan;Baja Ringan;C 75x35MMx0,55 MM TRUSS;batang;;ya
+100118;Baja Ringan;Baja Ringan;C 75x35MMx0,65 MM HRP C;batang;;ya
+100284;Baja Ringan;Baja Ringan;C 75x35MMx0,65 MM TRUSS;batang;;ya
+BR-0003;Baja Ringan;Baja Ringan;C 75x35MMx0,65MM;batang;;ya
+BR-0011;Baja Ringan;Baja Ringan;C 75x35MMx0,75 MM KSTEEL;batang;;ya
+BR-0009;Baja Ringan;Baja Ringan;C 75x35MMx0,75 MM TASO;batang;;ya
+100534;Baja Ringan;Baja Ringan;C 75x35MMx0,75 MM TRUSS;batang;;ya
+BR-0007;Baja Ringan;Baja Ringan;C 75x35MMx1 MM PIT;batang;;ya
+BR-0010;Baja Ringan;Baja Ringan;C 75x35MMx1 MM TASO;batang;;ya
+101684;Aksesoris dan Pengikat;Baud Atap;ATLAS ROOF SEAL TILE MERAH TERANG;pcs;;ya
+BBR-0008;Aksesoris dan Pengikat;Baud Atap;BAUD ALDERON ORI BIRU;pak;;ya
+100320;Aksesoris dan Pengikat;Baud Atap;BAUD ALDERON ORI GREY;pak;;ya
+100013;Aksesoris dan Pengikat;Baud Atap;BAUD ALDERON ORI PUTIH;pak;;ya
+100270;Aksesoris dan Pengikat;Baud Atap;BAUD ROOF SEAL SET SW 6 CM TILE HITAM;pak;;ya
+100377;Aksesoris dan Pengikat;Baud Atap;BAUD ROOF SEAL SET SW 6 CM TILE MERAH;pak;;ya
+BRR-0007;Aksesoris dan Pengikat;Baud Atap;BAUD WEATER SEAL BIRU;pak;;ya
+100290;Aksesoris dan Pengikat;Baud Atap;BAUD WEATER SEAL BIRU ORI;dus;;ya
+BBR-0004;Aksesoris dan Pengikat;Baud Atap;BAUD WEATER SEAL PUTIH;pak;;ya
+100228;Aksesoris dan Pengikat;Baud Atap;BAUD WEATER SEAL PUTIH TRIMDECK;dus;;ya
+100193;Aksesoris dan Pengikat;Baud Atap;BAUD WEATER SEAL WS 03 PUTIH;pak;;ya
+101300;Aksesoris dan Pengikat;Baud Atap;DR SHIELD ROOF SEAL WHITE;pcs;;ya
+PKU-0015;Aksesoris dan Pengikat;Baud Atap;PAKU RUPING 12x25;pcs;;ya
+PKU-0016;Aksesoris dan Pengikat;Baud Atap;PAKU RUPING 12x50;pcs;;ya
+PKU-0017;Aksesoris dan Pengikat;Baud Atap;PAKU RUPING 12x70;pcs;;ya
+100001;Aksesoris dan Pengikat;Baud Atap;THERMOGUARD ROOF SEAL WHITE PUTIH;pcs;;ya
+100389;Aksesoris dan Pengikat;Baud Baja;BAUD BAJA RINGAN BESAR ALFA;pcs;;ya
+100390;Aksesoris dan Pengikat;Baud Baja;BAUD BAJA RINGAN KECIL ALFA;pcs;;ya
+BBR-0001;Aksesoris dan Pengikat;Baud Baja;BAUD BAJA RINGAN KECIL WILSON;pcs;;ya
+100849;Aksesoris dan Pengikat;Baud Baja;BAUD LISPLANG 8 X 32;pcs;;ya
+SKR-0005;Aksesoris dan Pengikat;Baud Plafon;SKRUP GRC 6 X 1;batang;;ya
+SKR-0001;Aksesoris dan Pengikat;Baud Plafon;SKRUP GYPSUM 6 X 1;pcs;;ya
+SKR-0003;Aksesoris dan Pengikat;Baud Plafon;SKRUP GYPSUM 6 X 1 1/2;pcs;;ya
+SKR-0002;Aksesoris dan Pengikat;Baud Plafon;SKRUP GYPSUM 6 X 1 1/4;pcs;;ya
+101594;Aksesoris dan Pengikat;Baud Plafon;SKRUP GYPSUM 6 X 1 APLUS;pcs;;ya
+SKR-0004;Aksesoris dan Pengikat;Baud Plafon;SKRUP GYPSUM 6 X 2;pcs;;ya
+101407;Aksesoris dan Pengikat;Baud Plafon;SKRUP GYPSUM 6X1 OMEGA;pcs;;ya
+BT-0003;Besi Beton;Besi Beton;BETON 10 FULL SNI;batang;;ya
+BT-0004;Besi Beton;Besi Beton;BETON 10 FULL SNI ULIR;batang;;ya
+BT-0005;Besi Beton;Besi Beton;BETON 12 FULL SNI;batang;;ya
+BT-0006;Besi Beton;Besi Beton;BETON 13 FULL SNI ULIR;batang;;ya
+BT-0007;Besi Beton;Besi Beton;BETON 16 FULL SNI;batang;;ya
+BT-0008;Besi Beton;Besi Beton;BETON 16 FULL SNI ULIR;batang;;ya
+BT-0001;Besi Beton;Besi Beton;BETON 6 FULL SNI;batang;;ya
+BT-0002;Besi Beton;Besi Beton;BETON 8 FULL SNI;batang;;ya
+CNP-0008;Besi Profil;Besi Profil;CNP 100 X 35 X 1,4MM;batang;;ya
+100627;Besi Profil;Besi Profil;CNP 100 X 35 X 1,6MM;batang;;ya
+100628;Besi Profil;Besi Profil;CNP 150 X 35 X 1,6MM;batang;;ya
+HL-GS-0027;Besi Profil;Besi Profil;HOLLO 50X100 2,3MM;batang;;ya
+HL-GS-0009;Besi Profil;Besi Profil;HOLLO GALVANIS 15X35 HIJAU;batang;;ya
+HL-GS-0035;Besi Profil;Besi Profil;HOLLO GALVANIS 15X35 MERAH;batang;;ya
+HL-GS-0002;Besi Profil;Besi Profil;HOLLO GALVANIS 20X20 BIRU;batang;;ya
+HL-GS-0003;Besi Profil;Besi Profil;HOLLO GALVANIS 20X20 HIJAU;batang;;ya
+100759;Besi Profil;Besi Profil;HOLLO GALVANIS 20X40 1MM KFULL;batang;;ya
+100957;Besi Profil;Besi Profil;HOLLO GALVANIS 20X40 2,0MM SAM;batang;;ya
+100252;Besi Profil;Besi Profil;HOLLO GALVANIS 20X40 HIJAU KFULL;batang;;ya
+HL-GS-0039;Besi Profil;Besi Profil;HOLLO GALVANIS 20X40 MERAH KFULL;batang;;ya
+HL-GS-0005;Besi Profil;Besi Profil;HOLLO GALVANIS 30X30 HIJAU;batang;;ya
+HL-GS-0006;Besi Profil;Besi Profil;HOLLO GALVANIS 30X30 MERAH;batang;;ya
+HL-GS-0014;Besi Profil;Besi Profil;HOLLO GALVANIS 30X60 HIJAU;batang;;ya
+HL-GS-0015;Besi Profil;Besi Profil;HOLLO GALVANIS 30X60 MERAH;batang;;ya
+HL-GS-0011;Besi Profil;Besi Profil;HOLLO GALVANIS 35X35 HIJAU;batang;;ya
+HL-GS-0012;Besi Profil;Besi Profil;HOLLO GALVANIS 35X35 MERAH;batang;;ya
+HL-GS-0016;Besi Profil;Besi Profil;HOLLO GALVANIS 35X55 BIRU;batang;;ya
+HL-GS-0017;Besi Profil;Besi Profil;HOLLO GALVANIS 35X55 HIJAU;batang;;ya
+HL-GS-0018;Besi Profil;Besi Profil;HOLLO GALVANIS 35X55 MERAH;batang;;ya
+100443;Besi Profil;Besi Profil;HOLLO GALVANIS 40X40 0,8MM;batang;;ya
+100685;Besi Profil;Besi Profil;HOLLO GALVANIS 40X40 1,0MM K.FULL;batang;;ya
+100250;Besi Profil;Besi Profil;HOLLO GALVANIS 40X40 HIJAU KFULL;batang;;ya
+HL-GS-0040;Besi Profil;Besi Profil;HOLLO GALVANIS 40X40 MERAH KFULL;lembar;;ya
+101150;Besi Profil;Besi Profil;HOLLO GALVANIS 40X60 1,4MM KFULL SAM;batang;;ya
+100544;Besi Profil;Besi Profil;HOLLO GALVANIS 40X60 HIJAU KFULL;batang;;ya
+100081;Besi Profil;Besi Profil;HOLLO GALVANIS 40X60 MERAH KFULL;batang;;ya
+HL-GS-0020;Besi Profil;Besi Profil;HOLLO GALVANIS 40X80 HIJAU KFULL;batang;;ya
+HL-GS-0021;Besi Profil;Besi Profil;HOLLO GALVANIS 40X80 MERAH KFULL;batang;;ya
+100221;Besi Profil;Besi Profil;HOLLO GALVANIS 50X100 HIJAU;batang;;ya
+100086;Besi Profil;Besi Profil;HOLLO GALVANIS 50X100 MERAH;batang;;ya
+HL-GS-0023;Besi Profil;Besi Profil;HOLLO GALVANIS 50X50 HIJAU;batang;;ya
+HL-GS-0024;Besi Profil;Besi Profil;HOLLO GALVANIS 50X50 MERAH;batang;;ya
+100457;Besi Profil;Besi Profil;HOLLO HITAM 20X40 1,0MM SAM;batang;;ya
+100614;Besi Profil;Besi Profil;HOLLO HITAM 35X35 1,6MM;batang;;ya
+100336;Besi Profil;Besi Profil;NAKO 10 8,2 X 4M POLOS;batang;;ya
+NA-KO-0004;Besi Profil;Besi Profil;NAKO 12 10,2 X 5,7M ULIR;batang;;ya
+PI-PA-0003;Besi Profil;Besi Profil;"PIPA GALVANIS 1 1/2"" 1,2MM";batang;;ya
+PI-PA-0002;Besi Profil;Besi Profil;"PIPA GALVANIS 1 1/4"" 1,2MM";batang;;ya
+PI-PA-0004;Besi Profil;Besi Profil;"PIPA GALVANIS 2"" 1,2MM";batang;;ya
+100191;Besi Profil;Besi Profil;"PIPA GALVANIS 3/4"" 1,2MM";batang;;ya
+100533;Besi Profil;Besi Profil;PLAT BORDES 4X8 1,8MM SAM;lembar;;ya
+PL-0007;Besi Profil;Besi Profil;PLAT ESER 4 X 8 1,0MM;lembar;;ya
+PL-0001;Besi Profil;Besi Profil;PLAT STRIP 5X19X5,7M;batang;;ya
+PL-0002;Besi Profil;Besi Profil;PLAT STRIP 5X25X5,7M;batang;;ya
+PL-0003;Besi Profil;Besi Profil;PLAT STRIP 5X32X5,7M;batang;;ya
+PL-0004;Besi Profil;Besi Profil;PLAT STRIP 5X38X5,7M;batang;;ya
+101729;Besi Profil;Besi Profil;PLAT STRIP 5X38X6M;batang;;ya
+101362;Besi Profil;Besi Profil;SIKU 20X20 2KG;batang;;ya
+101570;Besi Profil;Besi Profil;SIKU 30 X 30 - 4KG;batang;;ya
+SKU-0003;Besi Profil;Besi Profil;SIKU 30 X 30 STD A;batang;;ya
+SKU-0006;Besi Profil;Besi Profil;SIKU 40 X 40 STD A;batang;;ya
+SKU-0004;Besi Profil;Besi Profil;SIKU 40 X 40 STD C;batang;;ya
+101463;Besi Profil;Besi Profil;SIKU 40X40 - 8KG;batang;;ya
+SKU-0009;Besi Profil;Besi Profil;SIKU 50 X 50 STD A;batang;;ya
+SKU-0010;Besi Profil;Besi Profil;SIKU 60X60 - 25KG;batang;;ya
+UNP-0004;Besi Profil;Besi Profil;UNP 100 6MTR;batang;;ya
+UNP-0001;Besi Profil;Besi Profil;UNP 50 6MTR;batang;;ya
+UNP-0002;Besi Profil;Besi Profil;UNP 65 6MTR;batang;;ya
+UNP-0003;Besi Profil;Besi Profil;UNP 80 6MTR;batang;;ya
+101390;Bondek;Bondek;BONDEK 0,65 E MM X 1M X 4,0MTR WIJA 4G;lembar;;ya
+101391;Bondek;Bondek;BONDEK 0,65 E MM X 1M X 5,0MTR WIJA 4G;lembar;;ya
+101392;Bondek;Bondek;BONDEK 0,65 E MM X 1M X 6,0MTR WIJA 4G;lembar;;ya
+100647;Bondek;Bondek;BONDEK 0,65x1Mx4M;lembar;;ya
+100646;Bondek;Bondek;BONDEK 0,65x1Mx5,5M;lembar;;ya
+100378;Bondek;Bondek;BONDEK 0,70 1Mx6,0M CBM;lembar;;ya
+BD-0010;Bondek;Bondek;BONDEK 0,75 1Mx4,0M CBM;lembar;;ya
+BD-0012;Bondek;Bondek;BONDEK 0,75 1Mx5,0M CBM;lembar;;ya
+BD-0014;Bondek;Bondek;BONDEK 0,75 1Mx6,0M CBM;lembar;;ya
+BD-0020;Bondek;Bondek;BONDEK 0,75 E 1Mx4,0M CBM;lembar;;ya
+100642;Bondek;Bondek;BONDEK 0,75 MM X 1M X 3,0MTR WIJA 4G;batang;;ya
+100665;Bondek;Bondek;BONDEK 0,75 MM X 1M X 5,0MTR WIJA 4G;lembar;;ya
+BD-0025;Bondek;Bondek;BONDEK 0,75 MM X 1M X 6,0MTR WIJA 4G;batang;;ya
+BD-0001;Bondek;Bondek;BONDEK 0,75 X x 1Mx3,0M CBM;lembar;;ya
+BD-0003;Bondek;Bondek;BONDEK 0,75 X x 1Mx4,0M CBM;lembar;;ya
+BD-0005;Bondek;Bondek;BONDEK 0,75 X x 1Mx5,0M CBM;lembar;;ya
+BD-0007;Bondek;Bondek;BONDEK 0,75 X x 1Mx6,0M CBM;lembar;;ya
+100940;Bondek;Bondek;BONDEK 0,75 x X 1M X 3MTR WIJA 4G;lembar;;ya
+101307;Bondek;Bondek;BONDEK 0,75 x X 1M X 4,0MTR WIJA 4G;lembar;;ya
+101309;Bondek;Bondek;BONDEK 0,75 x X 1M X 6,0MTR WIJA 4G;lembar;;ya
+CMP-0001;Plafon dan Interior;Compon Plafon;CORNICE A 20KG/ZAK;sak;;ya
+AQP-001;Aksesoris dan Pengikat;Dempul;AQUAPROOF 1KG;lembar;;ya
+DMP-005;Aksesoris dan Pengikat;Dempul;DEMPUL ALFA 1KG;pcs;;ya
+DMP-0001;Aksesoris dan Pengikat;Dempul;DEMPUL ISAMU 1/4KG;kaleng;;ya
+DMP-0002;Aksesoris dan Pengikat;Dempul;DEMPUL ISAMU 1KG;kaleng;;ya
+DMP-0003;Aksesoris dan Pengikat;Dempul;DEMPUL SANPOLAC 1/4KG;kaleng;;ya
+DMP-0004;Aksesoris dan Pengikat;Dempul;DEMPUL SANPOLAC 1KG;kaleng;;ya
+DNB-0001;Aksesoris dan Pengikat;Dinabolt;DINABOLT 3114 (8X45);pcs;;ya
+DNB-0002;Aksesoris dan Pengikat;Dinabolt;DINABOLT 3124 (8X67);pcs;;ya
+100492;Aksesoris dan Pengikat;Dinabolt;DINABOLT 3717 (10X50);pcs;;ya
+DNB-0005;Aksesoris dan Pengikat;Dinabolt;DINABOLT 3730 (10X77);pcs;;ya
+DNB-0006;Aksesoris dan Pengikat;Dinabolt;DINABOLT 5022 (12X60);lembar;;ya
+101067;Plafon dan Interior;Hollo Plafon;HOLLO GALVALUM 20X40 0,30 TOP;batang;;ya
+100645;Plafon dan Interior;Hollo Plafon;HOLLO GALVALUM 20X40 0,35MM;batang;;ya
+101134;Plafon dan Interior;Hollo Plafon;HOLLO GALVALUM 20X40 0,35MM GNG;batang;;ya
+101249;Plafon dan Interior;Hollo Plafon;HOLLO GALVALUM 20X40 0,50MM BT;batang;;ya
+HLG-0005;Plafon dan Interior;Hollo Plafon;HOLLO GALVALUM 20X40 APLUS;batang;;ya
+HLG-007;Plafon dan Interior;Hollo Plafon;HOLLO GALVALUM 20X40 CBM MERAH;batang;;ya
+101179;Plafon dan Interior;Hollo Plafon;HOLLO GALVALUM 20X40 HFG T HIJAU;batang;;ya
+HLG-0003;Plafon dan Interior;Hollo Plafon;HOLLO GALVALUM 20X40 HFG T MERAH;batang;;ya
+101492;Plafon dan Interior;Hollo Plafon;HOLLO GALVALUM 20X40 RJL;batang;;ya
+HLG-0006;Plafon dan Interior;Hollo Plafon;HOLLO GALVALUM 40X40 APLUS;batang;;ya
+101068;Plafon dan Interior;Hollo Plafon;HOLLO GALVALUM 40X40 0,30 TOP;batang;;ya
+100305;Plafon dan Interior;Hollo Plafon;HOLLO GALVALUM 40X40 0,35MM;batang;;ya
+101135;Plafon dan Interior;Hollo Plafon;HOLLO GALVALUM 40X40 0,35MM GNG;batang;;ya
+100394;Plafon dan Interior;Hollo Plafon;HOLLO GALVALUM 40X40 0,50MM;batang;;ya
+101250;Plafon dan Interior;Hollo Plafon;HOLLO GALVALUM 40X40 0,50MM BT;batang;;ya
+HLG-008;Plafon dan Interior;Hollo Plafon;HOLLO GALVALUM 40X40 CBM MERAH;batang;;ya
+HLG-0004;Plafon dan Interior;Hollo Plafon;HOLLO GALVALUM 40X40 HFG T MERAH;batang;;ya
+101517;Plafon dan Interior;Hollo Plafon;HOLLO GALVALUM 40X40 RJL;batang;;ya
+KSA-0001;Plafon dan Interior;Kasa Plafon;KAEN TEXTIL B2 CM;roll;;ya
+KSA-0002;Plafon dan Interior;Kasa Plafon;KAEN TEXTIL FIBER TIPE;lembar;;ya
+KSA-0003;Plafon dan Interior;Kasa Plafon;SERAT FIBER;pcs;;ya
+KWT-1000;Aksesoris dan Pengikat;Kawat Ikat;KAWAT BENDRAT;kg;;ya
+SLN-0003;Aksesoris dan Pengikat;Lem Sealent;SEALENT BLACK;botol;;ya
+SLN-0001;Aksesoris dan Pengikat;Lem Sealent;SEALENT CLEAR;botol;;ya
+100992;Aksesoris dan Pengikat;Lem Sealent;SEALENT CLEAR NETRAL;botol;;ya
+100809;Aksesoris dan Pengikat;Lem Sealent;SEALENT COKLAT;botol;;ya
+101442;Aksesoris dan Pengikat;Lem Sealent;SEALENT COKLAT NETRAL;botol;;ya
+SLN-0002;Aksesoris dan Pengikat;Lem Sealent;SEALENT WHITE;botol;;ya
+100991;Aksesoris dan Pengikat;Lem Sealent;SEALENT WHITE NETRAL;botol;;ya
+NOK-0001;Atap;Nok Genteng;NOK C MERAH;pcs;;ya
+101675;Atap;Nok PVC;ATLAS ROOF END CAP 960 MERAH TERANG;pcs;;ya
+101673;Atap;Nok PVC;ATLAS ROOF TOP RIDGE 960 MERAH TERANG;pcs;;ya
+100110;Atap;Nok PVC;DR SHIELD END CAP SW RF 960 TILE MERAH;pcs;;ya
+100275;Atap;Nok PVC;DR SHIELD TOP RIDGE RF 960 TILE HITAM;pcs;;ya
+100111;Atap;Nok PVC;DR SHIELD TOP RIDGE RF 960 TILE MERAH;pcs;;ya
+100427;Atap;Nok PVC;DR SHIELD WEATHER BOARD SW RF 960 TILE MERAH;pcs;;ya
+101536;Atap;Nok PVC;NOK ALDERON JURAY ABU;pcs;;ya
+100549;Atap;Nok PVC;NOK ALDERON JURAY BIRU;pcs;;ya
+100076;Atap;Nok PVC;NOK ALDERON JURAY PUTIH;pcs;;ya
+NOK-0010;Atap;Nok PVC;NOK ALDERON RS TRIMDEK PUTIH;pcs;;ya
+NOK-0012;Atap;Nok PVC;NOK C ALDERON 830 BIRU;pcs;;ya
+NOK-0007;Atap;Nok PVC;NOK C ALDERON 830 PUTIH;set;;ya
+NOK-010;Atap;Nok PVC;NOK C DS SHEALD;pcs;;ya
+101615;Atap;Nok PVC;NOK C THERMODECK PUTIH;pcs;;ya
+PVC-TR-NOK-001;Atap;Nok PVC;NOK C THERMOGUARD PUTIH;pcs;;ya
+100856;Atap;Nok PVC;NOK C THERMOROOF PUTIH;pcs;;ya
+100103;Atap;Nok PVC;NOK OD 860 PUTIH DR SHIELD;pcs;;ya
+101224;Atap;Nok PVC;NOK THREE WAY BIRU ALDERON;pcs;;ya
+PKU-0001;Aksesoris dan Pengikat;Paku;PAKU 1 1/2 (4CM);kg;;ya
+PKU-0002;Aksesoris dan Pengikat;Paku;PAKU 2 (5CM);kg;;ya
+PKU-0003;Aksesoris dan Pengikat;Paku;PAKU 3 (7CM);kg;;ya
+PKU-0004;Aksesoris dan Pengikat;Paku;PAKU 4 (10CM);kg;;ya
+PKU-0007;Aksesoris dan Pengikat;Paku;PAKU BETON 1 1/2 (4CM) MERABU MERAH;pcs;;ya
+PKU-0006;Aksesoris dan Pengikat;Paku;PAKU BETON 1 1/4 (3CM) MERABU MERAH;dus;;ya
+PKU-0005;Aksesoris dan Pengikat;Paku;"PAKU BETON 1""";dus;;ya
+100203;Aksesoris dan Pengikat;Paku;PAKU BETON 2'' (5CM) MERABU MERAH;dus;;ya
+PKU-0009;Aksesoris dan Pengikat;Paku;PAKU BETON 3 (7CM) MERABU MERAH;dus;;ya
+100654;Atap;Papan Lisplang;LISPLANG 10 CM 2,4MTR;lembar;;ya
+LSP-0001;Atap;Papan Lisplang;LISPLANG 10 CM 3MTR KALSI;lembar;;ya
+100655;Atap;Papan Lisplang;LISPLANG 20 CM 2,4MTR;lembar;;ya
+LSP-0005;Atap;Papan Lisplang;LISPLANG 20 CM 3MTR JATI MUDA;lembar;;ya
+LSP-0002;Atap;Papan Lisplang;LISPLANG 20 CM 3MTR KALSI;lembar;;ya
+101152;Atap;Papan Lisplang;LISPLANG 20 CM 3MTR URAT KAYU APLUS;lembar;;ya
+100656;Atap;Papan Lisplang;LISPLANG 30 CM 2,4MTR;lembar;;ya
+LSP-0003;Atap;Papan Lisplang;LISPLANG 30 CM 3MTR KALSI;lembar;;ya
+100448;Atap;Papan Lisplang;SHERA PLANK 20CM 3MTR URAT KAYU POLOS;lembar;;ya
+PP-N-0002;Plafon dan Interior;Papan Plafon;A PLUS 9MM 1200X2400;lembar;;ya
+PP-N-0001;Plafon dan Interior;Papan Plafon;JAYABOARD 9MM 1200X2400;lembar;;ya
+PP-N-0003;Plafon dan Interior;Papan Plafon;PAPAN SEMEN ROYALBOARD 3,5MM METRIK;lembar;;ya
+SH-D-0001;Plafon dan Interior;Papan Plafon;SHADOW LINE;pcs;;ya
+101509;Plafon dan Interior;Plafon PVC;A PLUS 9MM 1200X2400 B;lembar;;ya
+101523;Plafon dan Interior;Plafon PVC;ADARON AD2005A 4M GLOSSY;lembar;;ya
+101522;Plafon dan Interior;Plafon PVC;ADARON AD2005A 6M GLOSSY;lembar;;ya
+101670;Plafon dan Interior;Plafon PVC;ADARON AD2005C 4M GLOSSY;lembar;;ya
+101671;Plafon dan Interior;Plafon PVC;ADARON AD2005C 6M GLOSSY;lembar;;ya
+101659;Plafon dan Interior;Plafon PVC;ADARON AD2006A 4M GLOSSY;lembar;;ya
+101660;Plafon dan Interior;Plafon PVC;ADARON AD2006A 6M GLOSSY;lembar;;ya
+101668;Plafon dan Interior;Plafon PVC;ADARON AD2006C 4M GLOSSY;lembar;;ya
+101669;Plafon dan Interior;Plafon PVC;ADARON AD2006C 6M GLOSSY;lembar;;ya
+101661;Plafon dan Interior;Plafon PVC;ADARON AD4007A 4M GLOSSY;lembar;;ya
+101662;Plafon dan Interior;Plafon PVC;ADARON AD4007A 6M GLOSSY;lembar;;ya
+101665;Plafon dan Interior;Plafon PVC;ADARON AD6001A 4M GLOSSY;lembar;;ya
+101600;Plafon dan Interior;Plafon PVC;ADARON AD6001A 6M GLOSSY;lembar;;ya
+101521;Plafon dan Interior;Plafon PVC;ADARON AD6002A 4M GLOSSY;lembar;;ya
+101520;Plafon dan Interior;Plafon PVC;ADARON AD6002A 6M GLOSSY;lembar;;ya
+100071;Plafon dan Interior;Plafon PVC;AKSESORIES CLIP;pcs;;ya
+100912;Plafon dan Interior;Plafon PVC;AKSESORIES CLIP DECKING TENGAH;set;;ya
+100923;Plafon dan Interior;Plafon PVC;AKSESORIS CLIP WPC OUTDOR;set;;ya
+100798;Plafon dan Interior;Plafon PVC;AKSESORIS HOLLO PARTISI 50X100;set;;ya
+100907;Plafon dan Interior;Plafon PVC;DECKING CD-02 CHIARA;lembar;;ya
+101400;Plafon dan Interior;Plafon PVC;DECKING CDB-01 CHIARA;lembar;;ya
+101473;Plafon dan Interior;Plafon PVC;DECKING CDB-04 CHIARA;lembar;;ya
+101386;Plafon dan Interior;Plafon PVC;DECKING CDB-06 CHIARA;lembar;;ya
+100966;Plafon dan Interior;Plafon PVC;DR HOUZ CPLF1-110 4M;lembar;;ya
+100967;Plafon dan Interior;Plafon PVC;DR HOUZ CPLF1-110 6M;lembar;;ya
+101379;Plafon dan Interior;Plafon PVC;DR HOUZ CPLF1-202 6M;lembar;;ya
+101363;Plafon dan Interior;Plafon PVC;DR HOUZ CPLF1-210 4M;lembar;;ya
+101364;Plafon dan Interior;Plafon PVC;DR HOUZ CPLF1-210 6M;lembar;;ya
+101239;Plafon dan Interior;Plafon PVC;DR HOUZ CPLF1-223 4M;lembar;;ya
+101259;Plafon dan Interior;Plafon PVC;DR HOUZ CPLF1-223 6M;lembar;;ya
+101256;Plafon dan Interior;Plafon PVC;DR HOUZ CPLF1-302 6M;lembar;;ya
+100962;Plafon dan Interior;Plafon PVC;DR HOUZ CPLF1-602 4M;lembar;;ya
+100963;Plafon dan Interior;Plafon PVC;DR HOUZ CPLF1-602 6M;lembar;;ya
+101634;Plafon dan Interior;Plafon PVC;DR HOUZ CPLF1-602MP 4M;lembar;;ya
+101501;Plafon dan Interior;Plafon PVC;DR HOUZ CPLTI-109 6M NAT;lembar;;ya
+100968;Plafon dan Interior;Plafon PVC;DR HOUZ CPLTI-110 4M NAT;lembar;;ya
+100969;Plafon dan Interior;Plafon PVC;DR HOUZ CPLTI-110 6M NAT;lembar;;ya
+101373;Plafon dan Interior;Plafon PVC;DR HOUZ CPLTI-210 6M NAT;lembar;;ya
+101260;Plafon dan Interior;Plafon PVC;DR HOUZ CPLTI-223 4M NAT;lembar;;ya
+101261;Plafon dan Interior;Plafon PVC;DR HOUZ CPLTI-223 6M NAT;lembar;;ya
+101257;Plafon dan Interior;Plafon PVC;DR HOUZ CPLTI-302 4M NAT;lembar;;ya
+101258;Plafon dan Interior;Plafon PVC;DR HOUZ CPLTI-302 6M NAT;lembar;;ya
+100964;Plafon dan Interior;Plafon PVC;DR HOUZ CPLTI-602 4M NAT;lembar;;ya
+101405;Plafon dan Interior;Plafon PVC;HOLLO GALVANIS 20X20 0,9MM SAM;batang;;ya
+100576;Plafon dan Interior;Plafon PVC;HOLLO PARTITION INDOOR 5X10 1002 CHIARA;batang;;ya
+101727;Plafon dan Interior;Plafon PVC;HOLLO PARTITION INDOOR 5X10 1004 CHIARA;batang;;ya
+100577;Plafon dan Interior;Plafon PVC;HOLLO PARTITION INDOOR 5X10 1006 CHIARA;batang;;ya
+100578;Plafon dan Interior;Plafon PVC;HOLLO PARTITION INDOOR 5X10 1014 CHIARA;batang;;ya
+100579;Plafon dan Interior;Plafon PVC;HOLLO PARTITION INDOOR 5X10 1017 CHIARA;batang;;ya
+100580;Plafon dan Interior;Plafon PVC;HOLLO PARTITION INDOOR 5X10 1021 CHIARA;batang;;ya
+101034;Plafon dan Interior;Plafon PVC;HYPERFONE HK 002 NP 6M RETRO OAK NAT LAMINATE;lembar;;ya
+101035;Plafon dan Interior;Plafon PVC;HYPERFONE HK 003 NP 6M HARVEST PINE NAT;lembar;;ya
+101022;Plafon dan Interior;Plafon PVC;HYPERFONE HK 004 NP 6M RUSTIC CHERRY NAT;lembar;;ya
+101062;Plafon dan Interior;Plafon PVC;HYPERFONE HK 005 6M IRON WALNUT;lembar;;ya
+100937;Plafon dan Interior;Plafon PVC;HYPERFONE HK 005 NP 6M IRON WALNUT NAT;lembar;;ya
+PL-PVC-HM-001;Plafon dan Interior;Plafon PVC;Homefon HM 001 4m;lembar;;ya
+100346;Plafon dan Interior;Plafon PVC;Homefon HM 001 4m DOFF;lembar;;ya
+PL-PVC-HM-002;Plafon dan Interior;Plafon PVC;Homefon HM 001 6m;lembar;;ya
+PL-PVC-HM-003;Plafon dan Interior;Plafon PVC;Homefon HM 002 4m;lembar;;ya
+PL-PVC-HM-015;Plafon dan Interior;Plafon PVC;Homefon HM 002 4m DOFF;lembar;;ya
+100846;Plafon dan Interior;Plafon PVC;Homefon HM 002 5m;lembar;;ya
+PL-PVC-HM-004;Plafon dan Interior;Plafon PVC;Homefon HM 002 6m;lembar;;ya
+PL-PVC-HM-016;Plafon dan Interior;Plafon PVC;Homefon HM 002 6m DOFF;lembar;;ya
+101448;Plafon dan Interior;Plafon PVC;Homefon HM 002 7m;lembar;;ya
+PL-PVC-HM-017;Plafon dan Interior;Plafon PVC;Homefon HM 004 4m;lembar;;ya
+PL-PVC-HM-018;Plafon dan Interior;Plafon PVC;Homefon HM 004 6m;lembar;;ya
+PL-PVC-HM-005;Plafon dan Interior;Plafon PVC;Homefon HM 006 4m;lembar;;ya
+PL-PVC-HM-006;Plafon dan Interior;Plafon PVC;Homefon HM 006 6m;lembar;;ya
+PL-PVC-HM-024;Plafon dan Interior;Plafon PVC;Homefon HM 007 4m;lembar;;ya
+PL-PVC-HM-025;Plafon dan Interior;Plafon PVC;Homefon HM 007 6m;lembar;;ya
+PL-PVC-HM-031;Plafon dan Interior;Plafon PVC;Homefon HM 011 4m;lembar;;ya
+PL-PVC-HM-032;Plafon dan Interior;Plafon PVC;Homefon HM 011 6m;batang;;ya
+PL-PVC-HM-022;Plafon dan Interior;Plafon PVC;Homefon HM 015 4m;lembar;;ya
+PL-PVC-HM-023;Plafon dan Interior;Plafon PVC;Homefon HM 015 6m;lembar;;ya
+100024;Plafon dan Interior;Plafon PVC;Homefon HM 016 4m;lembar;;ya
+100025;Plafon dan Interior;Plafon PVC;Homefon HM 016 6m;lembar;;ya
+PL-PVC-HM-007;Plafon dan Interior;Plafon PVC;Homefon HM 021 4m;lembar;;ya
+PL-PVC-HM-008;Plafon dan Interior;Plafon PVC;Homefon HM 021 6m;lembar;;ya
+PL-PVC-HM-019;Plafon dan Interior;Plafon PVC;Homefon HM 028 4m;lembar;;ya
+PL-PVC-HM-021;Plafon dan Interior;Plafon PVC;Homefon HM 028 6m;lembar;;ya
+100027;Plafon dan Interior;Plafon PVC;Homefon HM 029 6m;lembar;;ya
+100168;Plafon dan Interior;Plafon PVC;Homefon HM 030 4m;lembar;;ya
+100230;Plafon dan Interior;Plafon PVC;Homefon HM 030 6m;lembar;;ya
+PL-PVC-HM-011;Plafon dan Interior;Plafon PVC;Homefon HM 031 4m;lembar;;ya
+PL-PVC-HM-012;Plafon dan Interior;Plafon PVC;Homefon HM 031 6m;lembar;;ya
+PL-PVC-HM-013;Plafon dan Interior;Plafon PVC;Homefon HM 032 4m;lembar;;ya
+PL-PVC-HM-014;Plafon dan Interior;Plafon PVC;Homefon HM 032 6m;lembar;;ya
+PL-PVC-HM-009;Plafon dan Interior;Plafon PVC;Homefon HM 034 4m;lembar;;ya
+PL-PVC-HM-010;Plafon dan Interior;Plafon PVC;Homefon HM 034 6m;lembar;;ya
+100006;Plafon dan Interior;Plafon PVC;Homefon HM 035 4M;lembar;;ya
+100012;Plafon dan Interior;Plafon PVC;Homefon HM 035 6m;lembar;;ya
+PL-PVC-HM-028;Plafon dan Interior;Plafon PVC;Homefon HM 046 4m;lembar;;ya
+PL-PVC-HM-029;Plafon dan Interior;Plafon PVC;Homefon HM 046 6m;lembar;;ya
+100873;Plafon dan Interior;Plafon PVC;Homefon HM 047 4m;lembar;;ya
+100874;Plafon dan Interior;Plafon PVC;Homefon HM 047 6m;lembar;;ya
+100170;Plafon dan Interior;Plafon PVC;Homefon HM 048 4m;lembar;;ya
+100219;Plafon dan Interior;Plafon PVC;Homefon HM 048 6m;lembar;;ya
+100910;Plafon dan Interior;Plafon PVC;KLIP DECKING SAMPING;pcs;;ya
+100909;Plafon dan Interior;Plafon PVC;KLIP DECKING TENGAH;pcs;;ya
+101704;Plafon dan Interior;Plafon PVC;LIS 6CM LUX PUTIH POLOS;batang;;ya
+101238;Plafon dan Interior;Plafon PVC;LIS ALUMUNIUM E TUTUP BLACK CHIARA;batang;;ya
+101598;Plafon dan Interior;Plafon PVC;LIS ALUMUNIUM E TUTUP GOLD CHIARA;batang;;ya
+101052;Plafon dan Interior;Plafon PVC;LIS ALUMUNIUM LA8-1GOLD LIS T;batang;;ya
+101055;Plafon dan Interior;Plafon PVC;LIS ALUMUNIUM LA8-6BLACK LIS TUTUP;batang;;ya
+101054;Plafon dan Interior;Plafon PVC;LIS ALUMUNIUM LA8-6GOLD LIS TUTUP;batang;;ya
+101513;Plafon dan Interior;Plafon PVC;LIS ALUMUNIUM T BLACK CHIARA;batang;;ya
+101534;Plafon dan Interior;Plafon PVC;LIS ALUMUNIUM T GOLD CHIARA;batang;;ya
+100695;Plafon dan Interior;Plafon PVC;LIS CORNER 3MTR EWP 02;batang;;ya
+100696;Plafon dan Interior;Plafon PVC;LIS CORNER 3MTR EWP 03;batang;;ya
+100697;Plafon dan Interior;Plafon PVC;LIS CORNER 3MTR EWP 05;batang;;ya
+100698;Plafon dan Interior;Plafon PVC;LIS CORNER 3MTR EWP 06;batang;;ya
+100699;Plafon dan Interior;Plafon PVC;LIS CORNER 3MTR EWP 08;batang;;ya
+LS-PVC-0009;Plafon dan Interior;Plafon PVC;LIS D PROFIL COKLAT;batang;;ya
+101155;Plafon dan Interior;Plafon PVC;LIS DROP BT-005 PUTIH;batang;;ya
+101144;Plafon dan Interior;Plafon PVC;LIS END-CW 4601 CHIARA;batang;;ya
+101468;Plafon dan Interior;Plafon PVC;LIS END-CW 4603 CHIARA;batang;;ya
+PL-LIS-010;Plafon dan Interior;Plafon PVC;LIS HM 01;batang;;ya
+GLD-0004;Plafon dan Interior;Plafon PVC;LIS HM 03;pcs;;ya
+PL-LIS-008;Plafon dan Interior;Plafon PVC;LIS HM 04;batang;;ya
+PL-LIS-001;Plafon dan Interior;Plafon PVC;LIS HM 05;batang;;ya
+PL-LIS-002;Plafon dan Interior;Plafon PVC;LIS HM 06;batang;;ya
+PL-LIS-003;Plafon dan Interior;Plafon PVC;LIS HM 07;batang;;ya
+PL-LIS-004;Plafon dan Interior;Plafon PVC;LIS HM 08;batang;;ya
+PL-LIS-007;Plafon dan Interior;Plafon PVC;LIS HM 09;batang;;ya
+PL-LIS-011;Plafon dan Interior;Plafon PVC;LIS HM 11;batang;;ya
+PL-LIS-012;Plafon dan Interior;Plafon PVC;LIS HM 12;batang;;ya
+PL-LIS-014;Plafon dan Interior;Plafon PVC;LIS HM 13 COKLAT;batang;;ya
+PL-LIS-013;Plafon dan Interior;Plafon PVC;LIS HM 14;batang;;ya
+PL-LIS-005;Plafon dan Interior;Plafon PVC;LIS HM 15;batang;;ya
+100003;Plafon dan Interior;Plafon PVC;LIS HM 18;batang;;ya
+100088;Plafon dan Interior;Plafon PVC;LIS HM 19;batang;;ya
+PL-LIS-006;Plafon dan Interior;Plafon PVC;LIS HM 20;batang;;ya
+PL-LIS-009;Plafon dan Interior;Plafon PVC;LIS HM 22;batang;;ya
+101703;Plafon dan Interior;Plafon PVC;LIS HM 39;batang;;ya
+101701;Plafon dan Interior;Plafon PVC;LIS HM 41;batang;;ya
+101702;Plafon dan Interior;Plafon PVC;LIS HM 42;batang;;ya
+101268;Plafon dan Interior;Plafon PVC;LIS MINIMALIS DR HOUZ PUTIH;batang;;ya
+101007;Plafon dan Interior;Plafon PVC;LIS MINIMALIS SAGE COKLAT;batang;;ya
+LS-PVC-0006;Plafon dan Interior;Plafon PVC;LIS MINIMALIS SAGE PUTIH;batang;;ya
+100989;Plafon dan Interior;Plafon PVC;LIS PLAFON 1 SAGE COKLAT;batang;;ya
+100447;Plafon dan Interior;Plafon PVC;LIS PLAFON 1 SAGE PUTIH;batang;;ya
+101278;Plafon dan Interior;Plafon PVC;LIS PLAFON BT-0001;batang;;ya
+101267;Plafon dan Interior;Plafon PVC;LIS PLAFON DR HOUZ COKLAT;batang;;ya
+101266;Plafon dan Interior;Plafon PVC;LIS PLAFON DR HOUZ PUTIH;batang;;ya
+101589;Plafon dan Interior;Plafon PVC;LIS PLAFON PCD-06 A 4M CHIARA;batang;;ya
+101627;Plafon dan Interior;Plafon PVC;LIS PLAFON PCD-09 A 4M CHIARA;batang;;ya
+101590;Plafon dan Interior;Plafon PVC;LIS PROFIL H PCD-06 B 4M CHIARA;batang;;ya
+101009;Plafon dan Interior;Plafon PVC;LIS PROFIL H SAGE COKLAT;batang;;ya
+101010;Plafon dan Interior;Plafon PVC;LIS PROFIL H SAGE PUTIH;batang;;ya
+LS-PVC-0004;Plafon dan Interior;Plafon PVC;LIS SG L /4M K2;batang;;ya
+101542;Plafon dan Interior;Plafon PVC;LIS SIKU LUAR DR HOUZ COKLAT;batang;;ya
+101350;Plafon dan Interior;Plafon PVC;LIS SIKU LUAR DR HOUZ PUTIH;batang;;ya
+101500;Plafon dan Interior;Plafon PVC;LIS SIKU LUAR MINIMALIS DR HOUZ COKLAT;batang;;ya
+101269;Plafon dan Interior;Plafon PVC;LIS SIKU LUAR MINIMALIS DR HOUZ PUTIH;batang;;ya
+LS-PVC-0007;Plafon dan Interior;Plafon PVC;LIS SIKU LUAR MINIMALIS SAGE PUTIH;batang;;ya
+101008;Plafon dan Interior;Plafon PVC;LIS SIKU LUAR SAGE COKLAT;batang;;ya
+LS-PVC-0001;Plafon dan Interior;Plafon PVC;LIS SIKU LUAR SAGE PUTIH;batang;;ya
+101532;Plafon dan Interior;Plafon PVC;LIS SPC S 5505 STAIR CHIARA;batang;;ya
+101592;Plafon dan Interior;Plafon PVC;LIS SUDUT PCD-06 D 4M CHIARA;batang;;ya
+103039;Plafon dan Interior;Plafon PVC;LIS TUTUP BT 009 PUTIH;batang;;ya
+101591;Plafon dan Interior;Plafon PVC;LIS TUTUP PCD-06 C 4M CHIARA;batang;;ya
+101275;Plafon dan Interior;Plafon PVC;LIS VGURA 3CM HM-E02 GOLD BLACK;batang;;ya
+101710;Plafon dan Interior;Plafon PVC;LIS VGURA 6CM 06-W PUTIH JANUR;batang;;ya
+100691;Plafon dan Interior;Plafon PVC;LIS VGURA 6CM HM-C02 GOLD BLACK;batang;;ya
+100693;Plafon dan Interior;Plafon PVC;LIS VGURA 6CM HM-C04 GOLD LIGHT BROWN;batang;;ya
+101617;Plafon dan Interior;Plafon PVC;LIS VGURA 8CM 08-B SILVER JANUR;batang;;ya
+PL-VG-005;Plafon dan Interior;Plafon PVC;LIS VGURA LS 08 GOLD;lembar;;ya
+PL-VG-002;Plafon dan Interior;Plafon PVC;LIS VGURA LUP 06 GOLD;batang;;ya
+PL-VG-004;Plafon dan Interior;Plafon PVC;LIS VGURA LV KECIL GOLD;batang;;ya
+101191;Plafon dan Interior;Plafon PVC;LIS WPC CF-01 SLATE GRAY CHIARA;batang;;ya
+100736;Plafon dan Interior;Plafon PVC;LIS WPC CF-02 OXFORD CHIARA;batang;;ya
+100731;Plafon dan Interior;Plafon PVC;LIS WPC CF-03 MAPLE CHIARA;batang;;ya
+100980;Plafon dan Interior;Plafon PVC;LIS WPC CF-05 WHITE BIRCH CHIARA;batang;;ya
+100732;Plafon dan Interior;Plafon PVC;LIS WPC CF-06 MAHOGANY CHIARA;batang;;ya
+101103;Plafon dan Interior;Plafon PVC;LIS WPC CF-07 WALLNUT CHIARA;batang;;ya
+100981;Plafon dan Interior;Plafon PVC;LIS WPC CF-08 CHESTNUT CHIARA;batang;;ya
+100733;Plafon dan Interior;Plafon PVC;LIS WPC CF-09 ROSEWOOD CHIARA;batang;;ya
+100734;Plafon dan Interior;Plafon PVC;LIS WPC CF-10 PINE CHIARA;batang;;ya
+100982;Plafon dan Interior;Plafon PVC;LIS WPC CF-11 ASPEN CHIARA;batang;;ya
+101251;Plafon dan Interior;Plafon PVC;LIS WPC CF-12 ROYAL WHITE;batang;;ya
+101628;Plafon dan Interior;Plafon PVC;LIS WPC CF-16 WILLOW CHIARA;batang;;ya
+100735;Plafon dan Interior;Plafon PVC;LIS WPC CF-17 COLORADO CHIARA;batang;;ya
+100983;Plafon dan Interior;Plafon PVC;LIS WPC CF-19 STATUARIO MARBLE CHIARA;batang;;ya
+101085;Plafon dan Interior;Plafon PVC;LIS WPC CF-20 JUNIPER CHIARA;batang;;ya
+101344;Plafon dan Interior;Plafon PVC;LIS WPC CF-21 GOLDEN OAK CHIARA;batang;;ya
+101139;Plafon dan Interior;Plafon PVC;LIS WPC OUTDOOR CC-01 DARK COFFEE CHIARA;batang;;ya
+100928;Plafon dan Interior;Plafon PVC;LIS WPC OUTDOOR CC-02 LIGHT COFEE;batang;;ya
+101540;Plafon dan Interior;Plafon PVC;LIS WPC OUTDOOR CC-05 TEAK CHIARA;batang;;ya
+101124;Plafon dan Interior;Plafon PVC;LIS WPC OUTDOOR CC-06 CHARCHOAL CHIARA;batang;;ya
+101130;Plafon dan Interior;Plafon PVC;LIS WPC WPS19 KISABA;batang;;ya
+101507;Plafon dan Interior;Plafon PVC;MARMER PVC DP 01 DECOBOND;lembar;;ya
+100594;Plafon dan Interior;Plafon PVC;MARMER PVC DW 8231;lembar;;ya
+100598;Plafon dan Interior;Plafon PVC;MARMER PVC DW 8239;lembar;;ya
+101017;Plafon dan Interior;Plafon PVC;MARMER PVC UV-01 CARRARA ROSE;lembar;;ya
+101313;Plafon dan Interior;Plafon PVC;MARMER PVC UV-03 ARABESCATO CHIARA;lembar;;ya
+101187;Plafon dan Interior;Plafon PVC;MARMER PVC UV-09 GREY MOON CHIARA;lembar;;ya
+101314;Plafon dan Interior;Plafon PVC;MARMER PVC UV-10 WHITE MARQUINA;lembar;;ya
+101048;Plafon dan Interior;Plafon PVC;MARMER PVC UVG-100 CALATORAO GREY CHIARA;lembar;;ya
+PL-PVC-0014;Plafon dan Interior;Plafon PVC;NUSA SOFT PINK 3MTR;lembar;;ya
+PL-PVC-0013;Plafon dan Interior;Plafon PVC;NUSA SOFT PINK 4MTR;lembar;;ya
+PL-PVC-0002;Plafon dan Interior;Plafon PVC;NUSA WHITE BASED 1 4MTR DOOF;lembar;;ya
+PL-PVC-0017;Plafon dan Interior;Plafon PVC;NUSA WHITE BASED 1 4MTR NAT GLOSSY;lembar;;ya
+PL-PVC-0019;Plafon dan Interior;Plafon PVC;NUSA WHITE BASED 15 4MTR;lembar;;ya
+PL-PVC-0021;Plafon dan Interior;Plafon PVC;NUSA WOOD 1 4MTR;lembar;;ya
+PL-PVC-0025;Plafon dan Interior;Plafon PVC;NUSA WOOD 14 4MTR;lembar;;ya
+PL-PVC-0012;Plafon dan Interior;Plafon PVC;NUSA WOOD 14 NAT 4MTR;lembar;;ya
+100602;Plafon dan Interior;Plafon PVC;ORNAMEN HM 1 60X60 KOTAK KUNING;pcs;;ya
+100605;Plafon dan Interior;Plafon PVC;ORNAMEN HM 4 60X60 KOTAK COKLAT;pcs;;ya
+100878;Plafon dan Interior;Plafon PVC;PANDAWA PW 780 4M LAMINATE;lembar;;ya
+100879;Plafon dan Interior;Plafon PVC;PANDAWA PW 780 6M LAMINATE;lembar;;ya
+101101;Plafon dan Interior;Plafon PVC;PANDAWA PW 783 6M LAMINATE;lembar;;ya
+100673;Plafon dan Interior;Plafon PVC;PANDAWA PW 784 6M LAMINATE;lembar;;ya
+100881;Plafon dan Interior;Plafon PVC;PANDAWA PW 785 4M LAMINATE;lembar;;ya
+100882;Plafon dan Interior;Plafon PVC;PANDAWA PW 785 6M LAMINATE;lembar;;ya
+100689;Plafon dan Interior;Plafon PVC;PANDAWA PW 786 4M LAMINATE;lembar;;ya
+100674;Plafon dan Interior;Plafon PVC;PANDAWA PW 786 6M LAMINATE;lembar;;ya
+101324;Plafon dan Interior;Plafon PVC;PANDAWA PW 800 6M LAMINATE;lembar;;ya
+101697;Plafon dan Interior;Plafon PVC;PLAFON PVC PCD-04N NAT 4M CHIARA;lembar;;ya
+101696;Plafon dan Interior;Plafon PVC;PLAFON PVC PCD-04N NAT 6M CHIARA;lembar;;ya
+101588;Plafon dan Interior;Plafon PVC;PLAFON PVC PCD-06N NAT 6M CHIARA;lembar;;ya
+101626;Plafon dan Interior;Plafon PVC;PLAFON PVC PCD-09 6M CHIARA;lembar;;ya
+PL-PVC-0048;Plafon dan Interior;Plafon PVC;PVC SG 01 4MTR;lembar;;ya
+PL-PVC-0050;Plafon dan Interior;Plafon PVC;PVC SG 02 4MTR;lembar;;ya
+PL-PVC-0052;Plafon dan Interior;Plafon PVC;PVC SG 03 4MTR;lembar;;ya
+PL-PVC-0053;Plafon dan Interior;Plafon PVC;PVC SG 03 6MTR;lembar;;ya
+PL-PVC-0055;Plafon dan Interior;Plafon PVC;PVC SG 04 6MTR;lembar;;ya
+PL-PVC-0056;Plafon dan Interior;Plafon PVC;PVC SG 27 4MTR;lembar;;ya
+PL-PVC-0059;Plafon dan Interior;Plafon PVC;PVC SG 38 6MTR;lembar;;ya
+PL-PVC-0060;Plafon dan Interior;Plafon PVC;PVC SG 39 4MTR;lembar;;ya
+PL-PVC-0061;Plafon dan Interior;Plafon PVC;PVC SG 39 6MTR;lembar;;ya
+PL-YV-009;Plafon dan Interior;Plafon PVC;PVC YV 806 GLOSSY 4MTR;lembar;;ya
+PL-YV-011;Plafon dan Interior;Plafon PVC;PVC YV 849 GLOSSY 4MTR;lembar;;ya
+PL-YV-015;Plafon dan Interior;Plafon PVC;PVC YV 855 GLOSSY 4MTR;lembar;;ya
+100987;Plafon dan Interior;Plafon PVC;SAGE CPF1-000 4M;lembar;;ya
+100988;Plafon dan Interior;Plafon PVC;SAGE CPF1-000 6M;lembar;;ya
+100709;Plafon dan Interior;Plafon PVC;SAGE CPHF1-118 4M;lembar;;ya
+100710;Plafon dan Interior;Plafon PVC;SAGE CPHF1-118 6M;lembar;;ya
+100703;Plafon dan Interior;Plafon PVC;SAGE CPHF1-174 4M;lembar;;ya
+100704;Plafon dan Interior;Plafon PVC;SAGE CPHF1-174 6M;lembar;;ya
+100772;Plafon dan Interior;Plafon PVC;SAGE CPHF1-190 4M;lembar;;ya
+100773;Plafon dan Interior;Plafon PVC;SAGE CPHF1-190 6M;lembar;;ya
+100717;Plafon dan Interior;Plafon PVC;SAGE CPHF1-202 4M;lembar;;ya
+100718;Plafon dan Interior;Plafon PVC;SAGE CPHF1-202 6M;lembar;;ya
+100705;Plafon dan Interior;Plafon PVC;SAGE CPHF1-221 4M;lembar;;ya
+100706;Plafon dan Interior;Plafon PVC;SAGE CPHF1-221 6M;lembar;;ya
+100979;Plafon dan Interior;Plafon PVC;SAGE CPHF1-341 4M;lembar;;ya
+100978;Plafon dan Interior;Plafon PVC;SAGE CPHF1-341 6M;lembar;;ya
+100995;Plafon dan Interior;Plafon PVC;SAGE CPHF1-410 4M;lembar;;ya
+100996;Plafon dan Interior;Plafon PVC;SAGE CPHF1-410 6M;lembar;;ya
+100740;Plafon dan Interior;Plafon PVC;SAGE CPHF1-504 4M;lembar;;ya
+100741;Plafon dan Interior;Plafon PVC;SAGE CPHF1-504 6M;lembar;;ya
+101441;Plafon dan Interior;Plafon PVC;SAGE CPHF1-951 4M;lembar;;ya
+101440;Plafon dan Interior;Plafon PVC;SAGE CPHF1-951 6M;lembar;;ya
+101336;Plafon dan Interior;Plafon PVC;SAGE CPHF1-984 4M;lembar;;ya
+101337;Plafon dan Interior;Plafon PVC;SAGE CPHF1-984 6M;lembar;;ya
+100713;Plafon dan Interior;Plafon PVC;SAGE CPHF1-PGS 4M;lembar;;ya
+101609;Plafon dan Interior;Plafon PVC;SAGE CPHF1-PGS 5M;lembar;;ya
+100714;Plafon dan Interior;Plafon PVC;SAGE CPHF1-PGS 6M;lembar;;ya
+101024;Plafon dan Interior;Plafon PVC;SAGE CPHF2-048 4M;lembar;;ya
+101025;Plafon dan Interior;Plafon PVC;SAGE CPHF2-048 6M;lembar;;ya
+100970;Plafon dan Interior;Plafon PVC;SAGE CPHF2-621 4M;lembar;;ya
+100971;Plafon dan Interior;Plafon PVC;SAGE CPHF2-621 6M;lembar;;ya
+100723;Plafon dan Interior;Plafon PVC;SAGE CPHF2-671 4M;lembar;;ya
+100724;Plafon dan Interior;Plafon PVC;SAGE CPHF2-671 6M;lembar;;ya
+101026;Plafon dan Interior;Plafon PVC;SAGE CPHF2-869 4M;lembar;;ya
+101027;Plafon dan Interior;Plafon PVC;SAGE CPHF2-869 6M;lembar;;ya
+100719;Plafon dan Interior;Plafon PVC;SAGE CPHF2-885 4M;lembar;;ya
+100720;Plafon dan Interior;Plafon PVC;SAGE CPHF2-885 6M;lembar;;ya
+101029;Plafon dan Interior;Plafon PVC;SAGE CPHT1-118 4M NAT;lembar;;ya
+101019;Plafon dan Interior;Plafon PVC;SAGE CPHT1-118 6M NAT;lembar;;ya
+100774;Plafon dan Interior;Plafon PVC;SAGE CPHT1-202 4M NAT;lembar;;ya
+100775;Plafon dan Interior;Plafon PVC;SAGE CPHT1-202 6M NAT;lembar;;ya
+100707;Plafon dan Interior;Plafon PVC;SAGE CPHT1-221 4M NAT;lembar;;ya
+100708;Plafon dan Interior;Plafon PVC;SAGE CPHT1-221 6M NAT;lembar;;ya
+100984;Plafon dan Interior;Plafon PVC;SAGE CPHT1-341 4M NAT;lembar;;ya
+100953;Plafon dan Interior;Plafon PVC;SAGE CPHT1-341 6M NAT;lembar;;ya
+101595;Plafon dan Interior;Plafon PVC;SAGE CPHT1-951 4M NAT;lembar;;ya
+101033;Plafon dan Interior;Plafon PVC;SAGE CPHT1-951 6M NAT;lembar;;ya
+101193;Plafon dan Interior;Plafon PVC;SAGE CPHT1-984 4M NAT;lembar;;ya
+101338;Plafon dan Interior;Plafon PVC;SAGE CPHT1-984 6M NAT;lembar;;ya
+100715;Plafon dan Interior;Plafon PVC;SAGE CPHT1-PGS 4M NAT;lembar;;ya
+100716;Plafon dan Interior;Plafon PVC;SAGE CPHT1-PGS 6M NAT;lembar;;ya
+101339;Plafon dan Interior;Plafon PVC;SAGE CPHT2-048 4M NAT;lembar;;ya
+101340;Plafon dan Interior;Plafon PVC;SAGE CPHT2-048 6M NAT;lembar;;ya
+100972;Plafon dan Interior;Plafon PVC;SAGE CPHT2-621 4M NAT;lembar;;ya
+100973;Plafon dan Interior;Plafon PVC;SAGE CPHT2-621 6M NAT;lembar;;ya
+100725;Plafon dan Interior;Plafon PVC;SAGE CPHT2-671 4M NAT;lembar;;ya
+100726;Plafon dan Interior;Plafon PVC;SAGE CPHT2-671 6M NAT;lembar;;ya
+101587;Plafon dan Interior;Plafon PVC;SAGE CPHT2-869 4M NAT;lembar;;ya
+101586;Plafon dan Interior;Plafon PVC;SAGE CPHT2-869 6M NAT;lembar;;ya
+100721;Plafon dan Interior;Plafon PVC;SAGE CPHT2-885 4M NAT;lembar;;ya
+100722;Plafon dan Interior;Plafon PVC;SAGE CPHT2-885 6M NAT;lembar;;ya
+100985;Plafon dan Interior;Plafon PVC;SAGE CPT1-000 4M NAT;lembar;;ya
+100986;Plafon dan Interior;Plafon PVC;SAGE CPT1-000 6M NAT;lembar;;ya
+101503;Plafon dan Interior;Plafon PVC;SPC A-5004 5,0MM AUSTRALIAN OAK AKIRA;dus;;ya
+101446;Plafon dan Interior;Plafon PVC;SPC SC-5501 5,5MM CHIARA;dus;;ya
+101491;Plafon dan Interior;Plafon PVC;SPC SC-5502 5,5MM CHIARA;dus;;ya
+101321;Plafon dan Interior;Plafon PVC;VINYL 2MM VC-204 HICKORY CHIARA;dus;;ya
+101653;Plafon dan Interior;Plafon PVC;VINYL 2MM VC-207 HINOKI CYPRESS CHIARA;dus;;ya
+101352;Plafon dan Interior;Plafon PVC;VINYL 2MM VC-209 COLORADO CHIARA;pak;;ya
+100974;Plafon dan Interior;Plafon PVC;WALL ANGEL 3MTR;batang;;ya
+100905;Plafon dan Interior;Plafon PVC;WALLBOARD 40CMX2,9M CW-4601 CHIARA;lembar;;ya
+100990;Plafon dan Interior;Plafon PVC;WALLBOARD 40CMX2,9M CW-4602 CHIARA;lembar;;ya
+101235;Plafon dan Interior;Plafon PVC;WALLBOARD 40CMX2,9M CW-4603 CHIARA;lembar;;ya
+101002;Plafon dan Interior;Plafon PVC;WALLBOARD 40CMX2,9M CW-4611 CHIARA;lembar;;ya
+101001;Plafon dan Interior;Plafon PVC;WALLBOARD 40CMX2,9M CW-4612 CHIARA;lembar;;ya
+101050;Plafon dan Interior;Plafon PVC;WALLBOARD 40CMX2,9M CW-4613 CHIARA;lembar;;ya
+101415;Plafon dan Interior;Plafon PVC;WALLBOARD 40CMX2,9M CW-4614 CHIARA;lembar;;ya
+100975;Plafon dan Interior;Plafon PVC;WALLBOARD 40CMX2,9M CW-4621 CHIARA;lembar;;ya
+101049;Plafon dan Interior;Plafon PVC;WALLBOARD 40CMX2,9M CW-4622 CHIARA;lembar;;ya
+101140;Plafon dan Interior;Plafon PVC;WALLBOARD 60CMX2,9M CW-6801 CHIARA;lembar;;ya
+101531;Plafon dan Interior;Plafon PVC;WALLBOARD 60CMX2,9M CW-6813 CHIARA;lembar;;ya
+101430;Plafon dan Interior;Plafon PVC;WALPANEL PVC CA-302 30X2,9 CHIARA;lembar;;ya
+101470;Plafon dan Interior;Plafon PVC;WALPANEL PVC CA-304 30X2,9 CHIARA;lembar;;ya
+101145;Plafon dan Interior;Plafon PVC;WALPANEL PVC CA-306 30X2,9 CHIARA;lembar;;ya
+101431;Plafon dan Interior;Plafon PVC;WALPANEL PVC CA-307 30X2,9 CHIARA;lembar;;ya
+101457;Plafon dan Interior;Plafon PVC;WALPANEL PVC CAB-332 30X2,9 CHIARA;lembar;;ya
+101192;Plafon dan Interior;Plafon PVC;WPC CF-01 SLATE GRAY 2,9M CHIARA;lembar;;ya
+100584;Plafon dan Interior;Plafon PVC;WPC CF-02 OXFORD CHERRY 2,9M CHIARA;lembar;;ya
+100590;Plafon dan Interior;Plafon PVC;WPC CF-03 MAPLE 2,9M CHIARA;lembar;;ya
+100920;Plafon dan Interior;Plafon PVC;WPC CF-05 WHITE BIRCH 2,9M CHIARA;lembar;;ya
+100601;Plafon dan Interior;Plafon PVC;WPC CF-06 MAHOGANY 2,9M CHIARA;lembar;;ya
+101073;Plafon dan Interior;Plafon PVC;WPC CF-07 WALLNUT 2,9M CHIARA;lembar;;ya
+100976;Plafon dan Interior;Plafon PVC;WPC CF-08 CHESTNUT 2,9M CHIARA;lembar;;ya
+100599;Plafon dan Interior;Plafon PVC;WPC CF-09 ROSEWOOD 2,9M CHIARA;lembar;;ya
+100589;Plafon dan Interior;Plafon PVC;WPC CF-10 PINE 2,9M CHIARA;lembar;;ya
+100977;Plafon dan Interior;Plafon PVC;WPC CF-11 ASPEN 2,9M CHIARA;lembar;;ya
+100871;Plafon dan Interior;Plafon PVC;WPC CF-12 ROYAL WHITE 2,9M CHIARA;lembar;;ya
+100896;Plafon dan Interior;Plafon PVC;WPC CF-14 OLIVE 2,9M CHIARA;lembar;;ya
+100855;Plafon dan Interior;Plafon PVC;WPC CF-15 BLACK OBSIDIAN 2,9M CHIARA;lembar;;ya
+101497;Plafon dan Interior;Plafon PVC;WPC CF-16 WILLOW 2,9M CHIARA;lembar;;ya
+100600;Plafon dan Interior;Plafon PVC;WPC CF-17 COLORADO 2,9M CHIARA;lembar;;ya
+101421;Plafon dan Interior;Plafon PVC;WPC CF-18 OAK 2,9M CHIARA;lembar;;ya
+100886;Plafon dan Interior;Plafon PVC;WPC CF-19 STATUARIO MARBLE 2,9M CHIARA;lembar;;ya
+100781;Plafon dan Interior;Plafon PVC;WPC CF-20 JUNIPER 2,9M CHIARA;lembar;;ya
+101237;Plafon dan Interior;Plafon PVC;WPC CF-21 GOLDEN OAK 2,9M CHIARA;lembar;;ya
+101188;Plafon dan Interior;Plafon PVC;WPC ECHO KA-3 KISABA;lembar;;ya
+101125;Plafon dan Interior;Plafon PVC;WPC ECHO KA-8 KISABA;lembar;;ya
+101126;Plafon dan Interior;Plafon PVC;WPC ECHO KA-9 KISABA;lembar;;ya
+101138;Plafon dan Interior;Plafon PVC;WPC OUTDOOR CC-01 DARK COFFEE CHIARA;lembar;;ya
+100899;Plafon dan Interior;Plafon PVC;WPC OUTDOOR CC-02 LIGHT COFFEE;lembar;;ya
+100875;Plafon dan Interior;Plafon PVC;WPC OUTDOOR CC-05 TEAK CHIARA;lembar;;ya
+101102;Plafon dan Interior;Plafon PVC;WPC OUTDOOR CC-06 CHARCHOAL CHIARA;lembar;;ya
+100089;Plafon dan Interior;Plafon PVC;WPC PANEL EWP 02 3MTR;lembar;;ya
+100062;Plafon dan Interior;Plafon PVC;WPC PANEL EWP 03 3MTR;lembar;;ya
+100523;Plafon dan Interior;Plafon PVC;WPC PANEL EWP 04 3MTR;lembar;;ya
+100090;Plafon dan Interior;Plafon PVC;WPC PANEL EWP 05 3MTR;lembar;;ya
+100070;Plafon dan Interior;Plafon PVC;WPC PANEL EWP 06 3MTR;lembar;;ya
+100069;Plafon dan Interior;Plafon PVC;WPC PANEL EWP 08 3MTR;lembar;;ya
+101233;Plafon dan Interior;Plafon PVC;WPC WK P07;lembar;;ya
+101234;Plafon dan Interior;Plafon PVC;WPC WK P24;lembar;;ya
+MTR-0003;Plafon dan Interior;Rangka Partisi;METAL STUD;pcs;;ya
+RE-0005;Baja Ringan;Reng;RENG R28 0,35MM;batang;;ya
+RE-0003;Baja Ringan;Reng;RENG R28 0,40MM;batang;;ya
+RE-0008;Baja Ringan;Reng;RENG R28 0,40MM BLKP;batang;;ya
+100522;Baja Ringan;Reng;RENG R28 0,40MM KSTEEL;batang;;ya
+RE-0004;Baja Ringan;Reng;RENG R28 0,40MM TRUSCO;batang;;ya
+100042;Baja Ringan;Reng;RENG R30 0,45MM PIT;batang;;ya
+100926;Baja Ringan;Reng;RENG R3015 0,45MM KSTEEL AZ 100;batang;;ya
+RE-0001;Baja Ringan;Reng;RENG R32 0,45MM TASO;batang;;ya
+RG-0005;Aksesoris dan Pengikat;Ring Behel;RING 6F 10X15;pcs;;ya
+RG-0006;Aksesoris dan Pengikat;Ring Behel;RING 6F 10X20;pcs;;ya
+RG-0007;Aksesoris dan Pengikat;Ring Behel;RING 6F 10X25;pcs;;ya
+101342;Aksesoris dan Pengikat;Ring Behel;RING 6F 12X20;pcs;;ya
+101485;Aksesoris dan Pengikat;Ring Behel;RING 6F 15X15;pcs;;ya
+101079;Aksesoris dan Pengikat;Ring Behel;RING 6F 15X20;pcs;;ya
+101496;Aksesoris dan Pengikat;Ring Behel;RING 6F 7X15;pcs;;ya
+RG-0001;Aksesoris dan Pengikat;Ring Behel;RING 6F 8X12;pcs;;ya
+RG-0002;Aksesoris dan Pengikat;Ring Behel;RING 6F 8X15;pcs;;ya
+RG-0003;Aksesoris dan Pengikat;Ring Behel;RING 6F 8X20;pcs;;ya
+RG-010;Aksesoris dan Pengikat;Ring Behel;RING 8 15X30;pcs;;ya
+SP-0016;Atap;Spandek;SPANDEK 3,0MTR X 0,30MM;lembar;;ya
+SP-0017;Atap;Spandek;SPANDEK 4,0MTR X 0,30MM;lembar;;ya
+SP-0018;Atap;Spandek;SPANDEK 4,5MTR X 0,30MM;lembar;;ya
+SP-0019;Atap;Spandek;SPANDEK 5,0MTR X 0,30MM;lembar;;ya
+SP-0021;Atap;Spandek;SPANDEK 6,0MTR X 0,30MM;lembar;;ya
+100870;Atap;Spandek;SPANDEK 7,0MTR X 0,40MM;lembar;;ya
+101745;Atap;Spandek;SPANDEK COLOUR 1M X 5,0MTR 0,30 HIJAU;lembar;;ya
+101746;Atap;Spandek;SPANDEK COLOUR 1M X 6,0MTR 0,30 HIJAU;lembar;;ya
+SP-TR-0001;Atap;Spandek Bening;SPANDEK TRANSPARAN 4MTR LUNALITE;lembar;;ya
+SP-TR-0002;Atap;Spandek Bening;SPANDEK TRANSPARAN 5MTR LUNALITE;lembar;;ya
+SP-TR-0003;Atap;Spandek Bening;SPANDEK TRANSPARAN 6MTR LUNALITE;lembar;;ya
+SP-TR-0005;Atap;Spandek Bening;SPANDEK TRANSPARAN DR SONNET XT 1000 5MTR;lembar;;ya
+SP-TR-0006;Atap;Spandek Bening;SPANDEK TRANSPARAN DR SONNET XT 1000 6MTR;lusin;;ya
+SP-PSR-0001;Atap;Spandek Pasir;SPANDEK PASIR 0,30MM 3MTR MERAH;lembar;;ya
+SP-PSR-0002;Atap;Spandek Pasir;SPANDEK PASIR 0,30MM 4MTR MERAH;lembar;;ya
+SP-PSR-0003;Atap;Spandek Pasir;SPANDEK PASIR 0,30MM 5MTR MERAH;lembar;;ya
+SP-PSR-005;Atap;Spandek Pasir;SPANDEK PASIR 0,30MM 6MTR HITAM;lembar;;ya
+SP-PSR-0004;Atap;Spandek Pasir;SPANDEK PASIR 0,30MM 6MTR MERAH;lembar;;ya
+101167;Atap;Spandek Pasir;SPANDEK PASIR 0,30MM 6MTR MERAH TRIJAYA;lembar;;ya
+SP-PSR-0005;Atap;Spandek Pasir;SPANDEK PASIR 0,35MM 4MTR MERAH;lembar;;ya
+SP-PSR-0006;Atap;Spandek Pasir;SPANDEK PASIR 0,35MM 5MTR MERAH;lembar;;ya
+SP-PSR-008;Atap;Spandek Pasir;SPANDEK PASIR 0,35MM 6MTR MERAH;lembar;;ya
+100859;Atap;Talang;KARPET TALANG M/H 110;meter;;ya
+TL-0004;Atap;Talang;TALANG JURAY 3MTR;lembar;;ya
+TL-0005;Atap;Talang;TALANG JURAY 3MTR PASIR;lembar;;ya
+TL-0008;Atap;Talang;TALANG JURAY 3MTR PASIR HITAM;lembar;;ya
+101153;Atap;Talang;TALANG JURAY 3MTR PASIR MERAH TJ;pcs;;ya
+101744;Atap;Talang;TALANG JURAY 5MTR COLOUR HIJAU;lembar;;ya
+TL-0006;Atap;Talang;TALANG KOTAK;pcs;;ya
+100802;Atap;Talang;TALANG ROLL GALVALUM 120CM 0,30MM;meter;;ya
+101013;Atap;Talang;TALANG ROLL GALVALUM 120CM 0,40MM;meter;;ya
+TL-0001;Atap;Talang;TALANG ROLL GALVALUM 60CM 0,25MM;meter;;ya
+100497;Atap;Talang;TALANG ROLL GALVALUM 60CM 0,30MM;meter;;ya
+101061;Atap;Talang;TALANG ROLL GALVALUM 60CM 0,40MM;meter;;ya
+100498;Atap;Talang;TALANG ROLL GALVALUM 90CM 0,30MM;meter;;ya
+TP-AK-0001;Aksesoris dan Pengikat;Tapak Hollo;TAPAK 2 X 4;pcs;;ya
+TP-AK-0003;Aksesoris dan Pengikat;Tapak Hollo;TAPAK 4 X 4;pcs;;ya
+TP-AK-0005;Aksesoris dan Pengikat;Tapak Hollo;TAPAK 4 X 6;pcs;;ya
+WM-0003;Wiremesh;Wiremesh;WIREMESH M10;lembar;;ya
+WM-0004;Wiremesh;Wiremesh;WIREMESH M12;lembar;;ya
+WM-0001;Wiremesh;Wiremesh;WIREMESH M6;lembar;;ya
+WM-0002;Wiremesh;Wiremesh;WIREMESH M8;lembar;;ya

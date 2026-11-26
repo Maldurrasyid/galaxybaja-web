@@ -1,112 +1,79 @@
 // Pembaca daftar SKU dari src/data/sku.csv (dibaca saat build, bukan di HP pengunjung).
-// Cara mengisi file: lihat src/data/README.md.
+// sku.csv dibuat oleh script impor dari export Accurate: lihat src/data/README.md.
 import isiCsv from '~/data/sku.csv?raw';
+import isiPemetaan from '~/data/pemetaan-kategori.csv?raw';
 import { kategoriProduk } from '~/data/produk';
+import { csvKeObjek } from './csv';
 
 export interface Sku {
   kode: string;
-  /** Slug kategori dari produk.ts, mis. 'atap'. */
+  /** Slug kategori website dari produk.ts, mis. 'atap'. */
   kategori: string;
   kategoriNama: string;
+  /** Jenis = kategori Accurate, mis. 'Spandek Pasir'. */
   jenis: string;
-  merk: string;
-  ukuran: string;
+  nama: string;
   satuan: string;
   kataKunci: string[];
 }
 
-const KOLOM_WAJIB = ['kode', 'kategori', 'jenis', 'ukuran', 'satuan', 'tampil'] as const;
-
-/** Memecah teks CSV jadi baris dan kolom. Mendukung tanda kutip, pemisah ';' atau ','. */
-function pecahCsv(teks: string): string[][] {
-  teks = teks.replace(/^﻿/, '');
-  const barisPertama = teks.split(/\r?\n/, 1)[0] ?? '';
-  const pemisah = (barisPertama.match(/;/g)?.length ?? 0) >= (barisPertama.match(/,/g)?.length ?? 0) ? ';' : ',';
-
-  const hasil: string[][] = [];
-  let baris: string[] = [];
-  let sel = '';
-  let dalamKutip = false;
-  for (let i = 0; i < teks.length; i++) {
-    const c = teks[i];
-    if (dalamKutip) {
-      if (c === '"' && teks[i + 1] === '"') {
-        sel += '"';
-        i++;
-      } else if (c === '"') dalamKutip = false;
-      else sel += c;
-    } else if (c === '"') dalamKutip = true;
-    else if (c === pemisah) {
-      baris.push(sel);
-      sel = '';
-    } else if (c === '\n' || c === '\r') {
-      if (c === '\r' && teks[i + 1] === '\n') i++;
-      baris.push(sel);
-      hasil.push(baris);
-      baris = [];
-      sel = '';
-    } else sel += c;
-  }
-  if (sel !== '' || baris.length > 0) {
-    baris.push(sel);
-    hasil.push(baris);
-  }
-  return hasil.filter((b) => b.some((s) => s.trim() !== ''));
-}
-
+const KOLOM_WAJIB = ['kode', 'kategori', 'jenis', 'nama', 'satuan', 'tampil'] as const;
 const rapikan = (s: string) => s.trim().toLowerCase();
+const pisahKoma = (s: string) =>
+  s
+    .split(',')
+    .map((x) => x.trim())
+    .filter(Boolean);
+
+// Kata kunci per jenis dari pemetaan-kategori.csv, mis. BESI PROFIL → hollow, besi kotak, ...
+const kataKunciJenis = new Map(
+  csvKeObjek(isiPemetaan).map(({ isi }) => [rapikan(isi.kategori_accurate ?? ''), pisahKoma(isi.kata_kunci ?? '')])
+);
 
 function bacaSku(): Sku[] {
-  const [judul, ...isi] = pecahCsv(isiCsv);
-  if (!judul) throw new Error('sku.csv kosong.');
-  const kolom = judul.map(rapikan);
+  const baris = csvKeObjek(isiCsv);
+  if (baris.length === 0) throw new Error('sku.csv kosong.');
   for (const k of KOLOM_WAJIB) {
-    if (!kolom.includes(k)) throw new Error(`sku.csv: kolom "${k}" tidak ada di baris judul.`);
+    if (!(k in baris[0].isi)) throw new Error(`sku.csv: kolom "${k}" tidak ada di baris judul.`);
   }
-  const ambil = (baris: string[], nama: string) => (baris[kolom.indexOf(nama)] ?? '').trim();
 
   const kodeTerpakai = new Set<string>();
   const daftar: Sku[] = [];
-  isi.forEach((baris, i) => {
-    const nomor = i + 2; // nomor baris seperti di Excel (baris 1 = judul)
+  for (const { nomor, isi } of baris) {
     for (const k of KOLOM_WAJIB) {
-      if (!ambil(baris, k)) throw new Error(`sku.csv baris ${nomor}: kolom "${k}" kosong.`);
+      if (!isi[k]) throw new Error(`sku.csv baris ${nomor}: kolom "${k}" kosong.`);
     }
-    const tampil = rapikan(ambil(baris, 'tampil'));
+    const tampil = rapikan(isi.tampil);
     if (tampil !== 'ya' && tampil !== 'tidak') {
       throw new Error(`sku.csv baris ${nomor}: kolom "tampil" harus "ya" atau "tidak".`);
     }
-    const kode = ambil(baris, 'kode');
-    if (kodeTerpakai.has(kode)) throw new Error(`sku.csv baris ${nomor}: kode "${kode}" dipakai lebih dari sekali.`);
-    kodeTerpakai.add(kode);
+    if (kodeTerpakai.has(isi.kode)) {
+      throw new Error(`sku.csv baris ${nomor}: kode "${isi.kode}" dipakai lebih dari sekali.`);
+    }
+    kodeTerpakai.add(isi.kode);
 
-    const namaKategori = ambil(baris, 'kategori');
     const kategori = kategoriProduk.find(
-      (k) => rapikan(k.nama) === rapikan(namaKategori) || k.slug === rapikan(namaKategori)
+      (k) => rapikan(k.nama) === rapikan(isi.kategori) || k.slug === rapikan(isi.kategori)
     );
     if (!kategori) {
       throw new Error(
-        `sku.csv baris ${nomor}: kategori "${namaKategori}" tidak dikenal. Pilihan: ${kategoriProduk.map((k) => k.nama).join(', ')}.`
+        `sku.csv baris ${nomor}: kategori "${isi.kategori}" tidak dikenal. Pilihan: ${kategoriProduk.map((k) => k.nama).join(', ')}.`
       );
     }
-    if (tampil === 'tidak') return;
+    if (tampil === 'tidak') continue;
 
     daftar.push({
-      kode,
+      kode: isi.kode,
       kategori: kategori.slug,
       kategoriNama: kategori.nama,
-      jenis: ambil(baris, 'jenis'),
-      merk: ambil(baris, 'merk'),
-      ukuran: ambil(baris, 'ukuran'),
-      satuan: ambil(baris, 'satuan'),
-      kataKunci: ambil(baris, 'kata_kunci')
-        .split(',')
-        .map((s) => s.trim())
-        .filter(Boolean),
+      jenis: isi.jenis,
+      nama: isi.nama,
+      satuan: isi.satuan,
+      kataKunci: [...pisahKoma(isi.kata_kunci ?? ''), ...(kataKunciJenis.get(rapikan(isi.jenis)) ?? [])],
     });
-  });
+  }
 
-  // Urutkan mengikuti urutan kategori di produk.ts.
+  // Urutkan mengikuti urutan kategori di produk.ts (urutan di dalam kategori tetap seperti di file).
   const urutan = new Map(kategoriProduk.map((k, i) => [k.slug, i]));
   return daftar.sort((a, b) => (urutan.get(a.kategori) ?? 0) - (urutan.get(b.kategori) ?? 0));
 }
@@ -114,6 +81,9 @@ function bacaSku(): Sku[] {
 /** Semua SKU yang tampil (kolom tampil = ya). */
 export const daftarSku: Sku[] = bacaSku();
 
-/** Nama lengkap SKU untuk ditampilkan dan untuk pesan WhatsApp, mis. 'Atap Spandek Merk B Tebal 0,35 mm'. */
-export const namaSku = (s: Pick<Sku, 'jenis' | 'merk' | 'ukuran'>) =>
-  [s.jenis, s.merk, s.ukuran].filter(Boolean).join(' ');
+/** Daftar jenis (kategori Accurate) di satu kategori website, urut dari yang barangnya paling banyak. */
+export function jenisDiKategori(slugKategori: string): string[] {
+  const hitung = new Map<string, number>();
+  for (const s of daftarSku) if (s.kategori === slugKategori) hitung.set(s.jenis, (hitung.get(s.jenis) ?? 0) + 1);
+  return [...hitung.entries()].sort((a, b) => b[1] - a[1]).map(([j]) => j);
+}

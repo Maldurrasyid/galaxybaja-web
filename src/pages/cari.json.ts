@@ -7,8 +7,7 @@ export function GET() {
   const data = daftarSku.map((s) => ({
     k: s.kategoriNama,
     j: s.jenis,
-    m: s.merk,
-    u: s.ukuran,
+    n: s.nama,
     s: s.satuan,
     c: s.kataKunci.join(' '),
   }));
