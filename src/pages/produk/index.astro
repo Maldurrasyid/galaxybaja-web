@@ -1,0 +1,53 @@
+---
+// Halaman Semua Produk (/produk): kolom cari, lalu contoh barang per kategori dengan link "Lihat semua".
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/PageLayout.astro';
+import Etalase from '~/components/widgets/Etalase.astro';
+import KartuBarang from '~/components/ui/KartuBarang.astro';
+import CariProduk from '~/components/widgets/CariProduk.astro';
+import { kategoriProduk } from '~/data/produk';
+import { contohBarang, daftarSku, skuDiKategori } from '~/utils/sku';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'Produk',
+  description: `Katalog ${daftarSku.length} pilihan atap, baja ringan, besi profil, besi beton, wiremesh, bondek, plafon, dan aksesoris. Tanya stok dan harga lewat WhatsApp.`,
+};
+---
+
+<Layout metadata={metadata}>
+  <Etalase>
+    <header class="mb-6">
+      <h1 class="text-3xl font-bold md:text-4xl">Semua Produk</h1>
+      <p class="mt-1 text-muted">{daftarSku.length} pilihan barang. Harga dan stok ditanyakan lewat WhatsApp.</p>
+      <CariProduk class="mt-4 !max-w-none" />
+    </header>
+
+    {
+      kategoriProduk.map((k) => (
+        <section class="mb-10" aria-labelledby={`judul-${k.slug}`}>
+          <div class="mb-3 flex items-end justify-between gap-3">
+            <h2 id={`judul-${k.slug}`} class="text-xl font-bold md:text-2xl">
+              {k.nama}
+            </h2>
+            <a
+              href={getPermalink(`/produk/${k.slug}`)}
+              class="shrink-0 text-sm font-semibold text-link hover:underline"
+            >
+              Lihat semua ({skuDiKategori(k.slug).length})
+              <Icon name="tabler:arrow-right" class="inline-block h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+          <div class="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4 xl:grid-cols-5 xl:gap-3">
+            {contohBarang(k.slug, 10).map((b, i) => (
+              <KartuBarang
+                barang={b}
+                class:list={[i >= 4 && 'max-md:hidden', i >= 6 && 'md:max-lg:hidden', i >= 8 && 'lg:max-xl:hidden']}
+              />
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </Etalase>
+</Layout>

@@ -1,0 +1,54 @@
+---
+// Satu kotak barang di etalase: foto (atau ikon pengganti), nama, jenis, satuan, tombol + Keranjang.
+// Tanpa harga: harga ditanyakan lewat WhatsApp.
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import { kategoriProduk } from '~/data/produk';
+import { fotoBarang } from '~/utils/foto-produk';
+import { normal } from '~/utils/pencarian';
+import { seriBarang, type Sku } from '~/utils/sku';
+import TombolKeranjang from '~/components/ui/TombolKeranjang.astro';
+
+interface Props {
+  barang: Sku;
+  /** Disembunyikan saat halaman dibuka (ditampilkan lewat tombol "Tampilkan lebih banyak"). */
+  tersembunyi?: boolean;
+  class?: string;
+}
+const { barang, tersembunyi = false, class: className = '' } = Astro.props;
+const foto = fotoBarang(barang.kode, barang.jenis);
+const ikon = kategoriProduk.find((k) => k.slug === barang.kategori)?.ikon ?? 'tabler:package';
+---
+
+<article
+  class:list={['kartu-barang flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white', className]}
+  data-jenis={barang.jenis}
+  data-seri={seriBarang(barang)}
+  data-teks={normal([barang.nama, barang.jenis, ...barang.kataKunci].join(' '))}
+  hidden={tersembunyi}
+>
+  <div class="relative aspect-square bg-gray-100">
+    {
+      foto ? (
+        <Image
+          src={foto}
+          alt={barang.nama}
+          widths={[240, 400]}
+          sizes="(min-width: 1280px) 190px, (min-width: 1024px) 22vw, (min-width: 768px) 30vw, 48vw"
+          class="h-full w-full object-cover"
+          loading="lazy"
+        />
+      ) : (
+        <div class="flex h-full w-full flex-col items-center justify-center gap-2 p-3 text-center text-gray-400">
+          <Icon name={ikon} class="h-12 w-12 md:h-14 md:w-14" aria-hidden="true" />
+          <span class="text-xs font-medium tracking-wide uppercase">{barang.jenis}</span>
+        </div>
+      )
+    }
+  </div>
+  <div class="flex flex-1 flex-col p-3">
+    <h3 class="line-clamp-2 text-sm leading-snug font-semibold text-heading" title={barang.nama}>{barang.nama}</h3>
+    <p class="mt-1 text-xs text-muted">{barang.jenis} · per {barang.satuan}</p>
+    <TombolKeranjang nama={barang.nama} jenis={barang.jenis} satuan={barang.satuan} class="mt-3" />
+  </div>
+</article>

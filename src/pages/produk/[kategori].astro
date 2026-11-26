@@ -1,0 +1,233 @@
+---
+// Halaman etalase per kategori, mis. /produk/atap. Satu file ini menjadi 8 halaman (satu per kategori di produk.ts).
+// Saring di halaman (jenis, seri, kata) berjalan di HP pengunjung tanpa memuat data lagi.
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/PageLayout.astro';
+import Etalase from '~/components/widgets/Etalase.astro';
+import KartuBarang from '~/components/ui/KartuBarang.astro';
+import { kontak, pesanWhatsApp } from '~/data/kontak';
+import { kategoriProduk, type KategoriProduk } from '~/data/produk';
+import { jenisDiKategori, seriDiJenis, skuDiKategori } from '~/utils/sku';
+import { waLink } from '~/utils/whatsapp';
+
+export function getStaticPaths() {
+  return kategoriProduk.map((kategori) => ({ params: { kategori: kategori.slug }, props: { kategori } }));
+}
+
+interface Props {
+  kategori: KategoriProduk;
+}
+const { kategori } = Astro.props;
+
+const PER_HALAMAN = 30;
+// Barang diurutkan per jenis: jenis dengan barang terbanyak tampil lebih dulu.
+const urutanJenis = jenisDiKategori(kategori.slug);
+const barang = skuDiKategori(kategori.slug).sort((a, b) => urutanJenis.indexOf(a.jenis) - urutanJenis.indexOf(b.jenis));
+const daftarJenis = urutanJenis.map((j) => ({
+  nama: j,
+  jumlah: barang.filter((b) => b.jenis === j).length,
+  seri: seriDiJenis(kategori.slug, j),
+}));
+const tampilkanJenis = daftarJenis.length > 1;
+
+const metadata = {
+  title: kategori.nama,
+  description: `${kategori.ringkasan} ${barang.length} pilihan di Galaxy Baja. Tanya stok dan harga lewat WhatsApp.`,
+};
+const kelasChip =
+  'rounded-full border px-3 py-1.5 text-sm whitespace-nowrap border-gray-300 bg-white hover:border-primary aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-black';
+---
+
+<Layout metadata={metadata}>
+  <Etalase aktif={kategori.slug}>
+    <etalase-saring data-per-halaman={PER_HALAMAN} class="block">
+      <header class="mb-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 class="text-3xl font-bold md:text-4xl">{kategori.nama}</h1>
+          <p class="mt-1 text-muted">{kategori.ringkasan}</p>
+        </div>
+        <a
+          href={waLink(kontak.whatsappUtama, pesanWhatsApp.produk(`produk ${kategori.nama}`))}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary shrink-0 !py-2.5 text-sm"
+        >
+          <Icon name="tabler:brand-whatsapp" class="mr-1 h-5 w-5" aria-hidden="true" />
+          Tanya produk {kategori.nama}
+        </a>
+      </header>
+
+      <div class="mb-4">
+        <label for="saring-kata" class="sr-only">Saring di {kategori.nama}</label>
+        <div class="relative">
+          <Icon
+            name="tabler:filter"
+            class="pointer-events-none absolute top-1/2 left-3.5 h-5 w-5 -translate-y-1/2 text-muted"
+            aria-hidden="true"
+          />
+          <input
+            id="saring-kata"
+            type="search"
+            autocomplete="off"
+            enterkeyhint="search"
+            placeholder={`Saring di ${kategori.nama}, mis. 0,35 atau merah`}
+            class="w-full rounded-lg border border-gray-300 bg-white py-2.5 pr-3 pl-11 text-base outline-none focus:border-primary focus:ring-2 focus:ring-primary/30"
+          />
+        </div>
+      </div>
+
+      {
+        tampilkanJenis && (
+          <div class="-mx-4 mb-3 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0">
+            <div class="flex w-max gap-2 md:w-auto md:flex-wrap" role="group" aria-label="Jenis">
+              <button type="button" class={kelasChip} data-pilih-jenis="" aria-pressed="true">
+                Semua <span class="opacity-60">{barang.length}</span>
+              </button>
+              {daftarJenis.map((j) => (
+                <button type="button" class={kelasChip} data-pilih-jenis={j.nama} aria-pressed="false">
+                  {j.nama} <span class="opacity-60">{j.jumlah}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )
+      }
+
+      {
+        daftarJenis
+          .filter((j) => j.seri.length > 0)
+          .map((j) => (
+            <div
+              class="-mx-4 mb-3 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0"
+              data-seri-untuk={j.nama}
+              hidden={tampilkanJenis}
+            >
+              <div class="flex w-max gap-2 md:w-auto md:flex-wrap" role="group" aria-label={`Seri ${j.nama}`}>
+                <span class="self-center pr-1 text-xs text-muted">Seri:</span>
+                <button type="button" class={kelasChip} data-pilih-seri="" aria-pressed="true">
+                  Semua
+                </button>
+                {j.seri.map((s) => (
+                  <button type="button" class={kelasChip} data-pilih-seri={s} aria-pressed="false">
+                    {s}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))
+      }
+
+      <p class="mb-3 text-sm text-muted" aria-live="polite" data-info>
+        Menampilkan {Math.min(PER_HALAMAN, barang.length)} dari {barang.length} barang
+      </p>
+
+      <div class="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4 xl:grid-cols-5 xl:gap-3">
+        {barang.map((b, i) => <KartuBarang barang={b} tersembunyi={i >= PER_HALAMAN} />)}
+      </div>
+
+      <div class="mt-6 text-center" data-kosong hidden>
+        <p class="text-muted">Tidak ada barang yang cocok. Tanyakan langsung, mungkin tersedia.</p>
+        <a
+          href={waLink(kontak.whatsappUtama, pesanWhatsApp.produk(kategori.nama))}
+          data-wa-dasar={waLink(kontak.whatsappUtama)}
+          data-pesan={pesanWhatsApp.produk('{produk}')}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary mt-3 !py-2 text-sm">Tanya lewat WhatsApp</a
+        >
+      </div>
+
+      <div class="mt-6 text-center">
+        <button type="button" class="btn-secondary" data-lebih hidden={barang.length <= PER_HALAMAN}>
+          Tampilkan lebih banyak
+        </button>
+      </div>
+    </etalase-saring>
+  </Etalase>
+</Layout>
+
+<script>
+  import { buatPencocok } from '~/utils/pencarian';
+
+  class EtalaseSaring extends HTMLElement {
+    private jenis = '';
+    private seri = '';
+    private kata = '';
+    private batas = 30;
+
+    connectedCallback() {
+      const perHalaman = Number(this.dataset.perHalaman ?? 30);
+      this.batas = perHalaman;
+      const kartu = [...this.querySelectorAll<HTMLElement>('.kartu-barang')];
+      const info = this.querySelector<HTMLElement>('[data-info]')!;
+      const kosong = this.querySelector<HTMLElement>('[data-kosong]')!;
+      const linkKosong = kosong.querySelector('a')!;
+      const lebih = this.querySelector<HTMLButtonElement>('[data-lebih]')!;
+      const input = this.querySelector<HTMLInputElement>('#saring-kata')!;
+      const tombolJenis = [...this.querySelectorAll<HTMLButtonElement>('[data-pilih-jenis]')];
+      const barisSeri = [...this.querySelectorAll<HTMLElement>('[data-seri-untuk]')];
+
+      const terapkan = () => {
+        const cocokKata = buatPencocok(this.kata);
+        let jumlah = 0;
+        for (const k of kartu) {
+          const cocok =
+            (!this.jenis || k.dataset.jenis === this.jenis) &&
+            (!this.seri || k.dataset.seri === this.seri) &&
+            cocokKata(k.dataset.teks ?? '');
+          if (cocok) jumlah++;
+          k.hidden = !cocok || jumlah > this.batas;
+        }
+        info.textContent = `Menampilkan ${Math.min(jumlah, this.batas)} dari ${jumlah} barang`;
+        lebih.hidden = jumlah <= this.batas;
+        kosong.hidden = jumlah > 0;
+        if (jumlah === 0) {
+          const pesan = linkKosong.dataset.pesan!.replace('{produk}', this.kata || this.jenis);
+          linkKosong.href = `${linkKosong.dataset.waDasar}?text=${encodeURIComponent(pesan)}`;
+        }
+      };
+
+      const pilihSeri = (nilai: string) => {
+        this.seri = nilai;
+        for (const baris of barisSeri) {
+          for (const t of baris.querySelectorAll<HTMLButtonElement>('[data-pilih-seri]')) {
+            t.setAttribute('aria-pressed', String(t.dataset.pilihSeri === nilai));
+          }
+        }
+      };
+
+      for (const t of tombolJenis) {
+        t.addEventListener('click', () => {
+          this.jenis = t.dataset.pilihJenis ?? '';
+          for (const x of tombolJenis) x.setAttribute('aria-pressed', String(x === t));
+          // Baris seri hanya muncul untuk jenis besar yang sedang dipilih (atau kalau kategori hanya punya satu jenis).
+          for (const baris of barisSeri)
+            baris.hidden = tombolJenis.length > 0 && baris.dataset.seriUntuk !== this.jenis;
+          pilihSeri('');
+          this.batas = perHalaman;
+          terapkan();
+        });
+      }
+      for (const baris of barisSeri) {
+        for (const t of baris.querySelectorAll<HTMLButtonElement>('[data-pilih-seri]')) {
+          t.addEventListener('click', () => {
+            pilihSeri(t.dataset.pilihSeri ?? '');
+            this.batas = perHalaman;
+            terapkan();
+          });
+        }
+      }
+      input.addEventListener('input', () => {
+        this.kata = input.value.trim();
+        this.batas = perHalaman;
+        terapkan();
+      });
+      lebih.addEventListener('click', () => {
+        this.batas += perHalaman;
+        terapkan();
+      });
+    }
+  }
+
+  customElements.define('etalase-saring', EtalaseSaring);
+</script>

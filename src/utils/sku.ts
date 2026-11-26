@@ -87,3 +87,37 @@ export function jenisDiKategori(slugKategori: string): string[] {
   for (const s of daftarSku) if (s.kategori === slugKategori) hitung.set(s.jenis, (hitung.get(s.jenis) ?? 0) + 1);
   return [...hitung.entries()].sort((a, b) => b[1] - a[1]).map(([j]) => j);
 }
+
+/** Semua SKU di satu kategori website. */
+export const skuDiKategori = (slugKategori: string) => daftarSku.filter((s) => s.kategori === slugKategori);
+
+/**
+ * Contoh barang untuk ditampilkan di halaman Semua Produk: diambil bergiliran dari tiap jenis
+ * (jenis dengan barang terbanyak dulu), supaya contohnya beragam.
+ */
+export function contohBarang(slugKategori: string, jumlah: number): Sku[] {
+  const perJenis = jenisDiKategori(slugKategori).map((j) => skuDiKategori(slugKategori).filter((s) => s.jenis === j));
+  const hasil: Sku[] = [];
+  for (let i = 0; hasil.length < jumlah && perJenis.some((d) => d[i]); i++) {
+    for (const d of perJenis) if (d[i] && hasil.length < jumlah) hasil.push(d[i]);
+  }
+  return hasil;
+}
+
+/** Jenis dengan barang lebih dari ini dikelompokkan lagi menurut kata pertama nama (merk/seri). */
+export const BATAS_SERI = 40;
+
+/** Kata pertama nama barang, mis. 'SAGE CPHF1-190 6M' → 'SAGE'. Dipakai sebagai seri/merk kasar. */
+export const seriBarang = (s: Pick<Sku, 'nama'>) => s.nama.split(/\s+/)[0].toUpperCase();
+
+/** Daftar seri di satu jenis (hanya untuk jenis besar), urut dari yang barangnya paling banyak. Seri dengan 1 barang tidak dimasukkan. */
+export function seriDiJenis(slugKategori: string, jenis: string): string[] {
+  const barang = skuDiKategori(slugKategori).filter((s) => s.jenis === jenis);
+  if (barang.length <= BATAS_SERI) return [];
+  const hitung = new Map<string, number>();
+  for (const s of barang) hitung.set(seriBarang(s), (hitung.get(seriBarang(s)) ?? 0) + 1);
+  return [...hitung.entries()]
+    .filter(([, n]) => n > 1)
+    .sort((a, b) => b[1] - a[1])
+    .map(([seri]) => seri);
+}

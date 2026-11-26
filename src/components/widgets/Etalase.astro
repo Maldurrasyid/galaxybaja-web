@@ -1,0 +1,116 @@
+---
+// Kerangka halaman etalase produk: panel kategori (kiri di PC, deretan tombol geser di HP)
+// dan isi halaman di kanan (slot).
+import { Icon } from 'astro-icon/components';
+import { kategoriProduk } from '~/data/produk';
+import { getPermalink } from '~/utils/permalinks';
+import { skuDiKategori, daftarSku } from '~/utils/sku';
+
+interface Props {
+  /** Slug kategori yang sedang dibuka; kosong = Semua Produk. */
+  aktif?: string;
+}
+const { aktif } = Astro.props;
+
+const pilihan = [
+  { slug: undefined, nama: 'Semua Produk', href: getPermalink('/produk'), jumlah: daftarSku.length },
+  ...kategoriProduk.map((k) => ({
+    slug: k.slug,
+    nama: k.nama,
+    href: getPermalink(`/produk/${k.slug}`),
+    jumlah: skuDiKategori(k.slug).length,
+  })),
+];
+const namaAktif = pilihan.find((p) => p.slug === aktif)?.nama;
+---
+
+<section class="mx-auto max-w-7xl px-4 py-6 md:px-6 md:py-10">
+  <nav aria-label="Penunjuk halaman" class="mb-4 text-sm text-muted">
+    <a href={getPermalink('/')} class="hover:text-link hover:underline">Beranda</a>
+    <span class="mx-1">›</span>
+    {
+      aktif ? (
+        <>
+          <a href={getPermalink('/produk')} class="hover:text-link hover:underline">
+            Produk
+          </a>
+          <span class="mx-1">›</span>
+          <span class="text-default">{namaAktif}</span>
+        </>
+      ) : (
+        <span class="text-default">Produk</span>
+      )
+    }
+  </nav>
+
+  <!-- HP & tablet: kategori sebagai deretan tombol yang bisa digeser -->
+  <div class="-mx-4 mb-5 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:hidden" data-geser-kategori>
+    <ul class="flex w-max gap-2">
+      {
+        pilihan.map((p) => (
+          <li>
+            <a
+              href={p.href}
+              aria-current={p.slug === aktif ? 'page' : undefined}
+              class:list={[
+                'block rounded-full border px-4 py-2 text-sm font-medium whitespace-nowrap',
+                p.slug === aktif
+                  ? 'border-primary bg-primary text-black'
+                  : 'border-gray-300 bg-white text-default hover:border-primary',
+              ]}
+            >
+              {p.nama}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="lg:grid lg:grid-cols-[240px_1fr] lg:gap-8">
+    <!-- PC: panel etalase di kiri -->
+    <aside class="hidden lg:block">
+      <div class="sticky top-24 rounded-lg border border-gray-200 bg-white p-4">
+        <h2 class="mb-2 px-2 text-lg font-bold">Etalase</h2>
+        <ul>
+          {
+            pilihan.map((p) => (
+              <li>
+                <a
+                  href={p.href}
+                  aria-current={p.slug === aktif ? 'page' : undefined}
+                  class:list={[
+                    'flex items-center justify-between rounded-md px-2 py-2 text-[0.95rem]',
+                    p.slug === aktif ? 'bg-primary/10 font-semibold text-link' : 'hover:bg-gray-50',
+                  ]}
+                >
+                  <span>{p.nama}</span>
+                  <span class="text-xs text-muted">{p.jumlah}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-4 flex gap-2 border-t border-gray-100 px-2 pt-4 text-xs text-muted">
+          <Icon name="tabler:info-circle" class="h-4 w-4 shrink-0" aria-hidden="true" />
+          Harga dan stok ditanyakan lewat WhatsApp.
+        </p>
+      </div>
+    </aside>
+
+    <div class="min-w-0">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<script>
+  // Di HP: geser deretan kategori supaya tombol kategori yang aktif terlihat.
+  const geserKeAktif = () => {
+    const wadah = document.querySelector<HTMLElement>('[data-geser-kategori]');
+    const aktif = wadah?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (wadah && aktif) wadah.scrollLeft = aktif.offsetLeft - (wadah.clientWidth - aktif.offsetWidth) / 2;
+  };
+  geserKeAktif();
+  document.addEventListener('astro:page-load', geserKeAktif);
+</script>
