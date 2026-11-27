@@ -2,7 +2,7 @@
 // Satu kotak barang di etalase: foto, nama, jenis, satuan, tombol "Lihat detail".
 // Foto: link dari Google Sheet "Info Barang" → foto di src/assets/images/produk/ (per kode / per jenis) → ikon pengganti.
 // Seluruh kotak bisa diketuk untuk membuka pop-up detail (DetailBarang.astro); datanya dititipkan di atribut data-*.
-// Menambah ke keranjang dilakukan di pop-up. Kalau barang sudah di keranjang, muncul tanda "✓ 2 di keranjang".
+// Menambah ke keranjang dilakukan di pop-up. Kalau barang sudah di keranjang, muncul tanda "+2 di keranjang".
 // Tanpa harga: harga ditanyakan lewat WhatsApp.
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
@@ -97,7 +97,7 @@ const ikon = kategoriProduk.find((k) => k.slug === barang.kategori)?.ikon ?? 'ta
 </article>
 
 <script>
-  // Tanda "✓ 2 di keranjang" di foto kotak barang; ikut berubah setiap isi keranjang berubah.
+  // Tanda "+2 di keranjang" di foto kotak barang; ikut berubah setiap isi keranjang berubah.
   import { jumlahDari, EVENT_UBAH } from '~/utils/keranjang';
 
   class TandaKeranjang extends HTMLElement {
@@ -106,7 +106,7 @@ const ikon = kategoriProduk.find((k) => k.slug === barang.kategori)?.ikon ?? 'ta
       const daftarNama: string[] = JSON.parse(this.dataset.nama || '[]');
       const n = daftarNama.reduce((total, nama) => total + jumlahDari(nama), 0);
       this.hidden = n === 0;
-      this.textContent = `✓ ${n} di keranjang`;
+      this.textContent = `+${n} di keranjang`;
     };
     connectedCallback() {
       this.perbarui();

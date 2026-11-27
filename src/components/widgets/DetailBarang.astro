@@ -182,7 +182,7 @@ const POLA_PESAN = pesanWhatsApp.produk('{nama}');
       const tombol = this.querySelectorAll<HTMLButtonElement>('[data-daftar-panjang] button');
       varian.forEach(([label, nama], i) => {
         const n = jumlahDari(nama);
-        tombol[i].textContent = n > 0 ? `${label} · ✓${n}` : label;
+        tombol[i].textContent = n > 0 ? `${label} · +${n}` : label;
         tombol[i].setAttribute('aria-pressed', String(i === dipilih));
       });
       this.querySelector('[data-nama-lengkap]')!.textContent = varian[dipilih][1];

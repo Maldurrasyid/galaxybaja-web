@@ -1,292 +1,295 @@
 ---
-import Features2 from '~/components/widgets/Features2.astro';
-import Features3 from '~/components/widgets/Features3.astro';
-import Hero from '~/components/widgets/Hero.astro';
-import Stats from '~/components/widgets/Stats.astro';
-import Steps2 from '~/components/widgets/Steps2.astro';
-import Team from '~/components/widgets/Team.astro';
-import Timeline from '~/components/widgets/Timeline.astro';
+// Halaman Tentang Kami (B6). Isi teks dari src/data/tentang.ts, data outlet dari src/data/outlet.ts,
+// jumlah pilihan barang dari katalog. Foto dari src/assets/images/tentang/ (kalau belum ada: kotak pengganti).
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import Headline from '~/components/ui/Headline.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+
+import { kontak, pesanWhatsApp } from '~/data/kontak';
+import { daftarOutlet } from '~/data/outlet';
+import { tentang } from '~/data/tentang';
+import { daftarKotak } from '~/utils/sku';
+import { waLink } from '~/utils/whatsapp';
+import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
   title: 'Tentang Kami',
+  description: `${kontak.namaUsaha}: ${tentang.pembuka} ${daftarOutlet.length} outlet, kirim ke rumah dan lokasi proyek.`,
 };
+
+// Foto di src/assets/images/tentang/, dicari lewat nama file yang ditulis di tentang.ts.
+const semuaFoto = import.meta.glob<{ default: ImageMetadata }>('~/assets/images/tentang/*.{jpg,jpeg,png,webp}', {
+  eager: true,
+});
+const foto = (namaFile?: string) =>
+  namaFile
+    ? Object.entries(semuaFoto).find(([path]) => path.split('/').pop()!.toLowerCase() === namaFile.toLowerCase())?.[1]
+        .default
+    : undefined;
+
+const totalArmada = tentang.armada.kendaraan.reduce((n, k) => n + k.jumlah, 0);
+const angka = [
+  tentang.tahunBerdiri && { nilai: tentang.tahunBerdiri, label: 'Tahun berdiri' },
+  { nilai: String(daftarOutlet.length), label: 'Outlet' },
+  { nilai: String(daftarKotak.length), label: 'Pilihan barang' },
+  totalArmada > 0 && { nilai: String(totalArmada), label: 'Armada kirim' },
+].filter(Boolean) as { nilai: string; label: string }[];
+
+const fotoToko = foto(tentang.fotoToko);
+const kelasPengganti = 'flex h-full w-full flex-col items-center justify-center gap-2 bg-gray-100 text-gray-400';
 ---
 
 <Layout metadata={metadata}>
-  <!-- Hero Widget ******************* -->
+  <!-- 1. Pembuka -->
+  <WidgetWrapper id="pembuka" containerClass="max-w-6xl mx-auto">
+    <div class="grid items-center gap-6 md:grid-cols-2 md:gap-10">
+      <div>
+        <p class="text-sm font-semibold tracking-wide text-link uppercase">Tentang Kami</p>
+        <h1 class="mt-2 text-3xl leading-tight font-bold md:text-5xl">{kontak.namaUsaha}</h1>
+        <p class="mt-4 text-lg text-muted">{tentang.pembuka}</p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <a href={getPermalink('/produk')} class="btn-primary !py-2.5">Lihat produk</a>
+          <a href="#outlet" class="btn-secondary !py-2.5 text-heading">Cari outlet</a>
+        </div>
+      </div>
+      <div class="aspect-[4/3] overflow-hidden rounded-lg">
+        {
+          fotoToko ? (
+            <Image
+              src={fotoToko}
+              alt={`Toko ${kontak.namaUsaha}`}
+              widths={[400, 800]}
+              sizes="(min-width: 768px) 50vw, 100vw"
+              class="h-full w-full object-cover"
+              loading="eager"
+            />
+          ) : (
+            <div class={kelasPengganti}>
+              <Icon name="tabler:building-store" class="h-14 w-14" aria-hidden="true" />
+              <span class="text-xs font-medium tracking-wide uppercase">Foto toko</span>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </WidgetWrapper>
 
-  <Hero
-    tagline="About us"
-    image={{
-      src: 'https://images.unsplash.com/photo-1559136555-9303baea8ebd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
-      alt: 'Caos Image',
-    }}
+  <!-- 2. Angka singkat -->
+  <WidgetWrapper id="angka" containerClass="max-w-6xl mx-auto !py-0 md:!py-0">
+    <dl class="grid grid-cols-2 gap-3 md:grid-cols-4">
+      {
+        angka.map((a) => (
+          <div class="rounded-lg border border-gray-200 bg-white p-4 text-center">
+            <dt class="text-sm text-muted">{a.label}</dt>
+            <dd class="mt-1 text-3xl font-bold text-heading">{a.nilai}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </WidgetWrapper>
+
+  <!-- 3. Cerita singkat -->
+  <WidgetWrapper id="cerita" containerClass="max-w-3xl mx-auto">
+    <Headline title="Cerita kami" classes={{ container: 'text-left max-w-none mb-4 md:mb-6' }} />
+    <div class="space-y-4 text-lg text-default">
+      {tentang.cerita.map((paragraf) => <p>{paragraf}</p>)}
+    </div>
+  </WidgetWrapper>
+
+  <!-- 4. Cara pesan -->
+  <WidgetWrapper id="cara-pesan" containerClass="max-w-6xl mx-auto">
+    <Headline title="Cara pesan" subtitle="Tanpa daftar akun. Semua lewat WhatsApp." />
+    <ol class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        tentang.caraPesan.map((langkah, i) => (
+          <li class="rounded-lg border border-gray-200 bg-white p-5">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-aksen bg-primary text-black">
+                <Icon name={langkah.ikon} class="h-6 w-6" aria-hidden="true" />
+              </span>
+              <span class="text-sm font-semibold text-muted">Langkah {i + 1}</span>
+            </div>
+            <h3 class="mt-3 font-bold text-heading">{langkah.judul}</h3>
+            <p class="mt-1 text-sm text-muted">{langkah.isi}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </WidgetWrapper>
+
+  <!-- 5. Armada pengiriman -->
+  {
+    tentang.armada.kendaraan.length > 0 && (
+      <WidgetWrapper id="armada" containerClass="max-w-6xl mx-auto">
+        <Headline title="Armada pengiriman" subtitle={tentang.armada.keterangan} />
+        <div class="grid gap-4 sm:grid-cols-2">
+          {tentang.armada.kendaraan.map((k) => {
+            const f = foto(k.foto);
+            return (
+              <div class="overflow-hidden rounded-lg border border-gray-200 bg-white">
+                <div class="aspect-[16/9]">
+                  {f ? (
+                    <Image
+                      src={f}
+                      alt={k.jenis}
+                      widths={[400, 800]}
+                      sizes="(min-width: 640px) 50vw, 100vw"
+                      class="h-full w-full object-cover"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div class={kelasPengganti}>
+                      <Icon name="tabler:truck" class="h-12 w-12" aria-hidden="true" />
+                      <span class="text-xs font-medium tracking-wide uppercase">Foto {k.jenis}</span>
+                    </div>
+                  )}
+                </div>
+                <div class="p-4">
+                  <h3 class="font-bold text-heading">
+                    {k.jenis} <span class="font-normal text-muted">· {k.jumlah} unit</span>
+                  </h3>
+                  <p class="mt-1 text-sm text-muted">{k.keterangan}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </WidgetWrapper>
+    )
+  }
+
+  <!-- 6. Tim (tidak tampil kalau daftar tim di tentang.ts kosong) -->
+  {
+    tentang.tim.length > 0 && (
+      <WidgetWrapper id="tim" containerClass="max-w-6xl mx-auto">
+        <Headline title="Tim kami" />
+        <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+          {tentang.tim.map((orang) => {
+            const f = foto(orang.foto);
+            return (
+              <div class="text-center">
+                <div class="aspect-square overflow-hidden rounded-lg">
+                  {f ? (
+                    <Image src={f} alt={orang.nama} widths={[300]} class="h-full w-full object-cover" loading="lazy" />
+                  ) : (
+                    <div class={kelasPengganti}>
+                      <Icon name="tabler:user" class="h-12 w-12" aria-hidden="true" />
+                    </div>
+                  )}
+                </div>
+                <p class="mt-2 font-semibold text-heading">{orang.nama}</p>
+                <p class="text-sm text-muted">{orang.peran}</p>
+              </div>
+            );
+          })}
+        </div>
+      </WidgetWrapper>
+    )
+  }
+
+  <!-- 7. Outlet (dari src/data/outlet.ts) -->
+  <WidgetWrapper id="outlet" containerClass="max-w-6xl mx-auto">
+    <Headline title="Outlet kami" subtitle="Datang langsung atau chat outlet terdekat." />
+    <div class="grid gap-4 md:grid-cols-2">
+      {
+        daftarOutlet.map((outlet) => (
+          <article
+            id={`outlet-${outlet.slug}`}
+            class="flex scroll-mt-24 flex-col rounded-lg border border-gray-200 bg-white p-5"
+          >
+            <h3 class="text-xl font-bold text-heading">{outlet.nama}</h3>
+            <dl class="mt-3 space-y-3 text-sm">
+              <div class="flex gap-3">
+                <dt>
+                  <Icon name="tabler:map-pin" class="h-5 w-5 text-primary" aria-label="Alamat" />
+                </dt>
+                <dd>
+                  {outlet.alamat}, {outlet.kota}
+                  {outlet.petunjukArah && <span class="block text-muted">{outlet.petunjukArah}</span>}
+                </dd>
+              </div>
+              <div class="flex gap-3">
+                <dt>
+                  <Icon name="tabler:clock" class="h-5 w-5 text-primary" aria-label="Jam buka" />
+                </dt>
+                <dd>
+                  <ul>
+                    {outlet.jamBuka.map((j) => (
+                      <li>
+                        {j.hari}: {j.jam}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+              {outlet.areaPengiriman.length > 0 && (
+                <div class="flex gap-3">
+                  <dt>
+                    <Icon name="tabler:truck-delivery" class="h-5 w-5 text-primary" aria-label="Area pengiriman" />
+                  </dt>
+                  <dd>
+                    <span class="font-medium text-heading">Area kirim:</span> {outlet.areaPengiriman.join(', ')}
+                  </dd>
+                </div>
+              )}
+              {outlet.telepon && (
+                <div class="flex gap-3">
+                  <dt>
+                    <Icon name="tabler:phone" class="h-5 w-5 text-primary" aria-label="Telepon" />
+                  </dt>
+                  <dd>
+                    <a href={`tel:${outlet.telepon.replace(/[^\d+]/g, '')}`} class="hover:text-link">
+                      {outlet.telepon}
+                    </a>
+                  </dd>
+                </div>
+              )}
+            </dl>
+            <div class="mt-auto flex gap-2 pt-5">
+              <a
+                href={waLink(outlet.whatsapp, pesanWhatsApp.outlet(outlet.nama))}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary flex-1 !px-2 !py-2.5 text-sm whitespace-nowrap"
+              >
+                <Icon name="tabler:brand-whatsapp" class="mr-1.5 h-5 w-5" aria-hidden="true" />
+                WhatsApp
+              </a>
+              <a
+                href={outlet.linkGoogleMaps}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary flex-1 !px-2 !py-2.5 text-sm whitespace-nowrap text-heading"
+              >
+                <Icon name="tabler:map-2" class="mr-1.5 h-5 w-5" aria-hidden="true" />
+                Petunjuk arah
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </WidgetWrapper>
+
+  <!-- 8. Ajakan penutup -->
+  <CallToAction
+    id="penawaran"
+    isDark
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Minta penawaran',
+        href: waLink(kontak.whatsappUtama, pesanWhatsApp.penawaran()),
+        target: '_blank',
+        icon: 'tabler:brand-whatsapp',
+      },
+    ]}
   >
-    <Fragment slot="title">
-      Elevate your online presence with our <br />
-      <span class="text-accent dark:text-white"> Beautiful Website Templates</span>
-    </Fragment>
-
-    <Fragment slot="subtitle">
-      Donec efficitur, ipsum quis congue luctus, mauris magna convallis mauris, eu auctor nisi lectus non augue. Donec
-      quis lorem non massa vulputate efficitur ac at turpis. Sed tincidunt ex a nunc convallis, et lobortis nisi tempus.
-      Suspendisse vitae nisi eget tortor luctus maximus sed non lectus.
-    </Fragment>
-  </Hero>
-
-  <!-- Stats Widget ****************** -->
-
-  <Stats
-    title="Statistics about us"
-    stats={[
-      { title: 'Offices', amount: '4' },
-      { title: 'Employees', amount: '248' },
-      { title: 'Templates', amount: '12' },
-      { title: 'Awards', amount: '24' },
-    ]}
-  />
-
-  <!-- Features3 Widget ************** -->
-
-  <Features3
-    title="Our templates"
-    subtitle="Etiam scelerisque, enim eget vestibulum luctus, nibh mauris blandit nulla, nec vestibulum risus justo ut enim. Praesent lacinia diam et ante imperdiet euismod."
-    columns={3}
-    isBeforeContent={true}
-    items={[
-      {
-        title: 'Educational',
-        description:
-          'Morbi faucibus luctus quam, sit amet aliquet felis tempor id. Cras augue massa, ornare quis dignissim a, molestie vel nulla.',
-        icon: 'tabler:template',
-      },
-      {
-        title: 'Interior Design',
-        description:
-          'Vivamus porttitor, tortor convallis aliquam pretium, turpis enim consectetur elit, vitae egestas purus erat ac nunc nulla.',
-        icon: 'tabler:template',
-      },
-      {
-        title: 'Photography',
-        description:
-          'Duis sed lectus in nisl vehicula porttitor eget quis odio. Aliquam erat volutpat. Nulla eleifend nulla id sem fermentum.',
-        icon: 'tabler:template',
-      },
-    ]}
-  />
-
-  <!-- Features3 Widget ************** -->
-
-  <Features3
-    columns={3}
-    isAfterContent={true}
-    items={[
-      {
-        title: 'E-commerce',
-        description:
-          'Rutrum non odio at vehicula. Proin ipsum justo, dignissim in vehicula sit amet, dignissim id quam. Sed ac tincidunt sapien.',
-        icon: 'tabler:template',
-      },
-      {
-        title: 'Blog',
-        description:
-          'Nullam efficitur volutpat sem sed fringilla. Suspendisse et enim eu orci volutpat laoreet ac vitae libero.',
-        icon: 'tabler:template',
-      },
-      {
-        title: 'Business',
-        description:
-          'Morbi et elit finibus, facilisis justo ut, pharetra ipsum. Donec efficitur, ipsum quis congue luctus, mauris magna.',
-        icon: 'tabler:template',
-      },
-      {
-        title: 'Branding',
-        description:
-          'Suspendisse vitae nisi eget tortor luctus maximus sed non lectus. Cras malesuada pretium placerat. Nullam venenatis dolor a ante rhoncus.',
-        icon: 'tabler:template',
-      },
-      {
-        title: 'Medical',
-        description:
-          'Vestibulum malesuada lacus id nibh posuere feugiat. Nam volutpat nulla a felis ultrices, id suscipit mauris congue. In hac habitasse platea dictumst.',
-        icon: 'tabler:template',
-      },
-      {
-        title: 'Fashion Design',
-        description:
-          'Maecenas eu tellus eget est scelerisque lacinia et a diam. Aliquam velit lorem, vehicula id fermentum et, rhoncus et purus.',
-        icon: 'tabler:template',
-      },
-    ]}
-    image={{
-      src: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80',
-      alt: 'Colorful Image',
-    }}
-  />
-
-  <!-- Steps2 Widget ****************** -->
-
-  <Steps2
-    title="Our values"
-    subtitle="Maecenas eu tellus eget est scelerisque lacinia et a diam. Aliquam velit lorem, vehicula id fermentum et, rhoncus et purus. Nulla facilisi. Vestibulum malesuada lacus."
-    items={[
-      {
-        title: 'Customer-centric approach',
-        description:
-          'Donec id nibh neque. Quisque et fermentum tortor. Fusce vitae dolor a mauris dignissim commodo. Ut eleifend luctus condimentum.',
-      },
-      {
-        title: 'Constant Improvement',
-        description:
-          'Phasellus laoreet fermentum venenatis. Vivamus dapibus pulvinar arcu eget mattis. Fusce eget mauris leo.',
-      },
-      {
-        title: 'Ethical Practices',
-        description:
-          'Vestibulum imperdiet libero et lectus molestie, et maximus augue porta. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.',
-      },
-    ]}
-  />
-
-  <!-- Timeline Widget **************** -->
-
-  <Timeline
-    id="history"
-    tagline="Our story"
-    title="Achievements"
-    subtitle="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sagittis, quam nec venenatis lobortis, mi risus tempus nulla, sed porttitor est nibh at nulla."
-    layout="alternate"
-    items={[
-      {
-        date: '2019',
-        title: 'The first template',
-        description: 'Nam malesuada urna in enim imperdiet tincidunt. Phasellus non tincidunt nisi, at elementum mi.',
-        icon: 'tabler:rocket',
-      },
-      {
-        date: '2021',
-        title: 'Global reach',
-        description:
-          'Cras semper nulla leo, eget laoreet erat cursus sed. Praesent faucibus massa in purus iaculis dictum.',
-        icon: 'tabler:globe',
-      },
-      {
-        date: '2023',
-        title: 'Positive customer feedback and reviews',
-        description:
-          'Phasellus lacinia cursus velit, eu malesuada magna pretium eu. Etiam aliquet tellus purus, blandit lobortis ex rhoncus vitae.',
-        icon: 'tabler:message-star',
-      },
-      {
-        date: '2026',
-        title: 'Awards and recognition as industry experts',
-        description: 'Donec nec justo eget felis facilisis fermentum. Aliquam porttitor mauris sit amet orci.',
-        icon: 'tabler:award',
-        highlight: true,
-      },
-    ]}
-  />
-
-  <!-- Team Widget ******************** -->
-
-  <Team
-    id="team"
-    tagline="The people"
-    title="Meet the team"
-    subtitle="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sagittis, quam nec venenatis lobortis, mi risus tempus nulla."
-    members={[
-      {
-        name: 'Alicia Rivera',
-        role: 'Founder & CEO',
-        image: {
-          src: 'https://images.unsplash.com/photo-1618835962148-cf177563c6c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=930&q=80',
-          alt: 'Alicia Rivera',
-        },
-        bio: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        socials: [
-          { icon: 'tabler:brand-linkedin', href: 'https://www.linkedin.com/', ariaLabel: 'LinkedIn' },
-          { icon: 'tabler:brand-x', href: 'https://x.com/', ariaLabel: 'X' },
-        ],
-      },
-      {
-        name: 'Daniel Okafor',
-        role: 'Lead developer',
-        image: {
-          src: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
-          alt: 'Daniel Okafor',
-        },
-        bio: 'Morbi sagittis, quam nec venenatis lobortis, mi risus tempus nulla.',
-        socials: [{ icon: 'tabler:brand-github', href: 'https://github.com/', ariaLabel: 'GitHub' }],
-      },
-      {
-        name: 'Mei Tanaka',
-        role: 'Product designer',
-        image: {
-          src: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
-          alt: 'Mei Tanaka',
-        },
-        bio: 'Sed porttitor est nibh at nulla. Cras semper nulla leo, eget laoreet erat.',
-        socials: [{ icon: 'tabler:brand-dribbble', href: 'https://dribbble.com/', ariaLabel: 'Dribbble' }],
-      },
-      {
-        name: 'Jonas Weber',
-        role: 'Customer success',
-        image: {
-          src: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
-          alt: 'Jonas Weber',
-        },
-        bio: 'Praesent faucibus massa in purus iaculis dictum.',
-        socials: [{ icon: 'tabler:brand-linkedin', href: 'https://www.linkedin.com/', ariaLabel: 'LinkedIn' }],
-      },
-    ]}
-  />
-
-  <!-- Features2 Widget ************** -->
-
-  <Features2
-    title="Our locations"
-    tagline="Find us"
-    columns={4}
-    items={[
-      {
-        title: 'EE.UU',
-        description: '1234 Lorem Ipsum St, 12345, Miami',
-      },
-      {
-        title: 'Spain',
-        description: '5678 Lorem Ipsum St, 56789, Madrid',
-      },
-      {
-        title: 'Australia',
-        description: '9012 Lorem Ipsum St, 90123, Sydney',
-      },
-      {
-        title: 'Brazil',
-        description: '3456 Lorem Ipsum St, 34567, São Paulo',
-      },
-    ]}
-  />
-
-  <!-- Features2 Widget ************** -->
-
-  <Features2
-    title="Technical Support"
-    tagline="Contact us"
-    columns={2}
-    items={[
-      {
-        title: 'Chat with us',
-        description:
-          'Integer luctus laoreet libero, auctor varius purus rutrum sit amet. Ut nec molestie nisi, quis eleifend mi.',
-        icon: 'tabler:messages',
-      },
-      {
-        title: 'Call us',
-        description:
-          'Mauris faucibus finibus orci, in posuere elit viverra non. In hac habitasse platea dictumst. Cras lobortis metus a hendrerit congue.',
-        icon: 'tabler:headset',
-      },
-    ]}
-  />
+    <Fragment slot="title">Butuh material untuk proyek?</Fragment>
+    <Fragment slot="subtitle">Kirim daftar kebutuhan Anda, kami buatkan penawaran harga.</Fragment>
+  </CallToAction>
 </Layout>
