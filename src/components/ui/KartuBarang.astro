@@ -1,6 +1,7 @@
 ---
 // Satu kotak barang di etalase: foto, nama, jenis, satuan, tombol + Keranjang.
 // Foto: link dari Google Sheet "Info Barang" → foto di src/assets/images/produk/ (per kode / per jenis) → ikon pengganti.
+// Foto dan nama bisa diketuk untuk membuka pop-up detail (DetailBarang.astro); datanya dititipkan di atribut data-*.
 // Tanpa harga: harga ditanyakan lewat WhatsApp.
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
@@ -23,12 +24,22 @@ const ikon = kategoriProduk.find((k) => k.slug === barang.kategori)?.ikon ?? 'ta
 
 <article
   class:list={['kartu-barang flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white', className]}
+  data-nama={barang.nama}
   data-jenis={barang.jenis}
+  data-satuan={barang.satuan}
   data-seri={barang.seri}
+  data-keterangan={barang.keterangan || undefined}
+  data-deskripsi={barang.deskripsi || undefined}
   data-teks={normal([barang.nama, barang.jenis, barang.deskripsi, ...barang.kataKunci].join(' '))}
   hidden={tersembunyi}
 >
-  <div class="relative aspect-square bg-gray-100">
+  <button
+    type="button"
+    data-buka-detail
+    data-area-foto
+    class="relative block aspect-square w-full cursor-pointer bg-gray-100"
+    aria-label={`Lihat detail ${barang.nama}`}
+  >
     {
       foto ? (
         <Image
@@ -40,10 +51,10 @@ const ikon = kategoriProduk.find((k) => k.slug === barang.kategori)?.ikon ?? 'ta
           loading="lazy"
         />
       ) : (
-        <div class="flex h-full w-full flex-col items-center justify-center gap-2 p-3 text-center text-gray-400">
+        <span class="flex h-full w-full flex-col items-center justify-center gap-2 p-3 text-center text-gray-400">
           <Icon name={ikon} class="h-12 w-12 md:h-14 md:w-14" aria-hidden="true" />
           <span class="text-xs font-medium tracking-wide uppercase">{barang.jenis}</span>
-        </div>
+        </span>
       )
     }
     {
@@ -60,9 +71,18 @@ const ikon = kategoriProduk.find((k) => k.slug === barang.kategori)?.ikon ?? 'ta
         />
       )
     }
-  </div>
+  </button>
   <div class="flex flex-1 flex-col p-3">
-    <h3 class="line-clamp-2 text-sm leading-snug font-semibold text-heading" title={barang.nama}>{barang.nama}</h3>
+    <h3 class="text-sm leading-snug font-semibold text-heading">
+      <button
+        type="button"
+        data-buka-detail
+        class="block w-full cursor-pointer text-left hover:text-link"
+        title={barang.nama}
+      >
+        <span class="line-clamp-2">{barang.nama}</span>
+      </button>
+    </h3>
     {barang.keterangan && <p class="mt-1 text-xs font-medium text-link">{barang.keterangan}</p>}
     <p class="mt-1 text-xs text-muted">{barang.jenis} · per {barang.satuan}</p>
     <TombolKeranjang nama={barang.nama} jenis={barang.jenis} satuan={barang.satuan} class="mt-auto pt-3" />

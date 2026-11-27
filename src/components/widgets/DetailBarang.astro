@@ -1,0 +1,155 @@
+---
+// Pop-up detail barang: muncul saat foto atau nama di kotak barang diketuk.
+// Hanya ada satu pop-up per halaman; isinya diambil dari kotak barang yang diketuk (lihat KartuBarang.astro).
+// Isi: foto besar, nama, keterangan seri, jenis, satuan, deskripsi dari Google Sheet,
+// tombol + Keranjang, dan tombol tanya barang ini langsung lewat WhatsApp. Tanpa harga.
+import { Icon } from 'astro-icon/components';
+import { kontak, pesanWhatsApp } from '~/data/kontak';
+import { waLink } from '~/utils/whatsapp';
+
+// "{nama}" diganti nama barang saat pop-up dibuka.
+const POLA_PESAN = pesanWhatsApp.produk('{nama}');
+---
+
+<detail-barang data-wa={waLink(kontak.whatsappUtama)} data-pesan={POLA_PESAN}>
+  <dialog
+    aria-labelledby="judul-detail"
+    class="m-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-y-auto bg-white p-0 text-default shadow-2xl backdrop:bg-black/40 md:m-auto md:max-h-[90dvh] md:max-w-3xl"
+  >
+    <div class="relative md:grid md:grid-cols-2">
+      <button
+        type="button"
+        data-tutup
+        class="absolute top-2 right-2 z-10 inline-flex h-10 w-10 items-center justify-center rounded-md bg-white/90 shadow hover:bg-gray-100"
+        aria-label="Tutup detail barang"
+      >
+        <Icon name="tabler:x" class="h-6 w-6" aria-hidden="true" />
+      </button>
+
+      <!-- Foto: disalin dari kotak barang (foto sheet / foto proyek / ikon pengganti). -->
+      <div data-foto class="relative aspect-[4/3] overflow-hidden bg-gray-100 md:aspect-square"></div>
+
+      <div class="flex flex-col p-4 md:p-6">
+        <p data-jenis class="text-xs font-medium tracking-wide text-muted uppercase"></p>
+        <h2 id="judul-detail" data-nama class="mt-1 pr-10 text-lg leading-snug font-bold text-heading md:pr-0"></h2>
+        <p data-keterangan class="mt-1 text-sm font-medium text-link"></p>
+        <p data-satuan class="mt-1 text-sm text-muted"></p>
+
+        <p data-deskripsi class="mt-4 text-sm leading-relaxed whitespace-pre-line"></p>
+        <p data-tanpa-deskripsi class="mt-4 text-sm text-muted">Tanya spesifikasi lengkap lewat WhatsApp.</p>
+
+        <div class="mt-auto space-y-2 pt-5">
+          <div data-tempat-keranjang></div>
+          <a
+            data-wa-langsung
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary w-full !py-2.5 text-sm text-heading"
+          >
+            <Icon name="tabler:brand-whatsapp" class="mr-1.5 h-5 w-5" aria-hidden="true" />
+            Tanya barang ini via WhatsApp
+          </a>
+          <p class="text-center text-xs text-muted">Harga dan stok dikonfirmasi admin lewat WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</detail-barang>
+
+<style is:global>
+  detail-barang dialog[open] {
+    display: block;
+  }
+</style>
+
+<script>
+  import '~/utils/elemen-tombol-keranjang';
+
+  class DetailBarang extends HTMLElement {
+    private dialog!: HTMLDialogElement;
+    /** true = pop-up sedang menempati satu langkah di riwayat browser (untuk tombol Kembali di HP). */
+    private adaRiwayat = false;
+
+    private klik = (e: Event) => {
+      const pemicu = (e.target as Element | null)?.closest('[data-buka-detail]');
+      const kartu = pemicu?.closest<HTMLElement>('.kartu-barang');
+      if (kartu) this.buka(kartu);
+    };
+
+    // Tombol Kembali di HP saat pop-up terbuka: cukup tutup pop-up, jangan pindah/muat ulang halaman.
+    // Dipasang di fase "capture" supaya jalan lebih dulu dari pengatur pindah halaman Astro.
+    private kembali = (e: PopStateEvent) => {
+      if (!this.adaRiwayat) return;
+      e.stopImmediatePropagation();
+      this.adaRiwayat = false;
+      if (this.dialog.open) this.dialog.close();
+    };
+
+    connectedCallback() {
+      this.dialog = this.querySelector('dialog')!;
+      this.querySelector('[data-tutup]')!.addEventListener('click', () => this.dialog.close());
+      // Klik di area gelap di luar kotak = tutup.
+      this.dialog.addEventListener('click', (e) => {
+        if (e.target === this.dialog) this.dialog.close();
+      });
+      // Ditutup lewat ✕, area gelap, atau Esc: buang juga langkah riwayat yang dibuat saat membuka.
+      this.dialog.addEventListener('close', () => {
+        if (this.adaRiwayat) history.back();
+      });
+      document.addEventListener('click', this.klik);
+      window.addEventListener('popstate', this.kembali, { capture: true });
+    }
+
+    disconnectedCallback() {
+      document.removeEventListener('click', this.klik);
+      window.removeEventListener('popstate', this.kembali, { capture: true });
+    }
+
+    private isiTeks(nama: string, teks: string) {
+      const el = this.querySelector<HTMLElement>(`[data-${nama}]`)!;
+      el.textContent = teks;
+      el.hidden = !teks;
+    }
+
+    private buka(kartu: HTMLElement) {
+      const d = kartu.dataset;
+      const nama = d.nama ?? '';
+
+      // Foto: salinan isi area foto kotak barang.
+      const foto = kartu.querySelector('[data-buka-detail][data-area-foto]');
+      const tempatFoto = this.querySelector<HTMLElement>('[data-foto]')!;
+      tempatFoto.replaceChildren(...(foto ? [...foto.childNodes].map((n) => n.cloneNode(true)) : []));
+      for (const img of tempatFoto.querySelectorAll('img')) {
+        img.loading = 'eager';
+        img.removeAttribute('sizes');
+      }
+
+      this.isiTeks('jenis', d.jenis ?? '');
+      this.isiTeks('nama', nama);
+      this.isiTeks('keterangan', d.keterangan ?? '');
+      this.isiTeks('satuan', d.satuan ? `Dijual per ${d.satuan}` : '');
+      this.isiTeks('deskripsi', d.deskripsi ?? '');
+      this.querySelector<HTMLElement>('[data-tanpa-deskripsi]')!.hidden = Boolean(d.deskripsi);
+
+      // Tombol keranjang baru untuk barang ini (otomatis sejalan dengan tombol di kotak barang).
+      const tombol = document.createElement('tombol-keranjang');
+      tombol.className = 'block';
+      Object.assign(tombol.dataset, { nama, jenis: d.jenis ?? '', satuan: d.satuan ?? '' });
+      this.querySelector('[data-tempat-keranjang]')!.replaceChildren(tombol);
+
+      const pesan = (this.dataset.pesan ?? '').replace('{nama}', nama);
+      this.querySelector<HTMLAnchorElement>('[data-wa-langsung]')!.href =
+        `${this.dataset.wa}?text=${encodeURIComponent(pesan)}`;
+
+      if (!this.dialog.open) {
+        this.dialog.showModal();
+        this.dialog.scrollTop = 0;
+        // Satu langkah riwayat (alamat tetap sama) supaya tombol Kembali menutup pop-up.
+        history.pushState(history.state, '');
+        this.adaRiwayat = true;
+      }
+    }
+  }
+
+  if (!customElements.get('detail-barang')) customElements.define('detail-barang', DetailBarang);
+</script>

@@ -3,6 +3,7 @@ import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/widgets/Header.astro';
 import Footer from '~/components/widgets/Footer.astro';
 import KeranjangPanel from '~/components/widgets/KeranjangPanel.astro';
+import DetailBarang from '~/components/widgets/DetailBarang.astro';
 
 import { headerData, footerData } from '~/navigation';
 
@@ -32,5 +33,6 @@ const { metadata } = Astro.props;
     <slot />
   </main>
   {Astro.slots.has('footer') ? <slot name="footer" /> : <Footer {...footerData} />}
+  <DetailBarang />
   <KeranjangPanel />
 </Layout>

@@ -3,7 +3,7 @@
 ## Status saat ini
 
 - Tahap: B, membangun
-- Langkah berikutnya: pemilik menandai ADARON yang bukan 7 mm; lalu B6 Tentang Kami
+- Langkah berikutnya: pemilik mengisi deskripsi/foto di sheet dan menandai ADARON yang bukan 7 mm; lalu B5e (cari di halaman Produk) atau B6 Tentang Kami
 
 ## Tahap A: Persiapan teknis
 
@@ -93,6 +93,7 @@ Disetujui 2026-11-20, direvisi 2026-11-25. Satu langkah per permintaan. Setiap l
   - [x] **B5b. Halaman Produk (etalase).** (selesai 2026-11-26, menunggu masukan) Bentuk etalase ala iBox: `/produk` (Semua Produk: contoh barang per kategori + "Lihat semua") dan `/produk/[kategori]` (8 halaman). Panel kategori di kiri (PC) / tombol geser (HP), tombol jenis, tombol seri untuk jenis >40 barang (kata pertama nama), kolom saring, 24 kotak per tampilan + "Tampilkan lebih banyak", tombol Tanya per barang. Foto: per jenis atau per kode di `src/assets/images/produk/`, sementara ikon pengganti. Kotak kategori beranda mengarah ke halaman etalase.
   - [x] **B5c. Dropdown menu kategori.** (selesai 2026-11-26) Menu Produk di header berisi Semua Produk + 8 kategori (dari `produk.ts`, lewat `src/navigation.ts`). "Produk" tersorot di semua alamat `/produk/...`. Footer ditambah kolom Produk berisi 8 kategori.
   - [x] **B5d. Keranjang ("Daftar Tanya").** (selesai 2026-11-26) Tombol Tanya per barang diganti "+ Keranjang" (berubah jadi pengatur jumlah). Ikon keranjang + angka di header, bar keranjang di bawah layar HP (menggantikan bar Chat WhatsApp saat berisi), pop-up keranjang: daftar, jumlah, hapus, catatan, tombol "Tanya harga via WhatsApp" ke WA utama. Disimpan di localStorage browser pengunjung saja. Hasil kolom cari juga pakai "+ Keranjang". Etalase 5 kotak per baris di PC lebar, 30 per tampilan.
+  - [x] **Pop-up detail barang.** (selesai 2026-11-27) Foto atau nama di kotak barang diketuk → pop-up (HP: dari bawah layar; PC: di tengah) berisi foto besar, nama, keterangan seri, jenis, satuan, deskripsi dari sheet (kalau kosong: "Tanya spesifikasi lengkap lewat WhatsApp"), tombol + Keranjang, dan tombol "Tanya barang ini via WhatsApp" (WA utama, satu barang). Tombol Kembali di HP menutup pop-up tanpa keluar halaman. File: `src/components/widgets/DetailBarang.astro`. Hasil kolom cari belum membuka pop-up.
   - [~] **B5e. Pencarian.** (beranda selesai 2026-11-25) Kolom cari di bagian pembuka beranda: data `/cari.json` dimuat saat kolom disentuh, ukuran seperti "40x40" dicocokkan utuh, tiap hasil punya tombol "Tanya" ke WhatsApp, kalau tidak ketemu muncul tombol tanya kata yang diketik. Sisa: pasang di halaman Produk, tombol "+ Daftar" dan link ke halaman Produk. Belum tahan salah ketik (opsi paket Fuse.js, perlu persetujuan).
 - [ ] **B6. Tentang Kami.** Cerita singkat, tim, armada, dan info outlet: alamat, jam buka, peta, petunjuk arah, area kirim, WhatsApp outlet.
 - [ ] **B7. Fitur pendukung.** Tombol WhatsApp melayang, SEO dan Open Graph, pengukur klik WhatsApp, halaman kebijakan privasi singkat berbahasa Indonesia.
@@ -103,7 +104,7 @@ Disetujui 2026-11-20, direvisi 2026-11-25. Satu langkah per permintaan. Setiap l
 - Isi Tentang Kami masih teks contoh AstroWind. Diganti di B6.
 - Beranda: teks "Kenapa Galaxy Baja" dan foto pembuka (Unsplash) masih contoh; perlu dicek/diganti pemilik. Data terstruktur Google (`StructuredData`) di beranda dirapikan di B7.
 - ADARON: semua 14 barang ditampilkan dengan keterangan "7 mm" (aturan `selalu`). Pemilik akan menandai mana yang bukan 7 mm (nama di Accurate tidak menyebut ketebalan); sembunyikan lewat `aturan-tampil.csv` atau kolom `tampil` di `sku.csv`. Ide tampilan "satu kotak per merk + panjang, motif dipilih di dalamnya" belum dikerjakan.
-- Sheet "Info Barang" belum dibuat pemilik: import `bahan-sheet/info-barang-awal.csv` ke Google Sheets, publikasikan ke web (CSV), isi link di `.env`. Deskripsi belum tampil di website: perlu pop-up detail barang (langkah berikutnya). Hosting juga perlu variabel `SHEET_INFO_BARANG_URL` (Node 22+ untuk `--env-file-if-exists`).
+- Sheet "Info Barang" sudah dibuat dan tersambung lewat `.env` (2026-11-27), isinya masih kosong. Hosting juga perlu variabel `SHEET_INFO_BARANG_URL` (Node 22+ untuk `--env-file-if-exists`).
 - Label di website "Keranjang", sedangkan `CLAUDE.md` menyebutnya "Daftar Tanya" (fiturnya sama).
 - Seri dari kata pertama nama kadang kasar (mis. "DR" untuk DR HOUZ dan DR SHIELD, "LIS" bukan merk).
 - Barang di luar laporan stok (mis. pre-order kelompok B) belum bisa ditambah manual: `sku.csv` ditulis ulang setiap impor. Perlu file tambahan kalau nanti dibutuhkan.
@@ -134,3 +135,4 @@ Format: tanggal, apa yang dikerjakan, keputusan, langkah berikutnya.
 - 2026-11-26: Elemen oranye diberi sudut 2 px (`--aw-radius-aksen`, kelas `rounded-aksen`). Tombol keranjang di kotak barang sejajar di bawah (dicek di HP dan PC, termasuk baris dengan nama 1 dan 2 baris). Belum di-commit.
 - 2026-11-26: Sudut elemen oranye diubah dari 2 px ke bulat penuh (9999px) sesuai permintaan. Dicek di HP. Belum di-commit.
 - 2026-11-26: Penghubung Google Sheet "Info Barang" dibuat (`scripts/tarik-sheet.mjs`, `src/utils/info-barang.ts`). Diuji: tanpa link, link bukan Google, link 404, isi bukan CSV, tanpa kolom kode → build tetap jalan dengan salinan lama; data tiruan → foto tampil di kotak barang (HP dan PC), link Drive diubah jadi gambar, link rusak kembali ke ikon, harga tidak tersimpan, deskripsi bisa dicari. Data uji sudah dihapus. Belum di-commit.
+- 2026-11-27: 4 commit (B5c, kurasi Plafon, elemen oranye, penghubung sheet) di-push. Sheet "Info Barang" tersambung (0 barang terisi). Pop-up detail barang selesai, diputuskan ada dua tombol: + Keranjang (utama) dan Tanya via WhatsApp langsung (kedua). Dicek di HP dan PC dengan data uji (sudah dihapus): foto dan deskripsi tampil, barang tanpa deskripsi, tombol keranjang sejalan dengan kotak barang, pesan WA berisi nama barang, tutup lewat ✕/Esc/area gelap/tombol Kembali, pindah halaman tetap normal. Belum di-commit.
