@@ -6,12 +6,12 @@ import Etalase from '~/components/widgets/Etalase.astro';
 import KartuBarang from '~/components/ui/KartuBarang.astro';
 import CariProduk from '~/components/widgets/CariProduk.astro';
 import { kategoriProduk } from '~/data/produk';
-import { contohBarang, daftarSku, skuDiKategori } from '~/utils/sku';
+import { contohBarang, daftarKotak, skuDiKategori } from '~/utils/sku';
 import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
   title: 'Produk',
-  description: `Katalog ${daftarSku.length} pilihan atap, baja ringan, besi profil, besi beton, wiremesh, bondek, plafon, dan aksesoris. Tanya stok dan harga lewat WhatsApp.`,
+  description: `Katalog ${daftarKotak.length} pilihan atap, baja ringan, besi profil, besi beton, wiremesh, bondek, plafon, dan aksesoris. Tanya stok dan harga lewat WhatsApp.`,
 };
 ---
 
@@ -19,7 +19,7 @@ const metadata = {
   <Etalase>
     <header class="mb-6">
       <h1 class="text-3xl font-bold md:text-4xl">Semua Produk</h1>
-      <p class="mt-1 text-muted">{daftarSku.length} pilihan barang. Harga dan stok ditanyakan lewat WhatsApp.</p>
+      <p class="mt-1 text-muted">{daftarKotak.length} pilihan barang. Harga dan stok ditanyakan lewat WhatsApp.</p>
       <CariProduk class="mt-4 !max-w-none" />
     </header>
 

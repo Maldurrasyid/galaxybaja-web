@@ -1,5 +1,5 @@
 // Elemen <tombol-keranjang>: tombol "+ Keranjang" yang berubah jadi pengatur jumlah [− 2 +].
-// Dipakai di kotak barang, hasil kolom cari, dan pop-up keranjang.
+// Dipakai di hasil kolom cari, pop-up detail barang, dan pop-up keranjang.
 import { aturJumlah, jumlahDari, EVENT_UBAH } from './keranjang';
 
 class TombolKeranjang extends HTMLElement {
@@ -17,7 +17,11 @@ class TombolKeranjang extends HTMLElement {
 
     this.tambah = document.createElement('button');
     this.tambah.type = 'button';
-    this.tambah.className = 'btn-primary w-full !px-3 !py-2 text-sm';
+    // data-gaya="putih": tombol putih bergaris oranye (dipakai di pop-up detail, di samping tombol WhatsApp oranye).
+    this.tambah.className =
+      this.dataset.gaya === 'putih'
+        ? 'inline-flex h-10 w-full cursor-pointer items-center justify-center rounded-aksen border-2 border-primary bg-white px-3 text-sm font-semibold text-heading transition hover:bg-primary/10'
+        : 'btn-primary w-full !px-3 !py-2 text-sm';
     this.tambah.textContent = '+ Keranjang';
     this.tambah.setAttribute('aria-label', `Tambah ${nama} ke keranjang`);
     this.tambah.addEventListener('click', () => aturJumlah(this.barang, 1));

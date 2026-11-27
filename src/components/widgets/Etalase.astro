@@ -4,7 +4,7 @@
 import { Icon } from 'astro-icon/components';
 import { kategoriProduk } from '~/data/produk';
 import { getPermalink } from '~/utils/permalinks';
-import { skuDiKategori, daftarSku } from '~/utils/sku';
+import { skuDiKategori, daftarKotak } from '~/utils/sku';
 
 interface Props {
   /** Slug kategori yang sedang dibuka; kosong = Semua Produk. */
@@ -13,7 +13,7 @@ interface Props {
 const { aktif } = Astro.props;
 
 const pilihan = [
-  { slug: undefined, nama: 'Semua Produk', href: getPermalink('/produk'), jumlah: daftarSku.length },
+  { slug: undefined, nama: 'Semua Produk', href: getPermalink('/produk'), jumlah: daftarKotak.length },
   ...kategoriProduk.map((k) => ({
     slug: k.slug,
     nama: k.nama,

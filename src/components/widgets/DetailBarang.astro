@@ -1,8 +1,8 @@
 ---
-// Pop-up detail barang: muncul saat foto atau nama di kotak barang diketuk.
+// Pop-up detail barang: muncul saat kotak barang (atau tombol "Lihat detail"-nya) diketuk.
 // Hanya ada satu pop-up per halaman; isinya diambil dari kotak barang yang diketuk (lihat KartuBarang.astro).
 // Isi: foto besar, nama, keterangan seri, jenis, satuan, deskripsi dari Google Sheet,
-// tombol + Keranjang, dan tombol tanya barang ini langsung lewat WhatsApp. Tanpa harga.
+// pilihan panjang (untuk kotak gabungan), tombol + Keranjang, dan tombol WhatsApp langsung. Tanpa harga.
 import { Icon } from 'astro-icon/components';
 import { kontak, pesanWhatsApp } from '~/data/kontak';
 import { waLink } from '~/utils/whatsapp';
@@ -27,7 +27,10 @@ const POLA_PESAN = pesanWhatsApp.produk('{nama}');
       </button>
 
       <!-- Foto: disalin dari kotak barang (foto sheet / foto proyek / ikon pengganti). -->
-      <div data-foto class="relative aspect-[4/3] overflow-hidden bg-gray-100 md:aspect-square"></div>
+      <div
+        data-foto
+        class="relative aspect-[4/3] max-h-[32dvh] w-full overflow-hidden bg-gray-100 md:aspect-square md:max-h-none"
+      ></div>
 
       <div class="flex flex-col p-4 md:p-6">
         <p data-jenis class="text-xs font-medium tracking-wide text-muted uppercase"></p>
@@ -38,18 +41,28 @@ const POLA_PESAN = pesanWhatsApp.produk('{nama}');
         <p data-deskripsi class="mt-4 text-sm leading-relaxed whitespace-pre-line"></p>
         <p data-tanpa-deskripsi class="mt-4 text-sm text-muted">Tanya spesifikasi lengkap lewat WhatsApp.</p>
 
-        <div class="mt-auto space-y-2 pt-5">
-          <div data-tempat-keranjang></div>
-          <a
-            data-wa-langsung
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-secondary w-full !py-2.5 text-sm text-heading"
-          >
-            <Icon name="tabler:brand-whatsapp" class="mr-1.5 h-5 w-5" aria-hidden="true" />
-            Tanya barang ini via WhatsApp
-          </a>
-          <p class="text-center text-xs text-muted">Harga dan stok dikonfirmasi admin lewat WhatsApp.</p>
+        <!-- Pilihan panjang: hanya untuk kotak gabungan (barang sama, beda panjang). -->
+        <div data-pilihan hidden class="mt-4">
+          <p id="judul-panjang" class="text-sm font-semibold text-heading">Pilih panjang</p>
+          <div data-daftar-panjang role="group" aria-labelledby="judul-panjang" class="mt-2 flex flex-wrap gap-2"></div>
+          <p data-nama-lengkap class="mt-2 text-xs text-muted"></p>
+        </div>
+
+        <div class="mt-auto pt-5">
+          <div class="flex gap-2">
+            <div data-tempat-keranjang class="min-w-0 flex-1"></div>
+            <a
+              data-wa-langsung
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary h-10 w-1/5 shrink-0 !p-0"
+              aria-label="Tanya barang ini via WhatsApp"
+              title="Tanya barang ini via WhatsApp"
+            >
+              <Icon name="tabler:brand-whatsapp" class="h-6 w-6" aria-hidden="true" />
+            </a>
+          </div>
+          <p class="mt-2 text-center text-xs text-muted">Harga dan stok dikonfirmasi admin lewat WhatsApp.</p>
         </div>
       </div>
     </div>
@@ -64,11 +77,25 @@ const POLA_PESAN = pesanWhatsApp.produk('{nama}');
 
 <script>
   import '~/utils/elemen-tombol-keranjang';
+  import { jumlahDari, EVENT_UBAH } from '~/utils/keranjang';
+
+  /** [label panjang, nama lengkap], mis. ['4 m', 'ALDERON 4MTR PUTIH']. */
+  type Varian = [string, string];
+
+  const KELAS_PILIHAN =
+    'cursor-pointer rounded-md border px-3 py-1.5 text-sm whitespace-nowrap border-gray-300 bg-white hover:border-primary aria-pressed:rounded-aksen aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-black';
 
   class DetailBarang extends HTMLElement {
     private dialog!: HTMLDialogElement;
     /** true = pop-up sedang menempati satu langkah di riwayat browser (untuk tombol Kembali di HP). */
     private adaRiwayat = false;
+    /** Catatan riwayat milik pengatur pindah halaman Astro untuk halaman ini, disimpan selama pop-up terbuka. */
+    private catatanAstro: unknown = null;
+    /** true = pop-up sudah ditutup lewat ✕/Esc/area gelap dan browser sedang mundur satu langkah riwayat. */
+    private menungguMundur = false;
+    /** Barang yang sedang dibuka di pop-up. */
+    private barang = { jenis: '', satuan: '', varian: [] as Varian[], dipilih: 0 };
+    private perbaruiPilihan = () => this.tampilkanPilihan();
 
     private klik = (e: Event) => {
       const pemicu = (e.target as Element | null)?.closest('[data-buka-detail]');
@@ -77,13 +104,28 @@ const POLA_PESAN = pesanWhatsApp.produk('{nama}');
     };
 
     // Tombol Kembali di HP saat pop-up terbuka: cukup tutup pop-up, jangan pindah/muat ulang halaman.
-    // Dipasang di fase "capture" supaya jalan lebih dulu dari pengatur pindah halaman Astro.
+    // Langkah riwayat di bawah pop-up sengaja dikosongkan (state null) supaya diabaikan pengatur pindah
+    // halaman Astro; catatan Astro dikembalikan di sini.
     private kembali = (e: PopStateEvent) => {
-      if (!this.adaRiwayat) return;
-      e.stopImmediatePropagation();
+      if (!this.adaRiwayat || e.state !== null) return;
       this.adaRiwayat = false;
-      if (this.dialog.open) this.dialog.close();
+      history.replaceState(this.catatanAstro, '');
+      if (this.menungguMundur) {
+        this.menungguMundur = false;
+        // Pop-up sempat dibuka lagi sebelum browser selesai mundur: buat lagi langkah riwayatnya.
+        if (this.dialog.open) this.catatRiwayat();
+      } else if (this.dialog.open) {
+        this.dialog.close();
+      }
     };
+
+    /** Satu langkah riwayat (alamat tetap sama) supaya tombol Kembali menutup pop-up. */
+    private catatRiwayat() {
+      this.catatanAstro = history.state;
+      history.replaceState(null, '');
+      history.pushState(this.catatanAstro, '');
+      this.adaRiwayat = true;
+    }
 
     connectedCallback() {
       this.dialog = this.querySelector('dialog')!;
@@ -94,15 +136,20 @@ const POLA_PESAN = pesanWhatsApp.produk('{nama}');
       });
       // Ditutup lewat ✕, area gelap, atau Esc: buang juga langkah riwayat yang dibuat saat membuka.
       this.dialog.addEventListener('close', () => {
-        if (this.adaRiwayat) history.back();
+        if (this.adaRiwayat && !this.menungguMundur) {
+          this.menungguMundur = true;
+          history.back();
+        }
       });
       document.addEventListener('click', this.klik);
-      window.addEventListener('popstate', this.kembali, { capture: true });
+      window.addEventListener('popstate', this.kembali);
+      window.addEventListener(EVENT_UBAH, this.perbaruiPilihan);
     }
 
     disconnectedCallback() {
       document.removeEventListener('click', this.klik);
-      window.removeEventListener('popstate', this.kembali, { capture: true });
+      window.removeEventListener('popstate', this.kembali);
+      window.removeEventListener(EVENT_UBAH, this.perbaruiPilihan);
     }
 
     private isiTeks(nama: string, teks: string) {
@@ -111,12 +158,42 @@ const POLA_PESAN = pesanWhatsApp.produk('{nama}');
       el.hidden = !teks;
     }
 
+    /** Memilih satu panjang: tombol keranjang dan pesan WhatsApp mengikuti nama lengkap panjang itu. */
+    private pilih(i: number) {
+      this.barang.dipilih = i;
+      const [, nama] = this.barang.varian[i];
+
+      // Tombol keranjang baru untuk barang ini (otomatis sejalan dengan isi keranjang).
+      const tombol = document.createElement('tombol-keranjang');
+      tombol.className = 'block';
+      Object.assign(tombol.dataset, { nama, jenis: this.barang.jenis, satuan: this.barang.satuan, gaya: 'putih' });
+      this.querySelector('[data-tempat-keranjang]')!.replaceChildren(tombol);
+
+      const pesan = (this.dataset.pesan ?? '').replace('{nama}', nama);
+      this.querySelector<HTMLAnchorElement>('[data-wa-langsung]')!.href =
+        `${this.dataset.wa}?text=${encodeURIComponent(pesan)}`;
+      this.tampilkanPilihan();
+    }
+
+    /** Tombol pilihan panjang: yang dipilih berwarna oranye; yang sudah di keranjang diberi jumlahnya. */
+    private tampilkanPilihan() {
+      const { varian, dipilih } = this.barang;
+      if (varian.length < 2) return;
+      const tombol = this.querySelectorAll<HTMLButtonElement>('[data-daftar-panjang] button');
+      varian.forEach(([label, nama], i) => {
+        const n = jumlahDari(nama);
+        tombol[i].textContent = n > 0 ? `${label} · ✓${n}` : label;
+        tombol[i].setAttribute('aria-pressed', String(i === dipilih));
+      });
+      this.querySelector('[data-nama-lengkap]')!.textContent = varian[dipilih][1];
+    }
+
     private buka(kartu: HTMLElement) {
       const d = kartu.dataset;
       const nama = d.nama ?? '';
 
       // Foto: salinan isi area foto kotak barang.
-      const foto = kartu.querySelector('[data-buka-detail][data-area-foto]');
+      const foto = kartu.querySelector('[data-area-foto]');
       const tempatFoto = this.querySelector<HTMLElement>('[data-foto]')!;
       tempatFoto.replaceChildren(...(foto ? [...foto.childNodes].map((n) => n.cloneNode(true)) : []));
       for (const img of tempatFoto.querySelectorAll('img')) {
@@ -131,22 +208,29 @@ const POLA_PESAN = pesanWhatsApp.produk('{nama}');
       this.isiTeks('deskripsi', d.deskripsi ?? '');
       this.querySelector<HTMLElement>('[data-tanpa-deskripsi]')!.hidden = Boolean(d.deskripsi);
 
-      // Tombol keranjang baru untuk barang ini (otomatis sejalan dengan tombol di kotak barang).
-      const tombol = document.createElement('tombol-keranjang');
-      tombol.className = 'block';
-      Object.assign(tombol.dataset, { nama, jenis: d.jenis ?? '', satuan: d.satuan ?? '' });
-      this.querySelector('[data-tempat-keranjang]')!.replaceChildren(tombol);
+      // Barang biasa = satu "varian" tanpa label. Kotak gabungan: pilihan panjang, yang dipilih awal =
+      // panjang yang sudah ada di keranjang (kalau ada), selain itu panjang terpendek.
+      const varian: Varian[] = d.varian ? JSON.parse(d.varian) : [['', nama]];
+      const diKeranjang = varian.findIndex(([, n]) => jumlahDari(n) > 0);
+      this.barang = { jenis: d.jenis ?? '', satuan: d.satuan ?? '', varian, dipilih: Math.max(diKeranjang, 0) };
 
-      const pesan = (this.dataset.pesan ?? '').replace('{nama}', nama);
-      this.querySelector<HTMLAnchorElement>('[data-wa-langsung]')!.href =
-        `${this.dataset.wa}?text=${encodeURIComponent(pesan)}`;
+      const pilihan = this.querySelector<HTMLElement>('[data-pilihan]')!;
+      pilihan.hidden = varian.length < 2;
+      this.querySelector('[data-daftar-panjang]')!.replaceChildren(
+        ...varian.map((_, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = KELAS_PILIHAN;
+          b.addEventListener('click', () => this.pilih(i));
+          return b;
+        })
+      );
+      this.pilih(this.barang.dipilih);
 
       if (!this.dialog.open) {
         this.dialog.showModal();
         this.dialog.scrollTop = 0;
-        // Satu langkah riwayat (alamat tetap sama) supaya tombol Kembali menutup pop-up.
-        history.pushState(history.state, '');
-        this.adaRiwayat = true;
+        if (!this.menungguMundur) this.catatRiwayat();
       }
     }
   }

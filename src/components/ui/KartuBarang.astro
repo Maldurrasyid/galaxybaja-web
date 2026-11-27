@@ -1,7 +1,8 @@
 ---
-// Satu kotak barang di etalase: foto, nama, jenis, satuan, tombol + Keranjang.
+// Satu kotak barang di etalase: foto, nama, jenis, satuan, tombol "Lihat detail".
 // Foto: link dari Google Sheet "Info Barang" → foto di src/assets/images/produk/ (per kode / per jenis) → ikon pengganti.
-// Foto dan nama bisa diketuk untuk membuka pop-up detail (DetailBarang.astro); datanya dititipkan di atribut data-*.
+// Seluruh kotak bisa diketuk untuk membuka pop-up detail (DetailBarang.astro); datanya dititipkan di atribut data-*.
+// Menambah ke keranjang dilakukan di pop-up. Kalau barang sudah di keranjang, muncul tanda "✓ 2 di keranjang".
 // Tanpa harga: harga ditanyakan lewat WhatsApp.
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
@@ -9,7 +10,6 @@ import { kategoriProduk } from '~/data/produk';
 import { fotoBarang } from '~/utils/foto-produk';
 import { normal } from '~/utils/pencarian';
 import type { Sku } from '~/utils/sku';
-import TombolKeranjang from '~/components/ui/TombolKeranjang.astro';
 
 interface Props {
   barang: Sku;
@@ -19,72 +19,103 @@ interface Props {
 }
 const { barang, tersembunyi = false, class: className = '' } = Astro.props;
 const foto = fotoBarang(barang.kode, barang.jenis);
+// Kotak gabungan (beda panjang): nama-nama lengkap tiap panjang, untuk tanda keranjang dan pop-up.
+const namaKeranjang = barang.varian ? barang.varian.map((v) => v.nama) : [barang.nama];
 const ikon = kategoriProduk.find((k) => k.slug === barang.kategori)?.ikon ?? 'tabler:package';
 ---
 
 <article
-  class:list={['kartu-barang flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white', className]}
+  class:list={[
+    'kartu-barang flex cursor-pointer flex-col overflow-hidden rounded-lg border border-gray-200 bg-white transition hover:border-gray-400',
+    className,
+  ]}
   data-nama={barang.nama}
   data-jenis={barang.jenis}
   data-satuan={barang.satuan}
   data-seri={barang.seri}
   data-keterangan={barang.keterangan || undefined}
+  data-varian={barang.varian ? JSON.stringify(barang.varian.map((v) => [v.panjang, v.nama])) : undefined}
   data-deskripsi={barang.deskripsi || undefined}
   data-teks={normal([barang.nama, barang.jenis, barang.deskripsi, ...barang.kataKunci].join(' '))}
   hidden={tersembunyi}
+  data-buka-detail
 >
-  <button
-    type="button"
-    data-buka-detail
-    data-area-foto
-    class="relative block aspect-square w-full cursor-pointer bg-gray-100"
-    aria-label={`Lihat detail ${barang.nama}`}
-  >
-    {
-      foto ? (
-        <Image
-          src={foto}
-          alt={barang.nama}
-          widths={[240, 400]}
-          sizes="(min-width: 1280px) 190px, (min-width: 1024px) 22vw, (min-width: 768px) 30vw, 48vw"
-          class="h-full w-full object-cover"
-          loading="lazy"
-        />
-      ) : (
-        <span class="flex h-full w-full flex-col items-center justify-center gap-2 p-3 text-center text-gray-400">
-          <Icon name={ikon} class="h-12 w-12 md:h-14 md:w-14" aria-hidden="true" />
-          <span class="text-xs font-medium tracking-wide uppercase">{barang.jenis}</span>
-        </span>
-      )
-    }
-    {
-      /* Foto dari Google Sheet ditaruh di atas. Kalau link-nya rusak, foto dihapus dan yang di bawahnya terlihat. */
-      barang.fotoUrl && (
-        <img
-          src={barang.fotoUrl}
-          alt={barang.nama}
-          class="absolute inset-0 h-full w-full bg-gray-100 object-cover"
-          loading="lazy"
-          decoding="async"
-          referrerpolicy="no-referrer"
-          onerror="this.remove()"
-        />
-      )
-    }
-  </button>
+  <div class="relative">
+    <div data-area-foto class="relative aspect-square bg-gray-100">
+      {
+        foto ? (
+          <Image
+            src={foto}
+            alt={barang.nama}
+            widths={[240, 400]}
+            sizes="(min-width: 1280px) 190px, (min-width: 1024px) 22vw, (min-width: 768px) 30vw, 48vw"
+            class="h-full w-full object-cover"
+            loading="lazy"
+          />
+        ) : (
+          <span class="flex h-full w-full flex-col items-center justify-center gap-2 p-3 text-center text-gray-400">
+            <Icon name={ikon} class="h-12 w-12 md:h-14 md:w-14" aria-hidden="true" />
+            <span class="text-xs font-medium tracking-wide uppercase">{barang.jenis}</span>
+          </span>
+        )
+      }
+      {
+        /* Foto dari Google Sheet ditaruh di atas. Kalau link-nya rusak, foto dihapus dan yang di bawahnya terlihat. */
+        barang.fotoUrl && (
+          <img
+            src={barang.fotoUrl}
+            alt={barang.nama}
+            class="absolute inset-0 h-full w-full bg-gray-100 object-cover"
+            loading="lazy"
+            decoding="async"
+            referrerpolicy="no-referrer"
+            onerror="this.remove()"
+          />
+        )
+      }
+    </div>
+    <tanda-keranjang
+      data-nama={JSON.stringify(namaKeranjang)}
+      hidden
+      class="absolute top-2 left-2 bg-black px-2 py-1 text-xs font-semibold text-white shadow"></tanda-keranjang>
+  </div>
   <div class="flex flex-1 flex-col p-3">
-    <h3 class="text-sm leading-snug font-semibold text-heading">
-      <button
-        type="button"
-        data-buka-detail
-        class="block w-full cursor-pointer text-left hover:text-link"
-        title={barang.nama}
-      >
-        <span class="line-clamp-2">{barang.nama}</span>
-      </button>
-    </h3>
+    <h3 class="line-clamp-2 text-sm leading-snug font-semibold text-heading" title={barang.nama}>{barang.nama}</h3>
     {barang.keterangan && <p class="mt-1 text-xs font-medium text-link">{barang.keterangan}</p>}
+    {
+      barang.varian && (
+        <p class="mt-1 text-xs font-medium text-heading">Panjang {barang.varian.map((v) => v.panjang).join(' · ')}</p>
+      )
+    }
     <p class="mt-1 text-xs text-muted">{barang.jenis} · per {barang.satuan}</p>
-    <TombolKeranjang nama={barang.nama} jenis={barang.jenis} satuan={barang.satuan} class="mt-auto pt-3" />
+    <div class="mt-auto pt-3">
+      <button type="button" class="btn-primary w-full !px-3 !py-2 text-sm" aria-label={`Lihat detail ${barang.nama}`}>
+        Lihat detail
+      </button>
+    </div>
   </div>
 </article>
+
+<script>
+  // Tanda "✓ 2 di keranjang" di foto kotak barang; ikut berubah setiap isi keranjang berubah.
+  import { jumlahDari, EVENT_UBAH } from '~/utils/keranjang';
+
+  class TandaKeranjang extends HTMLElement {
+    private perbarui = () => {
+      // Kotak gabungan: jumlah semua panjang dijumlahkan.
+      const daftarNama: string[] = JSON.parse(this.dataset.nama || '[]');
+      const n = daftarNama.reduce((total, nama) => total + jumlahDari(nama), 0);
+      this.hidden = n === 0;
+      this.textContent = `✓ ${n} di keranjang`;
+    };
+    connectedCallback() {
+      this.perbarui();
+      window.addEventListener(EVENT_UBAH, this.perbarui);
+    }
+    disconnectedCallback() {
+      window.removeEventListener(EVENT_UBAH, this.perbarui);
+    }
+  }
+
+  if (!customElements.get('tanda-keranjang')) customElements.define('tanda-keranjang', TandaKeranjang);
+</script>

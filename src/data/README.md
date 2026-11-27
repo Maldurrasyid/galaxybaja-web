@@ -81,6 +81,15 @@ Mengganti teks di nama barang yang tampil di website. Contoh: di kategori `BAJA 
 
 Kalau ada isian yang salah, `npm run build` gagal dan menyebut nomor barisnya.
 
+## Barang beda panjang digabung otomatis
+
+Barang yang namanya **persis sama kecuali panjangnya** tampil sebagai satu kotak dengan pilihan panjang di pop-up detail. Contoh: `ALDERON 4MTR PUTIH`, `ALDERON 5MTR PUTIH`, `ALDERON 6MTR PUTIH` → kotak `ALDERON PUTIH` dengan pilihan 4 m · 5 m · 6 m. Keranjang dan pesan WhatsApp tetap memakai nama lengkap (mis. `ALDERON 5MTR PUTIH`).
+
+- Panjang dibaca dari angka + `M` / `MTR` di nama (`4M`, `5 MTR`, `6,0MTR`). `8MM` (tebal) dan `1M` (lebar) tidak dihitung.
+- Hanya digabung kalau kategori, jenis, dan **satuan** sama. Kolom cari di beranda tetap menampilkan per panjang.
+- Nama yang penulisannya berbeda di Accurate tidak ikut tergabung (mis. `ALDERON 5 MTR ABU` dan `ALDERON 6,5MTR ABU ABU`). Rapikan lewat `ganti-nama.csv` supaya bentuk namanya sama.
+- Deskripsi dan foto di Google Sheet cukup diisi di salah satu panjang.
+
 ## `produk.ts`
 
 Nama kategori website, ringkasan, dan urutannya. Menambah kategori website baru dilakukan di sini dulu, baru dipakai di `pemetaan-kategori.csv`.

@@ -25,6 +25,18 @@ export interface Sku {
   deskripsi: string;
   /** Link foto dari Google Sheet "Info Barang". Kosong kalau belum diisi. */
   fotoUrl: string;
+  /**
+   * Pilihan panjang, hanya ada di kotak gabungan (barang yang sama tapi beda panjang, lihat gabungPanjang).
+   * Nama di sini = nama lengkap barang (dipakai di keranjang dan pesan WhatsApp).
+   */
+  varian?: Varian[];
+}
+
+export interface Varian {
+  /** Label pilihan, mis. '4 m' atau '2,4 m'. */
+  panjang: string;
+  kode: string;
+  nama: string;
 }
 
 const KOLOM_WAJIB = ['kode', 'kategori', 'jenis', 'nama', 'satuan', 'tampil'] as const;
@@ -127,8 +139,62 @@ function bacaSku(): Sku[] {
   return daftar.sort((a, b) => (urutan.get(a.kategori) ?? 0) - (urutan.get(b.kategori) ?? 0));
 }
 
-/** Semua SKU yang tampil (kolom tampil = ya). */
+/** Semua SKU yang tampil (kolom tampil = ya), satu per barang. Dipakai kolom cari. */
 export const daftarSku: Sku[] = bacaSku();
+
+// Panjang di nama barang, mis. "4M", "5 MTR", "6,0MTR". Bukan "8MM" (tebal) dan bukan "1M" (lebar bondek/spandek).
+const POLA_PANJANG = /(?<![\d,.])(\d+(?:[,.]\d+)?)\s?(?:MTR|M)(?![A-Z0-9])/gi;
+const angkaPanjang = (s: string) => Number(s.replace(',', '.'));
+
+/**
+ * Menggabungkan barang yang namanya persis sama kecuali panjangnya (mis. ALDERON 4MTR / 5MTR / 6MTR PUTIH)
+ * menjadi satu kotak dengan pilihan panjang. Hanya digabung kalau kategori, jenis, dan satuannya sama.
+ * Nama yang penulisannya berbeda di Accurate (mis. "5 MTR ABU" vs "6,5MTR ABU ABU") tidak ikut tergabung.
+ */
+function gabungPanjang(daftar: Sku[]): Sku[] {
+  const kelompok = new Map<string, { namaGabungan: string; anggota: { sku: Sku; panjang: string }[] }>();
+  const urutan: (Sku | string)[] = [];
+  for (const sku of daftar) {
+    const cocok = [...sku.nama.matchAll(POLA_PANJANG)].filter((m) => angkaPanjang(m[1]) !== 1);
+    if (cocok.length !== 1) {
+      urutan.push(sku);
+      continue;
+    }
+    const namaGabungan = sku.nama
+      .replace(cocok[0][0], '#')
+      .replace(/\s*[xX]\s*#|#\s*[xX]\s*/, ' ')
+      .replace('#', ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const kunci = [sku.kategori, sku.jenis, sku.satuan, namaGabungan.toUpperCase()].join('|');
+    if (!kelompok.has(kunci)) {
+      kelompok.set(kunci, { namaGabungan, anggota: [] });
+      urutan.push(kunci);
+    }
+    kelompok.get(kunci)!.anggota.push({ sku, panjang: cocok[0][1].replace('.', ',').replace(/,0+$/, '') });
+  }
+
+  return urutan.map((x) => {
+    if (typeof x !== 'string') return x;
+    const { namaGabungan, anggota } = kelompok.get(x)!;
+    if (anggota.length === 1) return anggota[0].sku;
+    anggota.sort((a, b) => angkaPanjang(a.panjang) - angkaPanjang(b.panjang));
+    const pertama = anggota[0].sku;
+    return {
+      ...pertama,
+      nama: namaGabungan,
+      ...tentukanSeri(namaGabungan),
+      kataKunci: [...new Set([...anggota.flatMap((a) => [a.sku.nama, ...a.sku.kataKunci])])],
+      // Deskripsi dan foto cukup diisi di salah satu panjang di Google Sheet.
+      deskripsi: anggota.find((a) => a.sku.deskripsi)?.sku.deskripsi ?? '',
+      fotoUrl: anggota.find((a) => a.sku.fotoUrl)?.sku.fotoUrl ?? '',
+      varian: anggota.map((a) => ({ panjang: `${a.panjang} m`, kode: a.sku.kode, nama: a.sku.nama })),
+    };
+  });
+}
+
+/** Isi etalase: satu kotak per barang, barang yang hanya beda panjang sudah digabung. */
+export const daftarKotak: Sku[] = gabungPanjang(daftarSku);
 
 /** Nama kelompok yang selalu ditaruh paling akhir di tombol jenis. */
 const KELOMPOK_TERAKHIR = 'lain-lain';
@@ -136,13 +202,13 @@ const KELOMPOK_TERAKHIR = 'lain-lain';
 /** Daftar jenis di satu kategori website, urut dari yang barangnya paling banyak; "Lain-lain" paling akhir. */
 export function jenisDiKategori(slugKategori: string): string[] {
   const hitung = new Map<string, number>();
-  for (const s of daftarSku) if (s.kategori === slugKategori) hitung.set(s.jenis, (hitung.get(s.jenis) ?? 0) + 1);
+  for (const s of daftarKotak) if (s.kategori === slugKategori) hitung.set(s.jenis, (hitung.get(s.jenis) ?? 0) + 1);
   const terakhir = (j: string) => (rapikan(j) === KELOMPOK_TERAKHIR ? 1 : 0);
   return [...hitung.entries()].sort((a, b) => terakhir(a[0]) - terakhir(b[0]) || b[1] - a[1]).map(([j]) => j);
 }
 
-/** Semua SKU di satu kategori website. */
-export const skuDiKategori = (slugKategori: string) => daftarSku.filter((s) => s.kategori === slugKategori);
+/** Semua kotak barang di satu kategori website (barang beda panjang sudah digabung). */
+export const skuDiKategori = (slugKategori: string) => daftarKotak.filter((s) => s.kategori === slugKategori);
 
 /**
  * Contoh barang untuk ditampilkan di halaman Semua Produk: diambil bergiliran dari tiap jenis
